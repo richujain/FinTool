@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { name: 'Settings', icon: Settings, href: '#' },
 ];
 
-export const Sidebar = ({ className }) => {
+export const Sidebar = ({ className, onAddClick }) => {
   return (
     <div className={cn("hidden md:flex flex-col w-64 bg-secondary min-h-screen border-r border-border p-4", className)}>
       <div className="mb-8 px-4">
@@ -31,7 +31,10 @@ export const Sidebar = ({ className }) => {
       </nav>
 
       <div className="mt-auto">
-        <button className="w-full flex items-center justify-center space-x-2 bg-accent hover:bg-accent/90 text-white p-3 rounded-lg transition-colors shadow-lg font-semibold">
+        <button 
+          onClick={onAddClick}
+          className="w-full flex items-center justify-center space-x-2 bg-accent hover:bg-accent/90 text-white p-3 rounded-lg transition-colors shadow-lg font-semibold"
+        >
           <PlusCircle size={20} />
           <span>Add Transaction</span>
         </button>

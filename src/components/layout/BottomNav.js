@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { name: 'Settings', icon: Settings, href: '#' },
 ];
 
-export const BottomNav = ({ className }) => {
+export const BottomNav = ({ className, onAddClick }) => {
   return (
     <div className={cn("md:hidden fixed bottom-0 left-0 right-0 bg-secondary border-t border-border px-6 py-3 flex justify-between items-center z-50", className)}>
       {NAV_ITEMS.map((item, idx) => {
@@ -17,7 +17,11 @@ export const BottomNav = ({ className }) => {
         
         if (item.isPrimary) {
           return (
-            <button key={idx} className="bg-accent hover:bg-accent/90 text-white p-4 rounded-full shadow-lg transform -translate-y-4">
+            <button 
+              key={idx} 
+              onClick={onAddClick}
+              className="bg-accent hover:bg-accent/90 text-white p-4 rounded-full shadow-lg transform -translate-y-4"
+            >
               <Icon size={24} />
             </button>
           );
