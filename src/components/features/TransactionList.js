@@ -27,6 +27,8 @@ export default function TransactionList() {
             const category = categories.find((c) => c.id === tx.categoryId);
             const isExpense = category?.type === 'expense';
 
+            const IconComponent = category?.icon ? require('lucide-react')[category.icon] : require('lucide-react').Box;
+
             return (
               <motion.li
                 key={tx.id}
@@ -38,10 +40,10 @@ export default function TransactionList() {
               >
                 <div className="flex items-center space-x-4">
                   <div 
-                    className="w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-inner"
+                    className="w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-inner text-white"
                     style={{ backgroundColor: category?.color || '#cbd5e1' }}
                   >
-                    {category?.icon || '📦'}
+                    {IconComponent && <IconComponent size={24} />}
                   </div>
                   <div>
                     <p className="font-medium text-foreground">{tx.description}</p>

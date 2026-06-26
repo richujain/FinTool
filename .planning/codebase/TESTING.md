@@ -1,16 +1,21 @@
 ---
-last_mapped_commit: none
+last_mapped_date: 2026-06-26
 ---
-# TESTING.md
 
-**Date:** 2026-06-25
+# Testing
 
-## Framework
-- **Jest**: Test runner provided by `react-scripts`.
-- **React Testing Library**: For testing React components (`@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`).
+## Frameworks
+- **React Testing Library**: `@testing-library/react` and `@testing-library/jest-dom` are installed.
+- **Test Runner**: Jest (included in `react-scripts`).
 
-## Structure
-- Tests are co-located with their respective components (e.g., `src/App.test.js`).
+## Testing Structure
+- Currently, there are no significant unit or integration tests written (`src/App.test.js` may exist as a default CRA placeholder).
+- The focus so far has been on rapid prototyping and UAT validation (via `.planning` phase plans).
 
-## Coverage
-- No explicit coverage limits set yet.
+## Coverage & CI
+- No coverage thresholds are enforced.
+- No CI/CD pipelines are configured yet.
+
+## Future Recommendations
+- Implement unit tests for `src/context/AppContext.js` to ensure the core state machine (`addTransaction`, `deleteTransaction`) operates correctly without UI intervention.
+- Implement UI interaction tests for the custom Framer Motion components (e.g., `src/components/ui/select.js`).

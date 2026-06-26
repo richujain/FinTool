@@ -1,18 +1,19 @@
 ---
-last_mapped_commit: none
+last_mapped_date: 2026-06-26
 ---
-# INTEGRATIONS.md
 
-**Date:** 2026-06-25
+# External Integrations
 
-## External APIs
-- None currently configured. This is a fresh Create React App.
+## Core APIs
+- Currently, this application runs entirely locally in the browser with no external backend server calls.
 
-## Databases
-- None.
+## Data Persistence
+- **Local Storage API**: The application saves state (`transactions`, `categories`) synchronously to `window.localStorage` inside `src/utils/storage.js`.
 
-## Auth Providers
-- None.
+## Analytics & Telemetry
+- **Web Vitals**: Included out-of-the-box by CRA (`src/reportWebVitals.js`), but currently unconfigured for external reporting.
 
-## Webhooks
-- None.
+## Third-Party Libraries (Non-API)
+- `framer-motion`: For animation physics.
+- `lucide-react`: For dynamic SVG icon rendering.
+- `clsx` & `tailwind-merge` (via `src/lib/utils.js`): For dynamic class composition.

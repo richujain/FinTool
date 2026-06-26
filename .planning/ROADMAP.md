@@ -1,46 +1,48 @@
 # Roadmap
 
-## Phase 1: Project Setup & Storage
-**Goal:** Initialize the application state, layout shell, and local storage persistence.
-**Mode:** mvp
-**Success Criteria:**
-1. App renders a basic layout shell.
-2. Local storage hook correctly saves and loads state.
-3. Default categories (Food, Rent, Salary, etc.) populate on first load.
+**[my-app] FinanceFlow — PWA Personal Finance Tracker**
 
-## Phase 2: Manual Data Entry & History
-**Goal:** Build the forms to add transactions and the list to view them.
-**Mode:** mvp
-**Success Criteria:**
-1. User can successfully add an income or expense transaction.
-2. The transaction appears in the recent transactions list immediately.
-3. User can delete a transaction from the list.
+## Phases
 
-## Phase 3: Basic Dashboard & Totals
-**Goal:** Display the high-level financial metrics on the dashboard.
-**Mode:** mvp
-**Success Criteria:**
-1. Dashboard shows accurate current balance based on transactions.
-2. Dashboard shows accurate total income and total expenses.
+### Phase 1: Auth & Foundation
+**Goal**: Set up Firebase, Authentication, and basic app shell routing.
+- **Plans**:
+  - Configure Firebase project (Auth, Firestore, Storage)
+  - Build Login and Register pages (Email + Google Auth)
+  - Implement Auth Guard and protected routes
+  - Initialize PWA manifest and basic service worker
 
-## Phase 4: Custom Categories & Editing
-**Goal:** Enable full CRUD for transactions and custom category management.
-**Mode:** mvp
-**Success Criteria:**
-1. User can create a custom category with a chosen color.
-2. User can edit an existing transaction (e.g., change amount or category).
+### Phase 2: Core Finance Engine
+**Goal**: Build the data layer and core CRUD for categories, accounts, and transactions.
+- **Plans**:
+  - Write Firestore security rules and set up data context
+  - Build custom Categories management (CRUD)
+  - Build Accounts (Bank) management (CRUD)
+  - Build Add/Edit/Delete Transaction flyout
+  - Implement Bill attachment upload to Firebase Storage
+  - Implement custom billing cycle logic
 
-## Phase 5: Visual Breakdowns & Filtering
-**Goal:** Add visual charts and time filtering for better data insights.
-**Mode:** mvp
-**Success Criteria:**
-1. Donut chart renders correctly based on expense categories.
-2. User can toggle between Current Month and All Time data views.
+### Phase 3: Dashboard & Charts
+**Goal**: Visualize the user's financial data on the main dashboard.
+- **Plans**:
+  - Build Dashboard summary cards with animated number counters
+  - Integrate Recharts and build Category Donut Chart
+  - Build Income vs Expense Bar Chart
+  - Build Savings Rate Line Chart (last 6 months)
+  - Build Accounts summary card on Dashboard
 
-## Phase 6: Premium UI & Animations
-**Goal:** Elevate the user experience with physics-based animations, layout transitions, and polish.
-**Mode:** mvp
-**UI hint:** yes
-**Success Criteria:**
-1. List items and charts animate fluidly on entry and interaction.
-2. The app design is cohesive, colorful, responsive, and feels premium.
+### Phase 4: Portfolio & Reports
+**Goal**: Add investment tracking and historical monthly reporting.
+- **Plans**:
+  - Build Stocks & Bonds portfolio page
+  - Implement manual asset price updates and gain/loss calculation
+  - Build Monthly Reports page with month selector
+  - Ensure all charts render correctly for historical months
+
+### Phase 5: Polish & PWA
+**Goal**: Finalize the "Apple-level" UI/UX and ensure PWA installability.
+- **Plans**:
+  - Implement global Framer Motion transitions (pages, cards, flyouts)
+  - Implement global Dark/Light mode toggle
+  - Perform mobile responsiveness audit and UI polish
+  - Finalize PWA offline caching strategy and install prompts

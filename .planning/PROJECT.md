@@ -1,40 +1,64 @@
-# [my-app] Personal Finance Tracker
+# Project
 
-## Core Value
-A premium, highly interactive personal finance web app that makes tracking income and expenses an engaging experience through playful, dynamic animations and a beautiful dashboard.
+**[my-app] FinanceFlow — PWA Personal Finance Tracker**
+
+**Core Value:** A premium, Apple-style Progressive Web App (PWA) that transforms personal finance tracking into an engaging, dynamic experience using Firebase and Framer Motion.
 
 ## Context
-The user wants a lightweight tracker to manually enter income and expenses, organize them by custom categories, and visualize the data (current balance, recent transactions, visual breakdowns like charts). The focus is heavily on the visual experience—premium, colorful, and playful, with interactive mouse-driven animations reminiscent of high-end dynamic web designs. It operates entirely locally in the browser (Local Storage) and tracks a single savings account pool.
+
+### What This Is
+A mobile-first, installable personal finance management tool built with React and Firebase. It tracks income, expenses, savings, bank accounts, and investments across custom billing cycles. The focus is on a highly polished, colorful, and playful UI/UX that feels native to iOS.
+
+### Why It Matters
+Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vibrant colors, and smooth transitions to make tracking money satisfying and frictionless, encouraging better financial habits.
+
+### Technical Foundation
+- **Frontend:** React (CRA), TailwindCSS, Radix/shadcn UI
+- **Animations:** Framer Motion (for all interactions)
+- **Backend/DB:** Firebase (Firestore, Auth, Storage)
+- **PWA:** Service Worker + Web App Manifest
+- **Charts:** Recharts (to be installed)
 
 ## Requirements
 
 ### Validated
-- ✓ React framework with standard build setup (existing CRA)
+
+- ✓ [Existing UI Primitives] — existing glassmorphism buttons, inputs, sheets, and selects
+- ✓ [Transaction History Shell] — existing transaction list component with category mapping
+- ✓ [Framer Motion Foundation] — existing `framer-motion` setup for sheets and dropdowns
 
 ### Active
-- [ ] Manual entry form for adding income and expenses
-- [ ] Ability to create and manage custom categories
-- [ ] Dashboard displaying current balance
-- [ ] Dashboard displaying a list of recent transactions
-- [ ] Visual breakdowns (e.g., charts/graphs) of income and expenses
-- [ ] Time filtering (e.g., view by month)
-- [ ] Data persistence using browser Local Storage
-- [ ] Premium, playful UI with dynamic, mouse-driven animations
+
+- [ ] Firebase project setup (Auth, Firestore, Storage)
+- [ ] Email/Password & Google Sign-In with Auth Guard routing
+- [ ] User-scoped Firestore data rules based on `uid`
+- [ ] Custom billing cycle start date (settings)
+- [ ] Categories CRUD (custom name, color, icon)
+- [ ] Accounts (Bank) CRUD with auto-updating balances
+- [ ] Add/Edit/Delete transactions with flyout and optional bill attachment (Firebase Storage)
+- [ ] Stocks & Bonds portfolio tracking (manual price updates)
+- [ ] Dashboard summary cards (animated counters)
+- [ ] Dashboard charts (donut, bar, line, trend)
+- [ ] Monthly & Annual reports page
+- [ ] Full PWA configuration (manifest, offline service worker, icon)
+- [ ] Global dark/light mode theme toggle
 
 ### Out of Scope
-- Backend database or user authentication (Local Storage only)
-- Multiple accounts/wallets (Tracking only one main savings pool)
-- CSV/Bank statement imports (Manual entry only)
+
+- [Automated Bank Sync] — Requires third-party aggregators (Plaid, etc.); MVP relies on manual entry.
+- [Multi-User Shared Accounts] — All data is strictly scoped per user `uid`.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Local Storage for data | Quick to build, no accounts/backend needed | — Pending |
-| Manual Entry only | Simplifies MVP, avoids complex CSV parsing | — Pending |
-| Single Account | Keeps the UI and data model focused | — Pending |
-| Custom Categories | Provides flexibility for the user's specific spending habits | — Pending |
-| Playful/Animated Design | Creates a premium, engaging user experience | — Pending |
+| Use Firebase | Eliminates need for custom backend, provides real-time DB and Auth out of the box | Pending |
+| Framer Motion for everything | Ensures the "Apple-level polish" and playful personality | Pending |
+| PWA over Native App | Faster time to market while retaining mobile-first installability | Pending |
+| Custom Billing Cycles | Better aligns with how users actually receive salaries and pay bills | Pending |
+
+---
+*Last updated: 2026-06-26 after initialization*
 
 ## Evolution
 
@@ -52,6 +76,3 @@ This document evolves at phase transitions and milestone boundaries.
 2. Core Value check — still the right priority?
 3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state
-
----
-*Last updated: 2026-06-25 after initialization*

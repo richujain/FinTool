@@ -5,7 +5,7 @@ const Label = React.forwardRef(({ className, ...props }, ref) => (
   <label
     ref={ref}
     className={cn(
-      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      "text-[13px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
       className
     )}
     {...props}

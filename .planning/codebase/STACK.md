@@ -1,24 +1,30 @@
 ---
-last_mapped_commit: none
+last_mapped_date: 2026-06-26
 ---
-# STACK.md
 
-**Date:** 2026-06-25
+# Technology Stack
 
-## Languages
-- JavaScript (ES6+)
-- HTML5
-- CSS3
+## Core Technologies
+- **Language**: JavaScript (ES6+)
+- **Runtime**: Node.js
+- **Framework**: React (`react`, `react-dom` ^19.2.7)
+- **Build Tool**: Create React App (`react-scripts` 5.0.1)
 
-## Runtime
-- Node.js environment for build and development
+## Styling & UI
+- **CSS Framework**: Tailwind CSS (PostCSS)
+- **Icons**: Lucide React (`lucide-react`)
+- **Animation**: Framer Motion (`framer-motion`)
+- **UI Architecture**: Custom implementation of Radix-inspired primitives (headless-like accessible design) with glassmorphism/iOS premium styling.
 
-## Frameworks & Libraries
-- **React (`^19.2.7`)**: Core UI library.
-- **React DOM (`^19.2.7`)**: React DOM rendering.
-- **react-scripts (`5.0.1`)**: Create React App build and development scripts.
-- **web-vitals (`^2.1.4`)**: Web performance metrics.
+## State Management
+- **Global State**: React Context API (`AppContext`)
+- **Persistence**: Local Storage API (browser native) for offline data persistence
 
-## Configuration
-- Standard Create React App ESLint config (`react-app`, `react-app/jest`).
-- Browserslist configured for standard production and development targets.
+## Code Quality & Tooling
+- **Linter**: ESLint (standard `react-app` config)
+- **Testing**: React Testing Library & Jest (`@testing-library/react`)
+- **Metrics**: Web Vitals
+
+## Development Environment
+- Hosted via `npm run start` locally
+- Build targeting standard browsers via `browserslist`
