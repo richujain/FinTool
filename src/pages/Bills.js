@@ -414,7 +414,11 @@ export default function Bills() {
                 <Label className="text-indigo-900 dark:text-indigo-300">Select Account</Label>
                 <Select value={payData.accountId} onValueChange={(val) => setPayData({...payData, accountId: val})}>
                   <SelectTrigger className="bg-white dark:bg-slate-900">
-                    <SelectValue placeholder="Choose account to deduct from..." />
+                    <SelectValue placeholder="Choose account to deduct from...">
+                      {payData.accountId && accounts?.find(a => a.id === payData.accountId)
+                        ? `${accounts.find(a => a.id === payData.accountId).name} ($${accounts.find(a => a.id === payData.accountId).currentBalance})`
+                        : null}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {accounts?.map(acc => (
