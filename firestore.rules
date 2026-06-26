@@ -51,5 +51,19 @@ service cloud.firestore {
       allow create: if isOwner(request.resource.data.uid);
       allow update: if isOwner(resource.data.uid) && isOwner(request.resource.data.uid);
     }
+
+    // Match any document in the 'recurring_bills' collection
+    match /recurring_bills/{billId} {
+      allow read, delete: if isOwner(resource.data.uid);
+      allow create: if isOwner(request.resource.data.uid);
+      allow update: if isOwner(resource.data.uid) && isOwner(request.resource.data.uid);
+    }
+
+    // Match any document in the 'bill_payments' collection
+    match /bill_payments/{paymentId} {
+      allow read, delete: if isOwner(resource.data.uid);
+      allow create: if isOwner(request.resource.data.uid);
+      allow update: if isOwner(resource.data.uid) && isOwner(request.resource.data.uid);
+    }
   }
 }
