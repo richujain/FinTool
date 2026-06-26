@@ -3,7 +3,7 @@ import { useFinance } from '../context/FinanceContext';
 import { useAuth } from '../context/AuthContext';
 import { addRecurringBill, deleteRecurringBill, updateRecurringBill, addBillPayment, addTransaction, adjustAccountBalance } from '../lib/db';
 import { format, isAfter, isBefore, addDays, parseISO, differenceInDays } from 'date-fns';
-import { Plus, Trash2, Edit2, CheckCircle2, Calendar, CreditCard, BellRing, Info } from 'lucide-react';
+import { Plus, Trash2, Edit2, CheckCircle2, Calendar, CreditCard, BellRing, Info, Loader2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '../components/ui/dialog';
@@ -23,6 +23,7 @@ export default function Bills() {
   const [activeTab, setActiveTab] = useState('upcoming');
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isPayOpen, setIsPayOpen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   
   const [selectedBill, setSelectedBill] = useState(null);
   
@@ -61,12 +62,14 @@ export default function Bills() {
     return true;
   }).sort((a, b) => a.dueDate - b.dueDate) || [];
 
-  const handleSaveBill = async () => {
+  const handleSaveBill = async (e) => {
+    if (e) e.preventDefault();
     if (!formData.name || !formData.amount) {
       showToast('Name and amount are required', 'error');
       return;
     }
     
+    setIsSaving(true);
     try {
       if (selectedBill) {
         await updateRecurringBill(selectedBill.id, {
@@ -87,6 +90,8 @@ export default function Bills() {
       setIsAddOpen(false);
     } catch (err) {
       showToast('Error saving bill', 'error');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -286,71 +291,76 @@ export default function Bills() {
       {/* ADD/EDIT MODAL */}
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{selectedBill ? 'Edit Bill' : 'Add Recurring Bill'}</DialogTitle>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid gap-2">
-              <Label>Name</Label>
-              <Input 
-                placeholder="e.g. Netflix, Rent, Electricity" 
-                value={formData.name} 
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label>Expected Amount</Label>
-              <Input 
-                type="number" 
-                placeholder="0.00" 
-                value={formData.amount} 
-                onChange={(e) => setFormData({...formData, amount: e.target.value})}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
+          <form onSubmit={handleSaveBill}>
+            <DialogHeader>
+              <DialogTitle>{selectedBill ? 'Edit Bill' : 'Add Recurring Bill'}</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
               <div className="grid gap-2">
-                <Label>Frequency</Label>
-                <Select value={formData.frequency} onValueChange={(val) => setFormData({...formData, frequency: val})}>
-                  <SelectTrigger>
-                    <SelectValue>
-                      {formData.frequency === 'monthly' ? 'Monthly' : 
-                       formData.frequency === 'bimonthly' ? 'Bi-Monthly' :
-                       formData.frequency === 'annually' ? 'Annually' : ''}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="monthly">Monthly</SelectItem>
-                    <SelectItem value="bimonthly">Bi-Monthly</SelectItem>
-                    <SelectItem value="annually">Annually</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="grid gap-2">
-                <Label>Due Day</Label>
+                <Label>Name</Label>
                 <Input 
-                  type="number" 
-                  min="1" max="31"
-                  value={formData.dueDate} 
-                  onChange={(e) => setFormData({...formData, dueDate: e.target.value})}
+                  placeholder="e.g. Netflix, Rent, Electricity" 
+                  value={formData.name} 
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
                 />
               </div>
-            </div>
-            <div className="flex items-center space-x-2 mt-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
-              <Switch 
-                id="auto-log" 
-                checked={formData.autoLogTransaction}
-                onCheckedChange={(val) => setFormData({...formData, autoLogTransaction: val})}
-              />
-              <div className="grid gap-1.5 leading-none">
-                <Label htmlFor="auto-log" className="text-sm font-medium">Log as transaction by default</Label>
-                <p className="text-xs text-slate-500">When paying, default to deducting from your bank.</p>
+              <div className="grid gap-2">
+                <Label>Expected Amount</Label>
+                <Input 
+                  type="number" 
+                  placeholder="0.00" 
+                  value={formData.amount} 
+                  onChange={(e) => setFormData({...formData, amount: e.target.value})}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2">
+                  <Label>Frequency</Label>
+                  <Select value={formData.frequency} onValueChange={(val) => setFormData({...formData, frequency: val})}>
+                    <SelectTrigger>
+                      <SelectValue>
+                        {formData.frequency === 'monthly' ? 'Monthly' : 
+                         formData.frequency === 'bimonthly' ? 'Bi-Monthly' :
+                         formData.frequency === 'annually' ? 'Annually' : ''}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="monthly">Monthly</SelectItem>
+                      <SelectItem value="bimonthly">Bi-Monthly</SelectItem>
+                      <SelectItem value="annually">Annually</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <Label>Due Day</Label>
+                  <Input 
+                    type="number" 
+                    min="1" max="31"
+                    value={formData.dueDate} 
+                    onChange={(e) => setFormData({...formData, dueDate: e.target.value})}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center space-x-2 mt-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                <Switch 
+                  id="auto-log" 
+                  checked={formData.autoLogTransaction}
+                  onCheckedChange={(val) => setFormData({...formData, autoLogTransaction: val})}
+                />
+                <div className="grid gap-1.5 leading-none">
+                  <Label htmlFor="auto-log" className="text-sm font-medium">Log as transaction by default</Label>
+                  <p className="text-xs text-slate-500">When paying, default to deducting from your bank.</p>
+                </div>
               </div>
             </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsAddOpen(false)}>Cancel</Button>
-            <Button onClick={handleSaveBill}>{selectedBill ? 'Update' : 'Add Bill'}</Button>
-          </DialogFooter>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setIsAddOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                {selectedBill ? 'Update' : 'Add Bill'}
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
 
