@@ -37,11 +37,11 @@ export default function Bills() {
     autoLogTransaction: true
   });
   
-  // Pay Modal State
   const [payData, setPayData] = useState({
     amount: '',
     method: 'log',
     accountId: '',
+    categoryId: '',
     date: format(new Date(), 'yyyy-MM-dd')
   });
 
@@ -106,11 +106,15 @@ export default function Bills() {
   };
 
   const handleOpenPay = (bill) => {
+    const defaultCat = categories.find(c => c.type === 'expense' && (c.name.toLowerCase().includes('bill') || c.name.toLowerCase().includes('util'))) 
+      || categories.find(c => c.type === 'expense');
+
     setSelectedBill(bill);
     setPayData({
       amount: bill.amount.toString(),
       method: bill.autoLogTransaction ? 'log' : 'ignore',
       accountId: accounts?.[0]?.id || '',
+      categoryId: defaultCat ? defaultCat.id : '',
       date: format(new Date(), 'yyyy-MM-dd')
     });
     setIsPayOpen(true);
@@ -129,14 +133,15 @@ export default function Bills() {
           showToast('Please select an account', 'error');
           return;
         }
-        
-        // Find generic 'bills' or 'utilities' category if it exists, otherwise just use a default or the first expense category
-        const defaultCat = categories.find(c => c.type === 'expense' && (c.name.toLowerCase().includes('bill') || c.name.toLowerCase().includes('util')));
+        if (!payData.categoryId) {
+          showToast('Please select a category', 'error');
+          return;
+        }
         
         await addTransaction({
           uid: currentUser.uid,
           accountId: payData.accountId,
-          categoryId: defaultCat ? defaultCat.id : (categories.find(c => c.type === 'expense')?.id || 'misc'),
+          categoryId: payData.categoryId,
           amount: Number(payData.amount),
           type: 'expense',
           description: selectedBill.name,
@@ -416,22 +421,41 @@ export default function Bills() {
             </div>
 
             {payData.method === 'log' && (
-              <div className="grid gap-2 p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800">
-                <Label className="text-indigo-900 dark:text-indigo-300">Select Account</Label>
-                <Select value={payData.accountId} onValueChange={(val) => setPayData({...payData, accountId: val})}>
-                  <SelectTrigger className="bg-white dark:bg-slate-900">
-                    <SelectValue placeholder="Choose account to deduct from...">
-                      {payData.accountId && accounts?.find(a => a.id === payData.accountId)
-                        ? `${accounts.find(a => a.id === payData.accountId).name} ($${accounts.find(a => a.id === payData.accountId).currentBalance})`
-                        : null}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    {accounts?.map(acc => (
-                      <SelectItem key={acc.id} value={acc.id}>{acc.name} (${acc.currentBalance})</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <div className="grid gap-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800">
+                <div className="grid gap-2">
+                  <Label className="text-indigo-900 dark:text-indigo-300">Select Account</Label>
+                  <Select value={payData.accountId} onValueChange={(val) => setPayData({...payData, accountId: val})}>
+                    <SelectTrigger className="bg-white dark:bg-slate-900">
+                      <SelectValue placeholder="Choose account to deduct from...">
+                        {payData.accountId && accounts?.find(a => a.id === payData.accountId)
+                          ? `${accounts.find(a => a.id === payData.accountId).name} ($${accounts.find(a => a.id === payData.accountId).currentBalance})`
+                          : null}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {accounts?.map(acc => (
+                        <SelectItem key={acc.id} value={acc.id}>{acc.name} (${acc.currentBalance})</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <Label className="text-indigo-900 dark:text-indigo-300">Category</Label>
+                  <Select value={payData.categoryId} onValueChange={(val) => setPayData({...payData, categoryId: val})}>
+                    <SelectTrigger className="bg-white dark:bg-slate-900">
+                      <SelectValue placeholder="Select a category">
+                        {payData.categoryId && categories?.find(c => c.id === payData.categoryId)
+                          ? categories.find(c => c.id === payData.categoryId).name
+                          : null}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories?.filter(c => c.type === 'expense').map(cat => (
+                        <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
             )}
             
