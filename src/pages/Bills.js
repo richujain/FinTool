@@ -34,7 +34,8 @@ export default function Bills() {
     amount: '',
     frequency: 'monthly',
     dueDate: 1,
-    autoLogTransaction: true
+    autoLogTransaction: true,
+    categoryId: ''
   });
   
   const [payData, setPayData] = useState({
@@ -114,7 +115,7 @@ export default function Bills() {
       amount: bill.amount.toString(),
       method: bill.autoLogTransaction ? 'log' : 'ignore',
       accountId: accounts?.[0]?.id || '',
-      categoryId: defaultCat ? defaultCat.id : '',
+      categoryId: bill.categoryId || (defaultCat ? defaultCat.id : ''),
       date: format(new Date(), 'yyyy-MM-dd')
     });
     setIsPayOpen(true);
@@ -167,7 +168,7 @@ export default function Bills() {
         </div>
         <Button onClick={() => {
           setSelectedBill(null);
-          setFormData({ name: '', amount: '', frequency: 'monthly', dueDate: 1, autoLogTransaction: true });
+          setFormData({ name: '', amount: '', frequency: 'monthly', dueDate: 1, autoLogTransaction: true, categoryId: '' });
           setIsAddOpen(true);
         }}>
           <Plus size={18} className="mr-2" />
@@ -263,7 +264,7 @@ export default function Bills() {
                       <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-indigo-600" onClick={() => {
                         setSelectedBill(bill);
                         setFormData({
-                          name: bill.name, amount: bill.amount.toString(), frequency: bill.frequency, dueDate: bill.dueDate, autoLogTransaction: bill.autoLogTransaction
+                          name: bill.name, amount: bill.amount.toString(), frequency: bill.frequency, dueDate: bill.dueDate, autoLogTransaction: bill.autoLogTransaction, categoryId: bill.categoryId || ''
                         });
                         setIsAddOpen(true);
                       }}>
@@ -322,6 +323,23 @@ export default function Bills() {
                   value={formData.amount} 
                   onChange={(e) => setFormData({...formData, amount: e.target.value})}
                 />
+              </div>
+              <div className="grid gap-2">
+                <Label>Category</Label>
+                <Select value={formData.categoryId} onValueChange={(val) => setFormData({...formData, categoryId: val})}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a category">
+                      {formData.categoryId && categories?.find(c => c.id === formData.categoryId)
+                        ? categories.find(c => c.id === formData.categoryId).name
+                        : null}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories?.filter(c => c.type === 'expense').map(cat => (
+                      <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
