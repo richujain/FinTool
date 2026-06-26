@@ -1,5 +1,6 @@
-import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun, LogOut } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../lib/utils';
 
@@ -12,7 +13,18 @@ const NAV_ITEMS = [
 
 export const Sidebar = ({ className }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/login');
+    } catch (error) {
+      console.error('Failed to log out', error);
+    }
+  };
 
   return (
     <div className={cn("hidden md:flex flex-col w-64 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl min-h-screen border-r border-slate-200/50 dark:border-slate-800/50 p-4 shadow-[4px_0_24px_rgba(0,0,0,0.02)]", className)}>
@@ -48,6 +60,14 @@ export const Sidebar = ({ className }) => {
         >
           {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+        </button>
+        
+        <button 
+          onClick={handleLogout}
+          className="flex items-center space-x-3 w-full px-4 py-3 mt-2 rounded-xl transition-all duration-200 font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10"
+        >
+          <LogOut size={20} />
+          <span>Log Out</span>
         </button>
       </div>
     </div>
