@@ -109,15 +109,15 @@ export default function Reports() {
     <div className="max-w-5xl mx-auto space-y-8 pb-20 print:p-0 print:m-0">
       
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 print:hidden">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Monthly Reports</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">Deep dive into your monthly performance.</p>
         </div>
         
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Select value={selectedMonthStr} onValueChange={setSelectedMonthStr}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[140px] sm:w-[180px]">
               <SelectValue>
                 {monthOptions.find(o => o.dateValue === selectedMonthStr)?.label || 'Select Month'}
               </SelectValue>
@@ -131,11 +131,11 @@ export default function Reports() {
             </SelectContent>
           </Select>
           
-          <Button variant="outline" onClick={handleExportCSV}>
-            <Download className="w-4 h-4 mr-2" /> CSV
+          <Button variant="outline" onClick={handleExportCSV} className="px-3 sm:px-4">
+            <Download className="w-4 h-4 sm:mr-2" /> <span className="hidden sm:inline">CSV</span>
           </Button>
-          <Button variant="outline" onClick={handlePrintPDF}>
-            <Printer className="w-4 h-4 mr-2" /> Print PDF
+          <Button variant="outline" onClick={handlePrintPDF} className="px-3 sm:px-4">
+            <Printer className="w-4 h-4 sm:mr-2" /> <span className="hidden sm:inline">Print PDF</span>
           </Button>
         </div>
       </div>
