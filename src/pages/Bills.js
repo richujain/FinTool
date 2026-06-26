@@ -24,6 +24,7 @@ export default function Bills() {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isPayOpen, setIsPayOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isPaying, setIsPaying] = useState(false);
   
   const [selectedBill, setSelectedBill] = useState(null);
   
@@ -115,7 +116,9 @@ export default function Bills() {
     setIsPayOpen(true);
   };
 
-  const handlePay = async () => {
+  const handlePay = async (e) => {
+    if (e) e.preventDefault();
+    setIsPaying(true);
     try {
       // 1. Mark as paid
       await addBillPayment(selectedBill.id, currentUser.uid, payData.amount, payData.date);
@@ -145,6 +148,8 @@ export default function Bills() {
       setIsPayOpen(false);
     } catch (err) {
       showToast('Error processing payment', 'error');
+    } finally {
+      setIsPaying(false);
     }
   };
 
@@ -367,12 +372,13 @@ export default function Bills() {
       {/* MARK AS PAID MODAL */}
       <Dialog open={isPayOpen} onOpenChange={setIsPayOpen}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Mark '{selectedBill?.name}' as Paid</DialogTitle>
-            <DialogDescription>
-              Confirm the amount and how you want to track this payment.
-            </DialogDescription>
-          </DialogHeader>
+          <form onSubmit={handlePay}>
+            <DialogHeader>
+              <DialogTitle>Mark '{selectedBill?.name}' as Paid</DialogTitle>
+              <DialogDescription>
+                Confirm the amount and how you want to track this payment.
+              </DialogDescription>
+            </DialogHeader>
           
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
@@ -438,9 +444,13 @@ export default function Bills() {
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsPayOpen(false)}>Cancel</Button>
-            <Button onClick={handlePay}>Confirm Payment</Button>
-          </DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setIsPayOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={isPaying}>
+                {isPaying && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                Confirm Payment
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
     </div>
