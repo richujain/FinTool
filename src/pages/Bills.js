@@ -17,7 +17,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function Bills() {
   const { recurringBills, setRecurringBills, accounts, categories } = useFinance();
   const { currentUser } = useAuth();
-  const { showToast } = useToast();
+  const { addToast } = useToast();
+  const showToast = (message, type) => addToast({ message });
   
   const [activeTab, setActiveTab] = useState('upcoming');
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -311,7 +312,11 @@ export default function Bills() {
                 <Label>Frequency</Label>
                 <Select value={formData.frequency} onValueChange={(val) => setFormData({...formData, frequency: val})}>
                   <SelectTrigger>
-                    <SelectValue />
+                    <SelectValue>
+                      {formData.frequency === 'monthly' ? 'Monthly' : 
+                       formData.frequency === 'bimonthly' ? 'Bi-Monthly' :
+                       formData.frequency === 'annually' ? 'Annually' : ''}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="monthly">Monthly</SelectItem>
@@ -382,7 +387,10 @@ export default function Bills() {
               <Label>How was this paid?</Label>
               <Select value={payData.method} onValueChange={(val) => setPayData({...payData, method: val})}>
                 <SelectTrigger>
-                  <SelectValue />
+                  <SelectValue>
+                    {payData.method === 'log' ? 'I paid this (Log as Transaction)' :
+                     payData.method === 'ignore' ? "Someone else paid (Don't log)" : ''}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="log">I paid this (Log as Transaction)</SelectItem>
