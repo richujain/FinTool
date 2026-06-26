@@ -26,22 +26,16 @@ Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vib
 - ✓ [Existing UI Primitives] — existing glassmorphism buttons, inputs, sheets, and selects
 - ✓ [Transaction History Shell] — existing transaction list component with category mapping
 - ✓ [Framer Motion Foundation] — existing `framer-motion` setup for sheets and dropdowns
+- ✓ [Firebase setup & Auth] — Email/Password, Google Sign-In, Auth Guard
+- ✓ [Core Finance Engine] — Custom billing cycles, Categories CRUD, Accounts CRUD, Transactions CRUD
+- ✓ [Dashboard & Charts] — Animated counters, Recharts integration (Donut, Bar, Line)
+- ✓ [Portfolio & Reports] — Stocks & Bonds tracking, manual updates, MoM reports
+- ✓ [Polish & PWA] — Global Dark/Light mode, Service Worker offline caching, Framer Motion page transitions
 
 ### Active
 
-- [ ] Firebase project setup (Auth, Firestore, Storage)
-- [ ] Email/Password & Google Sign-In with Auth Guard routing
-- [ ] User-scoped Firestore data rules based on `uid`
-- [ ] Custom billing cycle start date (settings)
-- [ ] Categories CRUD (custom name, color, icon)
-- [ ] Accounts (Bank) CRUD with auto-updating balances
-- [ ] Add/Edit/Delete transactions with flyout and optional bill attachment (Firebase Storage)
-- [ ] Stocks & Bonds portfolio tracking (manual price updates)
-- [ ] Dashboard summary cards (animated counters)
-- [ ] Dashboard charts (donut, bar, line, trend)
-- [ ] Monthly & Annual reports page
-- [ ] Full PWA configuration (manifest, offline service worker, icon)
-- [ ] Global dark/light mode theme toggle
+- [ ] Add real-time sync for external bank connections (if scope increases)
+- [ ] Implement goal tracking and budgeting alerts
 
 ### Out of Scope
 
@@ -52,13 +46,21 @@ Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vib
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use Firebase | Eliminates need for custom backend, provides real-time DB and Auth out of the box | Pending |
-| Framer Motion for everything | Ensures the "Apple-level polish" and playful personality | Pending |
-| PWA over Native App | Faster time to market while retaining mobile-first installability | Pending |
-| Custom Billing Cycles | Better aligns with how users actually receive salaries and pay bills | Pending |
+| Use Firebase | Eliminates need for custom backend, provides real-time DB and Auth out of the box | Validated (v0.2) |
+| Framer Motion for everything | Ensures the "Apple-level polish" and playful personality | Validated (v0.3) |
+| PWA over Native App | Faster time to market while retaining mobile-first installability | Validated (v0.3) |
+| Custom Billing Cycles | Better aligns with how users actually receive salaries and pay bills | Validated (v0.2) |
 
 ---
-*Last updated: 2026-06-26 after initialization*
+## Current State
+
+**Version:** v0.3 (Shipped 2026-06-26)
+The application has successfully implemented its MVP requirements. All foundational systems (Firebase Auth/DB, Custom Billing Cycles), analytical tools (Recharts dashboards, Portfolio tracking, Reports), and UX polish (Dark Mode, PWA, Framer Motion transitions) are live.
+
+## Next Milestone Goals
+The next major push will focus on expanding functionality beyond manual tracking, potentially including Goal Tracking, Budgeting alerts, or exploring third-party API integration for automated sync.
+
+*Last updated: 2026-06-26 after v0.3 milestone completion*
 
 ## Evolution
 
