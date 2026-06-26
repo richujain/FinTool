@@ -7,10 +7,12 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from '../ui/sheet';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
-import { Plus, Paperclip, Loader2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../ui/dialog';
+import { Plus, Paperclip, Loader2, AlertTriangle } from 'lucide-react';
+import { parseISO } from 'date-fns';
 
 export default function TransactionFlyout({ initialTx = null, open = undefined, onOpenChange = undefined }) {
-  const { categories, accounts } = useFinance();
+  const { categories, accounts, recurringBills } = useFinance();
   const { currentUser: user } = useAuth();
   const [localIsOpen, setLocalIsOpen] = useState(false);
   
@@ -27,6 +29,11 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
   const [receiptUrl, setReceiptUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  
+  // Duplicate Warning State
+  const [isWarningOpen, setIsWarningOpen] = useState(false);
+  const [pendingTxData, setPendingTxData] = useState(null);
+  const [matchedBillName, setMatchedBillName] = useState('');
 
   // Auto-select defaults when opened or load initial data
   React.useEffect(() => {
@@ -65,6 +72,58 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
     e.preventDefault();
     if (!amount || !categoryId || !accountId || !date) return;
     
+    // Duplicate Check Logic
+    if (!initialTx && recurringBills && description.trim()) {
+      const descLower = description.toLowerCase();
+      const now = new Date(date);
+      
+      const duplicateBill = recurringBills.find(bill => {
+        // Substring match
+        if (descLower.includes(bill.name.toLowerCase())) {
+          // Check if paid this cycle
+          if (bill.lastPaidDate) {
+            const lastPaid = parseISO(bill.lastPaidDate);
+            if (bill.frequency === 'monthly' && lastPaid.getMonth() === now.getMonth() && lastPaid.getFullYear() === now.getFullYear()) {
+              return true;
+            }
+            if (bill.frequency === 'annually' && lastPaid.getFullYear() === now.getFullYear()) {
+              return true;
+            }
+          }
+        }
+        return false;
+      });
+      
+      if (duplicateBill) {
+        setMatchedBillName(duplicateBill.name);
+        setPendingTxData({
+          uid: user.uid,
+          amount: Number(amount),
+          type,
+          categoryId,
+          accountId,
+          date,
+          description: description.trim(),
+          receiptUrl: receiptUrl.trim() || null
+        });
+        setIsWarningOpen(true);
+        return; // Halt save
+      }
+    }
+    
+    await executeSave({
+      uid: user.uid,
+      amount: Number(amount),
+      type,
+      categoryId,
+      accountId,
+      date,
+      description: description.trim(),
+      receiptUrl: receiptUrl.trim() || null
+    });
+  };
+
+  const executeSave = async (newTxData) => {
     setLoading(true);
     setError(null);
     try {
@@ -98,6 +157,7 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
       setError("Failed to add transaction: " + err.message);
     } finally {
       setLoading(false);
+      setIsWarningOpen(false);
     }
   };
 
@@ -268,6 +328,27 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
           </div>
         </SheetContent>
       </Sheet>
+
+      <Dialog open={isWarningOpen} onOpenChange={setIsWarningOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center text-amber-600 dark:text-amber-500">
+              <AlertTriangle className="w-5 h-5 mr-2" />
+              Potential Duplicate
+            </DialogTitle>
+            <DialogDescription>
+              It looks like your recurring bill for <strong>'{matchedBillName}'</strong> was already marked as paid this cycle.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-2">
+            <p className="text-slate-700 dark:text-slate-300">Are you sure you want to log another transaction for this?</p>
+          </div>
+          <DialogFooter className="flex space-x-2 justify-end">
+            <Button variant="outline" onClick={() => setIsWarningOpen(false)}>Cancel</Button>
+            <Button onClick={() => executeSave(pendingTxData)}>Yes, Proceed</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

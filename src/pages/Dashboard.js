@@ -12,6 +12,9 @@ import { IncomeExpenseBarChart } from '../components/features/charts/IncomeExpen
 import { SavingsLineChart } from '../components/features/charts/SavingsLineChart';
 import { getPreviousBillingCycleRange, getYearRange, getAllTimeRange } from '../lib/dateUtils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Bell, Calendar, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { parseISO, differenceInDays } from 'date-fns';
 
 const TIMEFRAME_LABELS = {
   thisMonth: "This Month",
@@ -21,7 +24,7 @@ const TIMEFRAME_LABELS = {
 };
 
 export default function Dashboard() {
-  const { transactions, categories, preferences, cycleRange } = useFinance();
+  const { transactions, categories, preferences, cycleRange, recurringBills } = useFinance();
   const [timeframe, setTimeframe] = useState('thisMonth');
   const [categoryFilter, setCategoryFilter] = useState(null);
 
@@ -77,6 +80,57 @@ export default function Dashboard() {
 
   const isDeficit = totals.savings < 0;
 
+  // Upcoming Bills Logic (due within 7 days)
+  const upcomingBills = useMemo(() => {
+    if (!recurringBills) return [];
+    const now = new Date();
+    
+    return recurringBills.filter(bill => {
+      if (bill.lastPaidDate) {
+        const lastPaid = parseISO(bill.lastPaidDate);
+        if (bill.frequency === 'monthly' && lastPaid.getMonth() === now.getMonth() && lastPaid.getFullYear() === now.getFullYear()) {
+          return false; // Already paid this month
+        }
+        if (bill.frequency === 'annually' && lastPaid.getFullYear() === now.getFullYear()) {
+          return false; // Already paid this year
+        }
+      }
+      
+      // Calculate next due date for this month
+      let nextDue = new Date(now.getFullYear(), now.getMonth(), bill.dueDate);
+      if (nextDue < now && nextDue.getDate() !== now.getDate()) {
+        // If due date has passed this month, it's either overdue or next month. 
+        // For simplicity, if it's not paid, we just show it if difference is <= 7.
+        // Actually, if it's unpaid and past due, it should definitely show.
+        return true; 
+      }
+      
+      const daysUntil = differenceInDays(nextDue, now);
+      return daysUntil >= 0 && daysUntil <= 7;
+    }).sort((a, b) => a.dueDate - b.dueDate);
+  }, [recurringBills]);
+
+  // Handle Notifications on mount
+  React.useEffect(() => {
+    if (upcomingBills.length > 0 && "Notification" in window) {
+      if (Notification.permission === "granted") {
+        new Notification("FinanceFlow", {
+          body: `You have ${upcomingBills.length} upcoming or overdue bills.`,
+          icon: '/logo192.png'
+        });
+      } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            new Notification("FinanceFlow", {
+              body: `You have ${upcomingBills.length} upcoming or overdue bills.`,
+              icon: '/logo192.png'
+            });
+          }
+        });
+      }
+    }
+  }, [upcomingBills.length]); // Intentionally only re-run if length changes
+
   return (
     <AppLayout>
       <div className="py-2 sm:py-6">
@@ -126,6 +180,24 @@ export default function Dashboard() {
             </button>
           )}
         </div>
+
+        {/* Upcoming Reminders Widget */}
+        {upcomingBills.length > 0 && (
+          <div className="mb-6 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+            <div className="flex items-center space-x-3">
+              <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-500 rounded-full">
+                <Bell size={20} />
+              </div>
+              <div>
+                <h3 className="font-semibold text-yellow-800 dark:text-yellow-500">Upcoming Bills</h3>
+                <p className="text-sm text-yellow-700 dark:text-yellow-600/80">You have {upcomingBills.length} bill{upcomingBills.length > 1 ? 's' : ''} due soon or overdue.</p>
+              </div>
+            </div>
+            <Link to="/bills" className="flex items-center text-sm font-medium text-yellow-700 dark:text-yellow-500 hover:text-yellow-800 dark:hover:text-yellow-400 bg-white/50 dark:bg-black/20 px-4 py-2 rounded-lg transition-colors">
+              Manage Bills <ChevronRight size={16} className="ml-1" />
+            </Link>
+          </div>
+        )}
         
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

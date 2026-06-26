@@ -284,3 +284,45 @@ export async function addAssetPriceHistory(assetId, value, date, uid) {
 export async function updateAssetHistory(id, data) {
   await updateDoc(doc(db, 'asset_history', id), data);
 }
+
+// ----------------------
+// Recurring Bills
+// ----------------------
+
+export async function addRecurringBill(data) {
+  const docRef = await addDoc(collection(db, 'recurring_bills'), {
+    ...data,
+    createdAt: serverTimestamp()
+  });
+  return docRef.id;
+}
+
+export async function updateRecurringBill(id, data) {
+  await updateDoc(doc(db, 'recurring_bills', id), {
+    ...data,
+    updatedAt: serverTimestamp()
+  });
+}
+
+export async function deleteRecurringBill(id) {
+  await deleteDoc(doc(db, 'recurring_bills', id));
+}
+
+export async function addBillPayment(billId, uid, amount, date) {
+  // Log the payment in history
+  const historyRef = doc(collection(db, 'bill_payments'));
+  await setDoc(historyRef, {
+    billId,
+    uid,
+    amount: Number(amount),
+    date,
+    timestamp: serverTimestamp()
+  });
+  
+  // Update the bill's lastPaidDate
+  await updateRecurringBill(billId, {
+    lastPaidDate: new Date(date).toISOString() // Or serverTimestamp depending on if it's backdated
+  });
+  
+  return historyRef.id;
+}

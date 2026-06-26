@@ -20,6 +20,7 @@ import './index.css';
 import Dashboard from './pages/Dashboard';
 import Portfolio from './pages/Portfolio';
 import Reports from './pages/Reports';
+import Bills from './pages/Bills';
 
 const PageWrapper = ({ children }) => {
   return (
@@ -72,6 +73,18 @@ const AnimatedRoutes = () => {
               <FinanceProvider>
                 <AppLayout>
                   <PageWrapper><Reports /></PageWrapper>
+                </AppLayout>
+              </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        <Route 
+          path="/bills" 
+          element={
+            <AuthGuard>
+              <FinanceProvider>
+                <AppLayout>
+                  <PageWrapper><Bills /></PageWrapper>
                 </AppLayout>
               </FinanceProvider>
             </AuthGuard>

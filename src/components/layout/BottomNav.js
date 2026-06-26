@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun } from 'lucide-react';
+import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun, Calendar } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../lib/utils';
@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { name: 'Dashboard', icon: Home, href: '/dashboard' },
   { name: 'Portfolio', icon: Briefcase, href: '/portfolio' },
   { name: 'Reports', icon: FileText, href: '/reports' },
+  { name: 'Bills', icon: Calendar, href: '/bills' },
 ];
 
 export const BottomNav = ({ className, onAddClick }) => {

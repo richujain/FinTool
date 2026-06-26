@@ -1,4 +1,4 @@
-import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun, LogOut } from 'lucide-react';
+import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun, LogOut, Calendar } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { name: 'Dashboard', icon: Home, href: '/dashboard' },
   { name: 'Portfolio', icon: Briefcase, href: '/portfolio' },
   { name: 'Reports', icon: FileText, href: '/reports' },
+  { name: 'Bills', icon: Calendar, href: '/bills' },
   { name: 'Settings', icon: Settings, href: '#' },
 ];
 

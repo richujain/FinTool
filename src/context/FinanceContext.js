@@ -20,6 +20,7 @@ export function FinanceProvider({ children }) {
   const [transactions, setTransactions] = useState([]);
   const [assets, setAssets] = useState([]);
   const [assetHistory, setAssetHistory] = useState([]);
+  const [recurringBills, setRecurringBills] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Computed state for the current billing cycle
@@ -43,6 +44,7 @@ export function FinanceProvider({ children }) {
     let unsubTransactions = () => {};
     let unsubAssets = () => {};
     let unsubAssetHistory = () => {};
+    let unsubRecurringBills = () => {};
 
     const loadData = async () => {
       try {
@@ -118,6 +120,13 @@ export function FinanceProvider({ children }) {
           setAssetHistory(astHistData);
         });
 
+        // Recurring Bills
+        const billsQ = query(collection(db, 'recurring_bills'), where('uid', '==', user.uid));
+        unsubRecurringBills = onSnapshot(billsQ, (snapshot) => {
+          const billsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          setRecurringBills(billsData);
+        });
+
       } catch (error) {
         console.error("Error loading finance data:", error);
       } finally {
@@ -133,6 +142,7 @@ export function FinanceProvider({ children }) {
       unsubTransactions();
       unsubAssets();
       unsubAssetHistory();
+      unsubRecurringBills();
     };
   }, [user]);
 
@@ -143,6 +153,7 @@ export function FinanceProvider({ children }) {
     transactions,
     assets,
     assetHistory,
+    recurringBills,
     cycleRange,
     loading
   };
