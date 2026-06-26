@@ -2,7 +2,14 @@
 
 **[my-app] FinanceFlow — PWA Personal Finance Tracker**
 
+## Milestones
+
+- ✅ **v0.2 Core Finance Engine** — Phases 1-2 (shipped 2026-06-26)
+
 ## Phases
+
+<details>
+<summary>✅ v0.2 Core Finance Engine (Phase 1-2) — SHIPPED 2026-06-26</summary>
 
 ### Phase 1: Auth & Foundation
 **Goal**: Set up Firebase, Authentication, and basic app shell routing.
@@ -21,6 +28,8 @@
   - Build Add/Edit/Delete Transaction flyout
   - Implement Bill attachment upload to Firebase Storage
   - Implement custom billing cycle logic
+
+</details>
 
 ### Phase 3: Dashboard & Charts
 **Goal**: Visualize the user's financial data on the main dashboard.

@@ -4,6 +4,22 @@ import { cn } from "../../lib/utils"
 import { X } from "lucide-react"
 
 const Sheet = ({ open, onOpenChange, children }) => {
+  React.useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && open) {
+        onOpenChange(false);
+      }
+    };
+    
+    if (open) {
+      document.addEventListener('keydown', handleKeyDown);
+    }
+    
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onOpenChange]);
+
   return (
     <AnimatePresence>
       {open && (

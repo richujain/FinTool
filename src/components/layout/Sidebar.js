@@ -1,42 +1,53 @@
-import React from 'react';
-import { Home, PlusCircle, PieChart, Settings } from 'lucide-react';
+import { Home, PieChart, Briefcase, FileText, Settings, Moon, Sun } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../lib/utils';
 
 const NAV_ITEMS = [
-  { name: 'Dashboard', icon: Home, href: '#' },
-  { name: 'Analytics', icon: PieChart, href: '#' },
+  { name: 'Dashboard', icon: Home, href: '/dashboard' },
+  { name: 'Portfolio', icon: Briefcase, href: '/portfolio' },
+  { name: 'Reports', icon: FileText, href: '/reports' },
   { name: 'Settings', icon: Settings, href: '#' },
 ];
 
-export const Sidebar = ({ className, onAddClick }) => {
+export const Sidebar = ({ className }) => {
+  const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <div className={cn("hidden md:flex flex-col w-64 bg-secondary min-h-screen border-r border-border p-4", className)}>
-      <div className="mb-8 px-4">
-        <h1 className="text-2xl font-semibold text-primary">Tracker</h1>
+    <div className={cn("hidden md:flex flex-col w-64 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl min-h-screen border-r border-slate-200/50 dark:border-slate-800/50 p-4 shadow-[4px_0_24px_rgba(0,0,0,0.02)]", className)}>
+      <div className="mb-8 px-4 flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 shadow-lg" />
+          <h1 className="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">FinanceFlow</h1>
+        </div>
       </div>
       
       <nav className="flex-1 space-y-2">
         {NAV_ITEMS.map((item, idx) => {
           const Icon = item.icon;
+          const isActive = location.pathname === item.href || (item.href !== '#' && location.pathname.startsWith(item.href));
           return (
-            <a key={idx} href={item.href} className={cn(
-              "flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors",
-              idx === 0 ? "bg-accent/10 text-accent font-semibold" : "text-muted-foreground hover:bg-secondary-foreground/10 hover:text-foreground"
+            <Link key={idx} to={item.href} className={cn(
+              "flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium",
+              isActive 
+                ? "bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/50 dark:border-slate-700/50" 
+                : "text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
             )}>
               <Icon size={20} />
               <span>{item.name}</span>
-            </a>
+            </Link>
           );
         })}
       </nav>
-
-      <div className="mt-auto">
+      
+      <div className="mt-auto px-4 pb-4">
         <button 
-          onClick={onAddClick}
-          className="w-full flex items-center justify-center space-x-2 bg-accent hover:bg-accent/90 text-white p-3 rounded-lg transition-colors shadow-lg font-semibold"
+          onClick={toggleTheme}
+          className="flex items-center space-x-3 w-full px-4 py-3 rounded-xl transition-all duration-200 font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
         >
-          <PlusCircle size={20} />
-          <span>Add Transaction</span>
+          {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
         </button>
       </div>
     </div>

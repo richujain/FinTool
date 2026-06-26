@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { motion } from "framer-motion";
@@ -14,8 +14,14 @@ export default function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   
-  const { register, googleSignIn } = useAuth();
+  const { currentUser, register, googleSignIn } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (currentUser) {
+      navigate("/dashboard");
+    }
+  }, [currentUser, navigate]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -28,7 +34,6 @@ export default function Register() {
       setError("");
       setLoading(true);
       await register(email, password, name);
-      navigate("/dashboard");
     } catch (err) {
       setError("Failed to create an account. " + err.message);
     } finally {
@@ -41,7 +46,6 @@ export default function Register() {
       setError("");
       setLoading(true);
       await googleSignIn();
-      navigate("/dashboard");
     } catch (err) {
       setError("Failed to sign in with Google. " + err.message);
     } finally {

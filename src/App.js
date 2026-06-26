@@ -1,60 +1,105 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { AppProvider } from './context/AppContext';
+import { FinanceProvider } from './context/FinanceContext';
+import { ToastProvider } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 import AuthGuard from './components/layout/AuthGuard';
 import { AppLayout } from './components/layout/AppLayout';
 import TransactionList from './components/features/TransactionList';
+import CategoryManager from './components/features/CategoryManager';
+import AccountManager from './components/features/AccountManager';
+import TransactionFlyout from './components/features/TransactionFlyout';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import { Activity } from 'lucide-react';
 import './index.css';
 
-// We extract the dashboard content so it can be easily routed to
-function Dashboard() {
+import Dashboard from './pages/Dashboard';
+import Portfolio from './pages/Portfolio';
+import Reports from './pages/Reports';
+
+const PageWrapper = ({ children }) => {
   return (
-    <AppLayout>
-      <div className="py-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Dashboard</h1>
-          <p className="text-muted-foreground mt-1">Here's an overview of your finances.</p>
-        </div>
-        
-        {/* Main content grid */}
-        <div className="max-w-4xl space-y-6">
-          <TransactionList />
-        </div>
-      </div>
-    </AppLayout>
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.2 }}
+    >
+      {children}
+    </motion.div>
   );
-}
+};
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/login" element={<PageWrapper><Login /></PageWrapper>} />
+        <Route path="/register" element={<PageWrapper><Register /></PageWrapper>} />
+        
+        {/* Protected Routes */}
+        <Route 
+          path="/dashboard" 
+          element={
+            <AuthGuard>
+              <FinanceProvider>
+                <PageWrapper><Dashboard /></PageWrapper>
+              </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        <Route 
+          path="/portfolio" 
+          element={
+            <AuthGuard>
+              <FinanceProvider>
+                <AppLayout>
+                  <PageWrapper><Portfolio /></PageWrapper>
+                </AppLayout>
+              </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        <Route 
+          path="/reports" 
+          element={
+            <AuthGuard>
+              <FinanceProvider>
+                <AppLayout>
+                  <PageWrapper><Reports /></PageWrapper>
+                </AppLayout>
+              </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        
+        {/* Fallback routing */}
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AuthProvider>
         {/* AppProvider is wrapped inside AuthProvider so it can potentially access currentUser later */}
         <AppProvider>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            
-            {/* Protected Routes */}
-            <Route 
-              path="/dashboard" 
-              element={
-                <AuthGuard>
-                  <Dashboard />
-                </AuthGuard>
-              } 
-            />
-            
-            {/* Fallback routing */}
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Routes>
+          <ToastProvider>
+            <AnimatedRoutes />
+          </ToastProvider>
         </AppProvider>
       </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

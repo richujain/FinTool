@@ -1,43 +1,24 @@
-# Phase 2: Manual Data Entry & History - Context
+# Phase 2 Context: Core Finance Engine
 
-**Status:** Ready for planning
-**Source:** discuss-phase
+## Domain
+Building the data layer and core CRUD for categories, accounts, and transactions, including custom billing cycle logic and Firebase Storage integration for bill attachments.
 
-<domain>
-## Phase Boundary
+## Decisions
 
-Build the forms to add transactions and the list to view them.
-</domain>
+### 1. Billing Cycle Logic
+- Users select a specific start date (e.g., the 5th). The cycle runs from that date to the day before it in the next month (e.g., 5th to the 4th).
+- **Edge Case handled:** If a user selects a date like the 31st, months with fewer days will cap out at their last valid day (e.g., Feb 28th/29th).
 
-<decisions>
-## Implementation Decisions
+### 2. Category Defaults
+- Pre-populate a standard default list of categories (e.g., Food, Rent, Salary, Utilities) for new users upon first login so they don't start with an empty state.
 
-### Transaction Form Presentation
-- Use a **slide-out panel** (Sheet/Drawer) for the "Add Transaction" form, rather than a full page or a centered modal.
+### 3. Transaction Entry UI
+- The Add/Edit/Delete Transaction UI will be a **side panel** on desktop screens, and a **centered modal** on mobile screens.
 
-### Transaction Fields
-- Standard fields: **Amount, Date, Category, and Description**.
-- **Date** should default to today.
+### 4. Account Balances
+- The `currentBalance` will be stored directly on the Account document for fast reads.
+- **Manual Adjustments:** Users can manually override the balance if it's incorrect. Under the hood, this will automatically generate a "Balance Adjustment" transaction for the difference so that the mathematical ledger stays perfectly balanced.
 
-### Transaction List Display
-- The recent transactions list will be **color-coded by category** to match the predefined category colors (from Phase 1).
-</decisions>
-
-<canonical_refs>
-## Canonical References
-
-**Downstream agents MUST read these before planning or implementing.**
-
-- `ROADMAP.md` — Phase 2 Goal and Success Criteria
-- `.planning/phases/01-project-setup-storage/01-CONTEXT.md` — Prior design decisions (UI colors, context API setup)
-</canonical_refs>
-
-<deferred>
-## Deferred Ideas
-
-None
-</deferred>
-
----
-
-*Phase: 02-manual-data-entry-history*
+## Canonical Refs
+- `ROADMAP.md` (Phase 2)
+- `REQUIREMENTS.md` (Core Finance Engine)

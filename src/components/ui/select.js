@@ -25,7 +25,7 @@ export function SelectTrigger({ className, children }) {
       type="button"
       onClick={() => setOpen(!open)}
       className={cn(
-        "flex h-12 w-full items-center justify-between bg-transparent px-4 py-2 text-sm text-slate-900 transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-50",
+        "flex h-12 w-full items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800/50 px-4 py-2 text-sm text-slate-900 transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-50",
         className
       )}
     >
@@ -35,13 +35,16 @@ export function SelectTrigger({ className, children }) {
   )
 }
 
-export function SelectValue({ placeholder }) {
+export function SelectValue({ placeholder, children }) {
   const { value } = React.useContext(SelectContext)
-  return <span>{value || placeholder}</span>
+  return <span>{children || value || placeholder}</span>
 }
 
-export function SelectContent({ children }) {
+export function SelectContent({ children, position = 'bottom' }) {
   const { open, setOpen } = React.useContext(SelectContext)
+
+  const positionClasses = position === 'top' ? "bottom-full mb-2" : "mt-2";
+  const initialY = position === 'top' ? 10 : -10;
 
   return (
     <AnimatePresence>
@@ -49,11 +52,11 @@ export function SelectContent({ children }) {
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            initial={{ opacity: 0, y: initialY, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            exit={{ opacity: 0, y: initialY, scale: 0.95 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-2 w-full overflow-hidden rounded-xl border border-slate-200/50 bg-white/80 p-1 shadow-lg backdrop-blur-xl dark:border-slate-800/50 dark:bg-slate-900/80"
+            className={cn("absolute z-50 w-full overflow-hidden rounded-xl border border-slate-200/50 bg-white/80 p-1 shadow-lg backdrop-blur-xl dark:border-slate-800/50 dark:bg-slate-900/80", positionClasses)}
           >
             <div className="max-h-[300px] overflow-y-auto">
               {children}

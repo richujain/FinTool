@@ -72,3 +72,21 @@
     @apply bg-dominant text-foreground font-sans;
   }
 }
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Force charts and backgrounds to print colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide navigation elements globally if they don't have Tailwind classes */
+  nav, header, footer {
+    display: none !important;
+  }
+}
