@@ -118,7 +118,9 @@ export default function Reports() {
         <div className="flex flex-wrap items-center gap-3">
           <Select value={selectedMonthStr} onValueChange={setSelectedMonthStr}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue />
+              <SelectValue>
+                {monthOptions.find(o => o.dateValue === selectedMonthStr)?.label || 'Select Month'}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {monthOptions.map(opt => (
@@ -150,14 +152,14 @@ export default function Reports() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 print:hidden"
       >
         <MetricCard title="Total Income" value={currentIncome} mom={incomeMoM} isPositiveGood={true} />
         <MetricCard title="Total Expenses" value={currentExpense} mom={expenseMoM} isPositiveGood={false} />
         <MetricCard title="Net Savings" value={currentSavings} mom={savingsMoM} isPositiveGood={true} />
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 print:hidden">
         {/* Charts */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -212,6 +214,46 @@ export default function Reports() {
             )}
           </div>
         </motion.div>
+      </div>
+
+      {/* Transactions List (Visible in UI and Print) */}
+      <div className="mt-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm print:block print:shadow-none print:border-none print:p-0">
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Transactions</h3>
+        {currentTxs.length === 0 ? (
+          <p className="text-slate-500 text-center py-4">No transactions this cycle.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-700">
+                  <th className="pb-3 font-semibold text-slate-500">Date</th>
+                  <th className="pb-3 font-semibold text-slate-500">Description</th>
+                  <th className="pb-3 font-semibold text-slate-500">Category</th>
+                  <th className="pb-3 font-semibold text-slate-500 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {currentTxs.sort((a,b) => new Date(b.date) - new Date(a.date)).map(tx => {
+                  const category = categories.find(c => c.id === tx.categoryId);
+                  return (
+                    <tr key={tx.id}>
+                      <td className="py-3 text-slate-700 dark:text-slate-300">{new Date(tx.date).toLocaleDateString()}</td>
+                      <td className="py-3 font-medium text-slate-900 dark:text-white">{tx.description}</td>
+                      <td className="py-3 text-slate-600 dark:text-slate-400">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: `${category?.color || '#94a3b8'}20`, color: category?.color || '#94a3b8' }}>
+                          {category?.name || 'Unknown'}
+                        </span>
+                      </td>
+                      <td className={`py-3 text-right font-bold ${tx.type === 'income' ? 'text-emerald-600' : 'text-slate-900 dark:text-white'}`}>
+                        {tx.type === 'income' ? '+' : '-'}${tx.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
     </div>
