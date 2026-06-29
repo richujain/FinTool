@@ -36,6 +36,8 @@ Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vib
 
 - [ ] Add real-time sync for external bank connections (if scope increases)
 - [ ] Implement goal tracking and budgeting alerts
+- [ ] Implement Legacy & Life Insurance "Vault" for storing policies, documents, and instructions
+- [ ] Implement Delegated Emergency Access (Invites and Connection requests for dependents)
 
 ### Out of Scope
 
@@ -50,17 +52,18 @@ Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vib
 | Framer Motion for everything | Ensures the "Apple-level polish" and playful personality | Validated (v0.3) |
 | PWA over Native App | Faster time to market while retaining mobile-first installability | Validated (v0.3) |
 | Custom Billing Cycles | Better aligns with how users actually receive salaries and pay bills | Validated (v0.2) |
+| Option B (Delegated Access) | Allows dependents to log in safely without sharing passwords, providing read-only access to Vault | Active (v0.4) |
 
 ---
 ## Current State
 
-**Version:** v0.3 (Shipped 2026-06-26)
-The application has successfully implemented its MVP requirements. All foundational systems (Firebase Auth/DB, Custom Billing Cycles), analytical tools (Recharts dashboards, Portfolio tracking, Reports), and UX polish (Dark Mode, PWA, Framer Motion transitions) are live.
+**Version:** v0.4 (In Progress)
+The application has successfully implemented its MVP requirements (v0.3) and is now expanding into Legacy & Wealth Management. The current focus is building the "Vault" feature, which includes Life Insurance tracking, secure notes, and a delegated access system for emergency contacts.
 
 ## Next Milestone Goals
-The next major push will focus on expanding functionality beyond manual tracking, potentially including Goal Tracking, Budgeting alerts, or exploring third-party API integration for automated sync.
+Complete Phase 6-8 (v0.4) to establish the family wealth and legacy management workflows, then potentially explore Goal Tracking or Budgeting.
 
-*Last updated: 2026-06-26 after v0.3 milestone completion*
+*Last updated: 2026-06-28 after v0.4 milestone initialization*
 
 ## Evolution
 

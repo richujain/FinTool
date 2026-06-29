@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { AppProvider } from './context/AppContext';
 import { FinanceProvider } from './context/FinanceContext';
+import { VaultProvider } from './context/VaultContext';
 import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
 import AuthGuard from './components/layout/AuthGuard';
@@ -21,6 +22,7 @@ import Dashboard from './pages/Dashboard';
 import Portfolio from './pages/Portfolio';
 import Reports from './pages/Reports';
 import Bills from './pages/Bills';
+import Vault from './pages/Vault';
 
 const PageWrapper = ({ children }) => {
   return (
@@ -86,6 +88,20 @@ const AnimatedRoutes = () => {
                 <AppLayout>
                   <PageWrapper><Bills /></PageWrapper>
                 </AppLayout>
+              </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        <Route 
+          path="/vault" 
+          element={
+            <AuthGuard>
+              <FinanceProvider>
+                <VaultProvider>
+                  <AppLayout>
+                    <PageWrapper><Vault /></PageWrapper>
+                  </AppLayout>
+                </VaultProvider>
               </FinanceProvider>
             </AuthGuard>
           } 

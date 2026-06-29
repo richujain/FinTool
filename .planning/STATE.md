@@ -1,10 +1,11 @@
 # Project State
 
-**Current Phase:** Phase 1: Auth & Foundation
+**Current Milestone:** v0.4 Legacy & Wealth Management
+**Current Phase:** Phase 6: The Vault Foundation
 **Status:** Not Started
 
 ## Context
-The project has just been initialized. The `REQUIREMENTS.md` and `ROADMAP.md` have been generated based on the user's PRD. The next step is to begin planning the first phase.
+Milestone v0.4 has just been initialized. The `REQUIREMENTS.md`, `ROADMAP.md`, and `PROJECT.md` have been updated to include the Legacy & Life Insurance (The "Vault") feature, with Option B selected for Emergency Delegated Access.
 
 ## Next Action
-Run `/gsd-plan-phase 1` to begin planning Phase 1.
+Run `/gsd-plan-phase 6` to begin planning Phase 6.
