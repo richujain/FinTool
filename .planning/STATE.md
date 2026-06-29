@@ -1,11 +1,11 @@
 # Project State
 
 **Current Milestone:** v0.4 Legacy & Wealth Management
-**Current Phase:** Phase 6: The Vault Foundation
-**Status:** Not Started
+**Current Phase:** Phase 7: Emergency Delegated Access
+**Status:** In Progress
 
 ## Context
-Milestone v0.4 has just been initialized. The `REQUIREMENTS.md`, `ROADMAP.md`, and `PROJECT.md` have been updated to include the Legacy & Life Insurance (The "Vault") feature, with Option B selected for Emergency Delegated Access.
+Phase 7 context has been gathered. The Vault will include a new "Family Access" tab for managing connection requests. Invites will be in-app only, with status flags showing who has accepted access.
 
 ## Next Action
-Run `/gsd-plan-phase 6` to begin planning Phase 6.
+Run `/gsd-plan-phase 7` to begin planning Phase 7.
