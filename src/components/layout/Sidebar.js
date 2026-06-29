@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../lib/utils';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 const NAV_ITEMS = [
   { name: 'Dashboard', icon: Home, href: '/dashboard' },
@@ -10,14 +11,14 @@ const NAV_ITEMS = [
   { name: 'Reports', icon: FileText, href: '/reports' },
   { name: 'Bills', icon: Calendar, href: '/bills' },
   { name: 'Vault', icon: Shield, href: '/vault' },
-  { name: 'Settings', icon: Settings, href: '#' },
+  { name: 'Settings', icon: Settings, href: '/settings' },
 ];
 
 export const Sidebar = ({ className }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
-  const { logout } = useAuth();
+  const { logout, currentUser, activeUid, switchProfile, availableProfiles } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -56,6 +57,29 @@ export const Sidebar = ({ className }) => {
       </nav>
       
       <div className="mt-auto px-4 pb-4">
+        {availableProfiles && availableProfiles.length > 0 && (
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 ml-1">Viewing As</p>
+            <Select value={activeUid || currentUser?.uid} onValueChange={switchProfile}>
+              <SelectTrigger className="w-full bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700">
+                <SelectValue placeholder="Select profile">
+                  {activeUid 
+                    ? availableProfiles.find(p => p.ownerId === activeUid)?.ownerEmail || 'Family Member'
+                    : 'My Account'}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={currentUser?.uid}>My Account</SelectItem>
+                {availableProfiles.map(p => (
+                  <SelectItem key={p.ownerId} value={p.ownerId}>
+                    {p.ownerEmail || 'Family Member'}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+
         <button 
           onClick={toggleTheme}
           className="flex items-center space-x-3 w-full px-4 py-3 rounded-xl transition-all duration-200 font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"

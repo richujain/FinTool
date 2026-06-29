@@ -1,5 +1,6 @@
 import React from 'react';
 import { useFinance } from '../../context/FinanceContext';
+import { useAuth } from '../../context/AuthContext';
 import { deleteTransaction } from '../../lib/db';
 import { Trash2, Edit2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,6 +12,7 @@ import { ConfirmModal } from '../ui/confirm-modal';
 
 export default function TransactionList({ transactionsOverride }) {
   const { transactions: contextTransactions, categories, accounts, loading } = useFinance();
+  const { isReadOnly } = useAuth();
   const { addToast } = useToast();
   const transactions = transactionsOverride || contextTransactions;
   const [selectedTx, setSelectedTx] = React.useState(null);
@@ -113,24 +115,28 @@ export default function TransactionList({ transactionsOverride }) {
                     {isExpense ? '-' : '+'}${tx.amount.toFixed(2)}
                   </p>
                   <div className="flex items-center">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEditingTx(tx);
-                      }}
-                      className="text-muted-foreground hover:text-indigo-500 transition-colors p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
-                    >
-                      <Edit2 size={18} />
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setTxToDelete(tx);
-                      }}
-                      className="text-muted-foreground hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50"
-                    >
-                      <Trash2 size={18} />
-                    </button>
+                    {!isReadOnly && (
+                      <>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setEditingTx(tx);
+                          }}
+                          className="text-muted-foreground hover:text-indigo-500 transition-colors p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
+                        >
+                          <Edit2 size={18} />
+                        </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setTxToDelete(tx);
+                          }}
+                          className="text-muted-foreground hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               </motion.li>

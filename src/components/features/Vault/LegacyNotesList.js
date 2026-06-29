@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useVault } from '../../../context/VaultContext';
+import { useAuth } from '../../../context/AuthContext';
 import { Card, CardContent } from '../../ui/card';
 import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
@@ -10,6 +11,7 @@ import { ConfirmModal } from '../../ui/confirm-modal';
 
 export default function LegacyNotesList() {
   const { legacyNotes, loading, addLegacyNote, updateLegacyNote, deleteLegacyNote } = useVault();
+  const { isReadOnly } = useAuth();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -80,16 +82,14 @@ export default function LegacyNotesList() {
           Secure Notes & Instructions
         </h3>
         
+        <Button onClick={handleOpenAdd} size="sm" className={`gap-2 ${isReadOnly ? 'hidden' : ''}`}>
+          <Plus size={16} /> Add Note
+        </Button>
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button onClick={handleOpenAdd} size="sm" className="gap-2">
-              <Plus size={16} /> Add Note
-            </Button>
-          </SheetTrigger>
           <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto">
-            <SheetHeader>
-              <SheetTitle>{editingNote ? 'Edit Note' : 'Add Secure Note'}</SheetTitle>
-            </SheetHeader>
+              <SheetHeader>
+                <SheetTitle>{editingNote ? 'Edit Note' : 'Add Secure Note'}</SheetTitle>
+              </SheetHeader>
             <form onSubmit={handleSubmit} className="space-y-4 mt-6">
               <div className="space-y-2">
                 <Label htmlFor="title">Title</Label>
@@ -138,12 +138,16 @@ export default function LegacyNotesList() {
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-semibold text-lg">{note.title}</h4>
                   <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(note)}>
-                      <Edit2 size={16} className="text-slate-500" />
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(note)}>
-                      <Trash2 size={16} className="text-red-500" />
-                    </Button>
+                    {!isReadOnly && (
+                      <>
+                        <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(note)}>
+                          <Edit2 size={16} className="text-slate-500" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(note)}>
+                          <Trash2 size={16} className="text-red-500" />
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
                 <p className="text-slate-600 dark:text-slate-300 text-sm whitespace-pre-wrap mt-2">

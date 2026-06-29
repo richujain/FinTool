@@ -1,6 +1,7 @@
 export const STORAGE_KEYS = {
   TRANSACTIONS: "my-app-transactions",
-  CATEGORIES: "my-app-categories"
+  CATEGORIES: "my-app-categories",
+  PREFERENCES: "my-app-preferences"
 };
 
 export const loadData = (key, fallback) => {

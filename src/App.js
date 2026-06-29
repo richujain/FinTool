@@ -23,6 +23,7 @@ import Portfolio from './pages/Portfolio';
 import Reports from './pages/Reports';
 import Bills from './pages/Bills';
 import Vault from './pages/Vault';
+import Settings from './pages/Settings';
 
 const PageWrapper = ({ children }) => {
   return (
@@ -103,6 +104,17 @@ const AnimatedRoutes = () => {
                   </AppLayout>
                 </VaultProvider>
               </FinanceProvider>
+            </AuthGuard>
+          } 
+        />
+        
+        <Route 
+          path="/settings" 
+          element={
+            <AuthGuard>
+              <AppLayout>
+                <PageWrapper><Settings /></PageWrapper>
+              </AppLayout>
             </AuthGuard>
           } 
         />

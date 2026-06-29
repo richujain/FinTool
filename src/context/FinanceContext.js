@@ -12,7 +12,7 @@ export function useFinance() {
 }
 
 export function FinanceProvider({ children }) {
-  const { currentUser: user } = useAuth();
+  const { currentUser: user, activeUid } = useAuth();
   
   const [preferences, setPreferences] = useState(null);
   const [categories, setCategories] = useState([]);
@@ -27,7 +27,7 @@ export function FinanceProvider({ children }) {
   const [cycleRange, setCycleRange] = useState(null);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || !activeUid) {
       setPreferences(null);
       setCategories([]);
       setAccounts([]);
@@ -51,9 +51,12 @@ export function FinanceProvider({ children }) {
         setLoading(true);
 
         // 1. Load preferences and initialize defaults
-        const prefs = await getUserPreferences(user.uid);
+        const prefs = await getUserPreferences(activeUid);
         setPreferences(prefs);
-        await initializeDefaultsIfEmpty(user.uid);
+        // Only initialize defaults for the actual logged-in user
+        if (activeUid === user.uid) {
+          await initializeDefaultsIfEmpty(user.uid);
+        }
 
         // Set cycle range
         setCycleRange(getBillingCycleRange(prefs.billingCycleStartDay || 1));
@@ -61,7 +64,7 @@ export function FinanceProvider({ children }) {
         // 2. Setup Real-time Listeners
         
         // Categories
-        const catQ = query(collection(db, 'categories'), where('uid', '==', user.uid));
+        const catQ = query(collection(db, 'categories'), where('uid', '==', activeUid));
         unsubCategories = onSnapshot(catQ, (snapshot) => {
           const catData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           
@@ -83,14 +86,14 @@ export function FinanceProvider({ children }) {
         });
 
         // Accounts
-        const accQ = query(collection(db, 'accounts'), where('uid', '==', user.uid));
+        const accQ = query(collection(db, 'accounts'), where('uid', '==', activeUid));
         unsubAccounts = onSnapshot(accQ, (snapshot) => {
           const accData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           setAccounts(accData);
         });
 
         // Transactions (we load all for now; later we can scope this by cycleRange if needed, but phase 2 calls for core CRUD)
-        const txQ = query(collection(db, 'transactions'), where('uid', '==', user.uid));
+        const txQ = query(collection(db, 'transactions'), where('uid', '==', activeUid));
         unsubTransactions = onSnapshot(txQ, (snapshot) => {
           const txData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           // Sort by date descending
@@ -99,14 +102,14 @@ export function FinanceProvider({ children }) {
         });
 
         // Assets
-        const astQ = query(collection(db, 'assets'), where('uid', '==', user.uid));
+        const astQ = query(collection(db, 'assets'), where('uid', '==', activeUid));
         unsubAssets = onSnapshot(astQ, (snapshot) => {
           const astData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           setAssets(astData);
         });
 
         // Asset History
-        const astHistQ = query(collection(db, 'asset_history'), where('uid', '==', user.uid));
+        const astHistQ = query(collection(db, 'asset_history'), where('uid', '==', activeUid));
         unsubAssetHistory = onSnapshot(astHistQ, (snapshot) => {
           const astHistData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           astHistData.sort((a, b) => {
@@ -121,7 +124,7 @@ export function FinanceProvider({ children }) {
         });
 
         // Recurring Bills
-        const billsQ = query(collection(db, 'recurring_bills'), where('uid', '==', user.uid));
+        const billsQ = query(collection(db, 'recurring_bills'), where('uid', '==', activeUid));
         unsubRecurringBills = onSnapshot(billsQ, (snapshot) => {
           const billsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           setRecurringBills(billsData);
@@ -144,7 +147,7 @@ export function FinanceProvider({ children }) {
       unsubAssetHistory();
       unsubRecurringBills();
     };
-  }, [user]);
+  }, [user, activeUid]);
 
   const value = {
     preferences,

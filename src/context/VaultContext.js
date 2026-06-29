@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { useAuth } from './AuthContext';
 
@@ -10,40 +10,49 @@ export function useVault() {
 }
 
 export function VaultProvider({ children }) {
-  const { currentUser: user } = useAuth();
+  const { currentUser: user, activeUid } = useAuth();
   
   const [policies, setPolicies] = useState([]);
   const [legacyNotes, setLegacyNotes] = useState([]);
+  const [familyMembers, setFamilyMembers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || !activeUid) {
       setPolicies([]);
       setLegacyNotes([]);
+      setFamilyMembers([]);
       setLoading(false);
       return;
     }
 
     setLoading(true);
 
-    const policiesQ = query(collection(db, 'policies'), where('uid', '==', user.uid));
+    const policiesQ = query(collection(db, 'policies'), where('uid', '==', activeUid));
     const unsubPolicies = onSnapshot(policiesQ, (snapshot) => {
       const polData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       setPolicies(polData);
     });
 
-    const notesQ = query(collection(db, 'legacyNotes'), where('uid', '==', user.uid));
+    const notesQ = query(collection(db, 'legacyNotes'), where('uid', '==', activeUid));
     const unsubNotes = onSnapshot(notesQ, (snapshot) => {
       const notesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       setLegacyNotes(notesData);
-      setLoading(false); // Can be improved if we wait for both
+    });
+
+    const connectionsQ = query(collection(db, 'connectionRequests'), where('ownerId', '==', user.uid));
+    const unsubConnections = onSnapshot(connectionsQ, (snapshot) => {
+      const connData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setFamilyMembers(connData);
+      setLoading(false); 
     });
 
     return () => {
       unsubPolicies();
       unsubNotes();
+      unsubConnections();
     };
-  }, [user]);
+  }, [user, activeUid]);
 
   // Policy Actions
   const addPolicy = async (policyData) => {
@@ -89,16 +98,37 @@ export function VaultProvider({ children }) {
     return await deleteDoc(doc(db, 'legacyNotes', id));
   };
 
+  // Family Access Actions
+  const inviteDependent = async (email) => {
+    const inviteId = `${user.uid}_${email}`;
+    return await setDoc(doc(db, 'connectionRequests', inviteId), {
+      ownerId: user.uid,
+      ownerEmail: user.email,
+      dependentEmail: email,
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+  };
+
+  const removeDependent = async (email) => {
+    const inviteId = `${user.uid}_${email}`;
+    return await deleteDoc(doc(db, 'connectionRequests', inviteId));
+  };
+
   const value = {
     policies,
     legacyNotes,
+    familyMembers,
     loading,
     addPolicy,
     updatePolicy,
     deletePolicy,
     addLegacyNote,
     updateLegacyNote,
-    deleteLegacyNote
+    deleteLegacyNote,
+    inviteDependent,
+    removeDependent
   };
 
   return (

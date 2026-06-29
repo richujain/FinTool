@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useAuth } from '../context/AuthContext';
 import { useFinance } from '../context/FinanceContext';
 import { AnimatedCounter } from '../components/ui/animated-counter';
 import { PortfolioTrendChart } from '../components/features/charts/PortfolioTrendChart';
@@ -13,6 +14,7 @@ import { AreaChart, Area } from 'recharts';
 
 export default function Portfolio() {
   const { assets, assetHistory } = useFinance();
+  const { isReadOnly } = useAuth();
   const [selectedAssetForPrice, setSelectedAssetForPrice] = useState(null);
   const [selectedAssetForEdit, setSelectedAssetForEdit] = useState(null);
   const [assetToArchive, setAssetToArchive] = useState(null);
@@ -73,7 +75,7 @@ export default function Portfolio() {
           <p className="text-slate-500 dark:text-slate-400 mt-1">Track your investments and overall net worth.</p>
         </div>
         <div className="self-end sm:self-auto">
-          <AddAssetFlyout />
+          {!isReadOnly && <AddAssetFlyout />}
         </div>
       </div>
 
@@ -172,27 +174,29 @@ export default function Portfolio() {
                         <span className="font-bold text-slate-900 dark:text-white text-lg">
                           ${(asset.currentValue || 0).toLocaleString()}
                         </span>
-                        <div className="flex gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); setSelectedAssetForPrice(asset); }}
-                            className="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded"
-                          >
-                            Update
-                          </button>
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); setSelectedAssetForEdit(asset); }}
-                            className="text-xs font-medium text-slate-600 hover:text-slate-700 bg-slate-100 px-2 py-1 rounded"
-                          >
-                            Edit
-                          </button>
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); setAssetToArchive(asset); }}
-                            className="text-xs font-medium text-red-600 hover:text-red-700 bg-red-50 px-2 py-1 rounded"
-                            title="Mark as Sold/Closed"
-                          >
-                            Sold
-                          </button>
-                        </div>
+                        {!isReadOnly && (
+                          <div className="flex gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button 
+                              onClick={(e) => { e.stopPropagation(); setSelectedAssetForPrice(asset); }}
+                              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded"
+                            >
+                              Update
+                            </button>
+                            <button 
+                              onClick={(e) => { e.stopPropagation(); setSelectedAssetForEdit(asset); }}
+                              className="text-xs font-medium text-slate-600 hover:text-slate-700 bg-slate-100 px-2 py-1 rounded"
+                            >
+                              Edit
+                            </button>
+                            <button 
+                              onClick={(e) => { e.stopPropagation(); setAssetToArchive(asset); }}
+                              className="text-xs font-medium text-red-600 hover:text-red-700 bg-red-50 px-2 py-1 rounded"
+                              title="Mark as Sold/Closed"
+                            >
+                              Sold
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )})}

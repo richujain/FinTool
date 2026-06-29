@@ -8,7 +8,7 @@ import {
   signInWithPopup
 } from "firebase/auth";
 import { auth, db } from "../lib/firebase";
-import { doc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc, collection, query, where, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
 
 const AuthContext = createContext();
 
@@ -19,6 +19,10 @@ export function useAuth() {
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+  // Impersonation state
+  const [activeUid, setActiveUid] = useState(null);
+  const [availableProfiles, setAvailableProfiles] = useState([]);
 
   // Initialize user settings in Firestore
   const initializeUserDoc = async (user) => {
@@ -66,18 +70,61 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
+      if (!user) {
+        setActiveUid(null);
+        setAvailableProfiles([]);
+      }
       setLoading(false);
     });
 
     return unsubscribe;
   }, []);
 
+  // Fetch available profiles (accepted connection requests)
+  useEffect(() => {
+    if (!currentUser?.email) return;
+    const q = query(
+      collection(db, 'connectionRequests'),
+      where('dependentEmail', '==', currentUser.email),
+      where('status', '==', 'accepted')
+    );
+    const unsub = onSnapshot(q, (snapshot) => {
+      setAvailableProfiles(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    });
+    return () => unsub();
+  }, [currentUser]);
+
+  const switchProfile = async (uid) => {
+    if (uid === currentUser?.uid) {
+      setActiveUid(null);
+      return;
+    }
+    setActiveUid(uid);
+    // Log access
+    try {
+      await addDoc(collection(db, 'accessLogs'), {
+        ownerUid: uid,
+        dependentEmail: currentUser.email,
+        timestamp: serverTimestamp()
+      });
+    } catch (error) {
+      console.error("Failed to log access", error);
+    }
+  };
+
+  const currentActiveUid = activeUid || currentUser?.uid;
+  const isReadOnly = !!activeUid && activeUid !== currentUser?.uid;
+
   const value = {
     currentUser,
     login,
     register,
     googleSignIn,
-    logout
+    logout,
+    activeUid: currentActiveUid,
+    isReadOnly,
+    availableProfiles,
+    switchProfile
   };
 
   return (

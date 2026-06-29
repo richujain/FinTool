@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Shield, FileText, Landmark } from 'lucide-react';
+import { Shield, FileText, Landmark, Users } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useAuth } from '../context/AuthContext';
 import LifeInsuranceList from '../components/features/Vault/LifeInsuranceList';
 import LegacyNotesList from '../components/features/Vault/LegacyNotesList';
 import AssetDirectory from '../components/features/Vault/AssetDirectory';
+import FamilyAccessList from '../components/features/Vault/FamilyAccessList';
 
 export default function Vault() {
+  const { isReadOnly } = useAuth();
   const [activeTab, setActiveTab] = useState('insurance');
 
   const tabs = [
@@ -13,6 +16,11 @@ export default function Vault() {
     { id: 'notes', label: 'Legacy Notes', icon: FileText },
     { id: 'assets', label: 'Asset Directory', icon: Landmark },
   ];
+
+  // Only show Family Access to the account owner
+  if (!isReadOnly) {
+    tabs.push({ id: 'family', label: 'Family Access', icon: Users });
+  }
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -53,6 +61,7 @@ export default function Vault() {
         {activeTab === 'insurance' && <LifeInsuranceList />}
         {activeTab === 'notes' && <LegacyNotesList />}
         {activeTab === 'assets' && <AssetDirectory />}
+        {activeTab === 'family' && <FamilyAccessList />}
       </div>
     </div>
   );

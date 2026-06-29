@@ -13,6 +13,10 @@ export const AppProvider = ({ children }) => {
     loadData(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES)
   );
 
+  const [preferences, setPreferences] = useState(() => 
+    loadData(STORAGE_KEYS.PREFERENCES, { currency: 'USD', legacyReminder: false })
+  );
+
   useEffect(() => {
     saveData(STORAGE_KEYS.TRANSACTIONS, transactions);
   }, [transactions]);
@@ -20,6 +24,10 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     saveData(STORAGE_KEYS.CATEGORIES, categories);
   }, [categories]);
+
+  useEffect(() => {
+    saveData(STORAGE_KEYS.PREFERENCES, preferences);
+  }, [preferences]);
 
   const addTransaction = (transaction) => {
     setTransactions(prev => [transaction, ...prev]);
@@ -29,12 +37,18 @@ export const AppProvider = ({ children }) => {
     setTransactions(prev => prev.filter(t => t.id !== id));
   };
 
+  const updatePreference = (key, value) => {
+    setPreferences(prev => ({ ...prev, [key]: value }));
+  };
+
   return (
     <AppContext.Provider value={{
       transactions,
       categories,
+      preferences,
       addTransaction,
-      deleteTransaction
+      deleteTransaction,
+      updatePreference
     }}>
       {children}
     </AppContext.Provider>

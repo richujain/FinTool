@@ -1,10 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { AppLayout } from '../components/layout/AppLayout';
+import { collection, query, where, onSnapshot, doc, updateDoc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
+import { useAuth } from '../context/AuthContext';
 import TransactionList from '../components/features/TransactionList';
 import CategoryManager from '../components/features/CategoryManager';
 import AccountManager from '../components/features/AccountManager';
 import TransactionFlyout from '../components/features/TransactionFlyout';
-import { Activity, TrendingUp, TrendingDown, DollarSign } from 'lucide-react';
+import { Activity, TrendingUp, TrendingDown, DollarSign, Tag } from 'lucide-react';
 import { useFinance } from '../context/FinanceContext';
 import { AnimatedCounter } from '../components/ui/animated-counter';
 import { CategoryDonutChart } from '../components/features/charts/CategoryDonutChart';
@@ -12,7 +15,7 @@ import { IncomeExpenseBarChart } from '../components/features/charts/IncomeExpen
 import { SavingsLineChart } from '../components/features/charts/SavingsLineChart';
 import { getPreviousBillingCycleRange, getYearRange, getAllTimeRange } from '../lib/dateUtils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Bell, Calendar, ChevronRight } from 'lucide-react';
+import { Bell, Calendar, ChevronRight, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { parseISO, differenceInDays } from 'date-fns';
 
@@ -24,9 +27,12 @@ const TIMEFRAME_LABELS = {
 };
 
 export default function Dashboard() {
+  const { currentUser, isReadOnly } = useAuth();
   const { transactions, categories, preferences, cycleRange, recurringBills } = useFinance();
   const [timeframe, setTimeframe] = useState('thisMonth');
   const [categoryFilter, setCategoryFilter] = useState(null);
+  const [pendingInvites, setPendingInvites] = useState([]);
+  const transactionListRef = useRef(null);
 
   // Compute the current active date range
   const activeRange = useMemo(() => {
@@ -76,6 +82,34 @@ export default function Dashboard() {
   const handleTimeframeChange = (val) => {
     setTimeframe(val);
     setCategoryFilter(null); // Clear filter to avoid ghost towns
+  };
+
+  const handleCategoryClick = (catId) => {
+    setCategoryFilter(catId);
+    if (catId) {
+      setTimeout(() => {
+        if (transactionListRef.current) {
+          transactionListRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 50);
+    }
+  };
+
+  useEffect(() => {
+    if (!currentUser?.email) return;
+    const q = query(
+      collection(db, 'connectionRequests'), 
+      where('dependentEmail', '==', currentUser.email), 
+      where('status', '==', 'pending')
+    );
+    const unsub = onSnapshot(q, (snapshot) => {
+      setPendingInvites(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    });
+    return () => unsub();
+  }, [currentUser]);
+
+  const handleAcceptInvite = async (inviteId) => {
+    await updateDoc(doc(db, 'connectionRequests', inviteId), { status: 'accepted' });
   };
 
   const isDeficit = totals.savings < 0;
@@ -148,9 +182,13 @@ export default function Dashboard() {
             <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Your financial summary at a glance.</p>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-3 self-end md:self-auto">
-            <CategoryManager />
-            <AccountManager />
-            <TransactionFlyout />
+            {!isReadOnly && (
+              <>
+                <CategoryManager />
+                <AccountManager />
+                <TransactionFlyout />
+              </>
+            )}
           </div>
         </div>
 
@@ -180,6 +218,27 @@ export default function Dashboard() {
             </button>
           )}
         </div>
+
+        {/* Pending Invites Banner */}
+        {pendingInvites.map(invite => (
+          <div key={invite.id} className="mb-6 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+            <div className="flex items-center space-x-3">
+              <div className="p-2 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-500 rounded-full">
+                <Users size={20} />
+              </div>
+              <div>
+                <h3 className="font-semibold text-indigo-800 dark:text-indigo-500">Family Access Invitation</h3>
+                <p className="text-sm text-indigo-700 dark:text-indigo-600/80">You have been invited to view a family member's Vault.</p>
+              </div>
+            </div>
+            <button 
+              onClick={() => handleAcceptInvite(invite.id)}
+              className="flex items-center text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg transition-colors"
+            >
+              Accept Invite
+            </button>
+          </div>
+        ))}
 
         {/* Upcoming Reminders Widget */}
         {upcomingBills.length > 0 && (
@@ -243,7 +302,7 @@ export default function Dashboard() {
           <CategoryDonutChart 
             transactions={timeframeTransactions} 
             categories={categories} 
-            onCategoryClick={setCategoryFilter}
+            onCategoryClick={handleCategoryClick}
             activeCategory={categoryFilter}
           />
           <IncomeExpenseBarChart transactions={timeframeTransactions} />
@@ -253,7 +312,25 @@ export default function Dashboard() {
         </div>
 
         {/* Transaction List */}
-        <div className="max-w-4xl space-y-6">
+        <div className="max-w-4xl space-y-6 pt-4" ref={transactionListRef}>
+          {categoryFilter && (
+            <div className="flex items-center justify-between bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-800/50 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-indigo-100 dark:bg-indigo-900/50 rounded-lg">
+                  <Tag size={18} />
+                </div>
+                <span className="font-medium text-sm sm:text-base">
+                  Showing filtered transactions for <span className="font-bold">{categories.find(c => c.id === categoryFilter)?.name || 'selected category'}</span>
+                </span>
+              </div>
+              <button 
+                onClick={() => setCategoryFilter(null)}
+                className="text-sm font-semibold hover:text-indigo-900 dark:hover:text-indigo-200 bg-white/50 dark:bg-black/20 hover:bg-white dark:hover:bg-black/40 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                Clear
+              </button>
+            </div>
+          )}
           <TransactionList transactionsOverride={listTransactions} />
         </div>
       </div>

@@ -16,7 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Bills() {
   const { recurringBills, setRecurringBills, accounts, categories } = useFinance();
-  const { currentUser } = useAuth();
+  const { currentUser, isReadOnly } = useAuth();
   const { addToast } = useToast();
   const showToast = (message, type) => addToast({ message });
   
@@ -166,14 +166,16 @@ export default function Bills() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Bills & Subscriptions</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">Manage your recurring payments and reminders.</p>
         </div>
-        <Button onClick={() => {
-          setSelectedBill(null);
-          setFormData({ name: '', amount: '', frequency: 'monthly', dueDate: 1, autoLogTransaction: true, categoryId: '' });
-          setIsAddOpen(true);
-        }}>
-          <Plus size={18} className="mr-2" />
-          Add Bill
-        </Button>
+        {!isReadOnly && (
+          <Button onClick={() => {
+            setSelectedBill(null);
+            setFormData({ name: '', amount: '', frequency: 'monthly', dueDate: 1, autoLogTransaction: true, categoryId: '' });
+            setIsAddOpen(true);
+          }}>
+            <Plus size={18} className="mr-2" />
+            Add Bill
+          </Button>
+        )}
       </div>
 
       <div className="flex space-x-1 p-1 bg-slate-100/50 dark:bg-slate-800/50 rounded-xl w-fit">
@@ -232,9 +234,11 @@ export default function Bills() {
                         <p className="font-bold text-lg text-slate-900 dark:text-white">${bill.amount.toFixed(2)}</p>
                         <p className="text-xs text-slate-500 uppercase">{bill.frequency}</p>
                       </div>
-                      <Button onClick={() => handleOpenPay(bill)} variant="default" size="sm">
-                        Mark Paid
-                      </Button>
+                      {!isReadOnly && (
+                        <Button onClick={() => handleOpenPay(bill)} variant="default" size="sm">
+                          Mark Paid
+                        </Button>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
@@ -260,20 +264,22 @@ export default function Bills() {
                         <p className="text-xs text-slate-500 capitalize">{bill.frequency}</p>
                       </div>
                     </div>
-                    <div className="flex space-x-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-indigo-600" onClick={() => {
-                        setSelectedBill(bill);
-                        setFormData({
-                          name: bill.name, amount: bill.amount.toString(), frequency: bill.frequency, dueDate: bill.dueDate, autoLogTransaction: bill.autoLogTransaction, categoryId: bill.categoryId || ''
-                        });
-                        setIsAddOpen(true);
-                      }}>
-                        <Edit2 size={14} />
-                      </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-rose-600" onClick={() => handleDelete(bill.id)}>
-                        <Trash2 size={14} />
-                      </Button>
-                    </div>
+                    {!isReadOnly && (
+                      <div className="flex space-x-1">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-indigo-600" onClick={() => {
+                          setSelectedBill(bill);
+                          setFormData({
+                            name: bill.name, amount: bill.amount.toString(), frequency: bill.frequency, dueDate: bill.dueDate, autoLogTransaction: bill.autoLogTransaction, categoryId: bill.categoryId || ''
+                          });
+                          setIsAddOpen(true);
+                        }}>
+                          <Edit2 size={14} />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-rose-600" onClick={() => handleDelete(bill.id)}>
+                          <Trash2 size={14} />
+                        </Button>
+                      </div>
+                    )}
                   </div>
                   
                   <div className="flex justify-between items-end">

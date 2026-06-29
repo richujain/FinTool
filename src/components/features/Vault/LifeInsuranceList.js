@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useVault } from '../../../context/VaultContext';
+import { useAuth } from '../../../context/AuthContext';
 import { Card, CardContent } from '../../ui/card';
 import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
@@ -10,6 +11,7 @@ import { ConfirmModal } from '../../ui/confirm-modal';
 
 export default function LifeInsuranceList() {
   const { policies, loading, addPolicy, updatePolicy, deletePolicy } = useVault();
+  const { isReadOnly } = useAuth();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [editingPolicy, setEditingPolicy] = useState(null);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -80,21 +82,19 @@ export default function LifeInsuranceList() {
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
           <Shield className="text-indigo-500" size={20} />
-          Life Insurance
+          Life Insurance {isReadOnly ? '(READ ONLY)' : ''}
         </h3>
         
+        <Button onClick={handleOpenAdd} size="sm" className={`gap-2 ${isReadOnly ? 'hidden' : ''}`}>
+          <Plus size={16} /> Add Policy
+        </Button>
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button onClick={handleOpenAdd} size="sm" className="gap-2">
-              <Plus size={16} /> Add Policy
-            </Button>
-          </SheetTrigger>
           <SheetContent side="right" className="w-full sm:max-w-md">
-            <SheetHeader>
-              <SheetTitle>{editingPolicy ? 'Edit Policy' : 'Add Policy'}</SheetTitle>
-            </SheetHeader>
-            <form onSubmit={handleSubmit} className="space-y-4 mt-6">
-              <div className="space-y-2">
+              <SheetHeader>
+                <SheetTitle>{editingPolicy ? 'Edit Policy' : 'Add Policy'}</SheetTitle>
+              </SheetHeader>
+              <form onSubmit={handleSubmit} className="space-y-4 mt-6">
+                <div className="space-y-2">
                 <Label htmlFor="provider">Provider</Label>
                 <Input 
                   id="provider"
@@ -191,12 +191,16 @@ export default function LifeInsuranceList() {
                     <p className="text-sm text-slate-500 dark:text-slate-400">{policy.type} Life • #{policy.policyNumber}</p>
                   </div>
                   <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(policy)}>
-                      <Edit2 size={16} className="text-slate-500" />
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(policy)}>
-                      <Trash2 size={16} className="text-red-500" />
-                    </Button>
+                    {!isReadOnly && (
+                      <>
+                        <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(policy)}>
+                          <Edit2 size={16} className="text-slate-500" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(policy)}>
+                          <Trash2 size={16} className="text-red-500" />
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
                 
