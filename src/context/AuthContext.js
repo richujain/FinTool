@@ -5,7 +5,10 @@ import {
   signOut, 
   onAuthStateChanged,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  updateProfile,
+  updatePassword,
+  deleteUser
 } from "firebase/auth";
 import { auth, db } from "../lib/firebase";
 import { doc, setDoc, getDoc, collection, query, where, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
@@ -67,6 +70,18 @@ export function AuthProvider({ children }) {
     return signOut(auth);
   }
 
+  function updateUserProfile(displayName) {
+    return updateProfile(currentUser, { displayName });
+  }
+
+  function updateUserPassword(newPassword) {
+    return updatePassword(currentUser, newPassword);
+  }
+
+  function deleteUserAccount() {
+    return deleteUser(currentUser);
+  }
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
@@ -121,6 +136,9 @@ export function AuthProvider({ children }) {
     register,
     googleSignIn,
     logout,
+    updateUserProfile,
+    updateUserPassword,
+    deleteUserAccount,
     activeUid: currentActiveUid,
     isReadOnly,
     availableProfiles,

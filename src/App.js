@@ -112,9 +112,11 @@ const AnimatedRoutes = () => {
           path="/settings" 
           element={
             <AuthGuard>
-              <AppLayout>
-                <PageWrapper><Settings /></PageWrapper>
-              </AppLayout>
+              <VaultProvider>
+                <AppLayout>
+                  <PageWrapper><Settings /></PageWrapper>
+                </AppLayout>
+              </VaultProvider>
             </AuthGuard>
           } 
         />
