@@ -6,6 +6,7 @@ import LifeInsuranceList from '../components/features/Vault/LifeInsuranceList';
 import LegacyNotesList from '../components/features/Vault/LegacyNotesList';
 import AssetDirectory from '../components/features/Vault/AssetDirectory';
 import FamilyAccessList from '../components/features/Vault/FamilyAccessList';
+import LegacyCheckupBanner from '../components/features/LegacyCheckupBanner';
 
 export default function Vault() {
   const { isReadOnly } = useAuth();
@@ -34,6 +35,8 @@ export default function Vault() {
           </p>
         </div>
       </div>
+
+      <LegacyCheckupBanner />
 
       <div className="flex space-x-1 p-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-xl overflow-x-auto">
         {tabs.map((tab) => {
