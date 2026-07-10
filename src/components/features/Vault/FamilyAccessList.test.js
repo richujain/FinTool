@@ -107,4 +107,68 @@ describe('FamilyAccessList permission toggles', () => {
       message: "Couldn't update access — please try again.",
     }));
   });
+
+  test('a pending member can also be expanded and toggled, not just accepted members', async () => {
+    const updatePermissions = jest.fn().mockResolvedValue();
+    mockUseVault.mockReturnValue({
+      familyMembers: [{ ...baseMember, status: 'pending' }],
+      loading: false,
+      inviteDependent: jest.fn(),
+      removeDependent: jest.fn(),
+      updatePermissions,
+    });
+    mockUseAuth.mockReturnValue({ isReadOnly: false });
+    render(<FamilyAccessList />);
+
+    const chevronButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    fireEvent.click(chevronButtons[0]);
+
+    expect(screen.getAllByRole('switch')).toHaveLength(4);
+
+    const billsRow = screen.getByText('Bills').closest('div').parentElement;
+    fireEvent.click(billsRow.querySelector('[role="switch"]'));
+
+    await waitFor(() => expect(updatePermissions).toHaveBeenCalledWith('conn-1', {
+      dashboard: true,
+      bills: false,
+      portfolio: true,
+      transactions: true,
+    }));
+  });
+});
+
+describe('FamilyAccessList invite form permission pickers', () => {
+  test('Send Invite sheet shows 4 permission toggles defaulting to checked, and submits them with the invite', async () => {
+    const inviteDependent = jest.fn().mockResolvedValue();
+    mockUseVault.mockReturnValue({
+      familyMembers: [],
+      loading: false,
+      inviteDependent,
+      removeDependent: jest.fn(),
+      updatePermissions: jest.fn().mockResolvedValue(),
+    });
+    mockUseAuth.mockReturnValue({ isReadOnly: false });
+    render(<FamilyAccessList />);
+
+    fireEvent.click(screen.getByText('Invite Member'));
+
+    const switches = screen.getAllByRole('switch');
+    expect(switches).toHaveLength(4);
+    switches.forEach(sw => expect(sw).toHaveAttribute('aria-checked', 'true'));
+
+    const portfolioRow = screen.getByText('Portfolio').closest('div');
+    fireEvent.click(portfolioRow.querySelector('[role="switch"]'));
+
+    fireEvent.change(screen.getByPlaceholderText('dependent@example.com'), {
+      target: { value: 'new-member@example.com' },
+    });
+    fireEvent.click(screen.getByText('Send Invite'));
+
+    await waitFor(() => expect(inviteDependent).toHaveBeenCalledWith('new-member@example.com', {
+      dashboard: true,
+      bills: true,
+      portfolio: false,
+      transactions: true,
+    }));
+  });
 });

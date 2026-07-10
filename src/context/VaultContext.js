@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { useAuth } from './AuthContext';
+import { DEFAULT_PERMISSIONS } from '../lib/permissions';
 
 const VaultContext = createContext();
 
@@ -99,13 +100,14 @@ export function VaultProvider({ children }) {
   };
 
   // Family Access Actions
-  const inviteDependent = async (email) => {
+  const inviteDependent = async (email, permissions) => {
     const inviteId = `${user.uid}_${email}`;
     return await setDoc(doc(db, 'connectionRequests', inviteId), {
       ownerId: user.uid,
       ownerEmail: user.email,
       dependentEmail: email,
       status: 'pending',
+      permissions: permissions || DEFAULT_PERMISSIONS,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     });

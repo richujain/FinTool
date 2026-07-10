@@ -19,12 +19,14 @@ export default function FamilyAccessList() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [expandedId, setExpandedId] = useState(null);
+  const [invitePermissions, setInvitePermissions] = useState(mergePermissions());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (email) {
-      await inviteDependent(email);
+      await inviteDependent(email, invitePermissions);
       setEmail('');
+      setInvitePermissions(mergePermissions());
       setIsSheetOpen(false);
     }
   };
@@ -63,6 +65,26 @@ export default function FamilyAccessList() {
                 <p className="text-xs text-slate-500">
                   They will be able to view your Vault by signing in with this email.
                 </p>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Page Access</Label>
+                <p className="text-xs text-slate-500">
+                  Choose what they can see. You can change this anytime, before or after they accept.
+                </p>
+                <div className="bg-slate-50/50 dark:bg-slate-800/50 rounded-lg p-3 space-y-2">
+                  {PERMISSION_KEYS.map(key => (
+                    <div key={key} className="flex items-center justify-between">
+                      <p className="text-sm font-medium">{PAGE_LABELS[key]}</p>
+                      <Switch
+                        checked={invitePermissions[key]}
+                        onCheckedChange={(checked) =>
+                          setInvitePermissions(prev => ({ ...prev, [key]: Boolean(checked) }))
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="pt-4">
@@ -107,15 +129,13 @@ export default function FamilyAccessList() {
                   </div>
                   {!isReadOnly && (
                     <div className="flex items-center">
-                      {member.status === 'accepted' && (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setExpandedId(expandedId === member.id ? null : member.id)}
-                        >
-                          {expandedId === member.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                        </Button>
-                      )}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setExpandedId(expandedId === member.id ? null : member.id)}
+                      >
+                        {expandedId === member.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                      </Button>
                       <Button variant="ghost" size="icon" onClick={() => removeDependent(member.dependentEmail)} className="opacity-0 group-hover:opacity-100 transition-opacity">
                         <Trash2 size={16} className="text-red-500" />
                       </Button>
