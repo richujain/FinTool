@@ -4,13 +4,13 @@ milestone: v0.4
 milestone_name: Legacy & Wealth Management
 current_phase: 08
 status: executing
-stopped_at: Paused at 08-02 Task 2 checkpoint (manual Firestore rules verification required)
-last_updated: "2026-07-10T23:02:12.856Z"
+stopped_at: Completed 08-03-PLAN.md
+last_updated: "2026-07-10T23:09:44.633Z"
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 6
-  completed_plans: 3
+  completed_plans: 4
   percent: 33
 ---
 
@@ -30,16 +30,19 @@ Run `/gsd-plan-phase 7` to begin planning Phase 7.
 
 ## Session
 
-**Last session:** 2026-07-10T23:02:12.850Z
-**Stopped at:** Paused at 08-02 Task 2 checkpoint (manual Firestore rules verification required)
-**Resume file:** .planning/phases/08-dependent-read-only-views-polish-pending/08-02-PLAN.md
+**Last session:** 2026-07-10T23:09:44.623Z
+**Stopped at:** Completed 08-03-PLAN.md
+**Resume file:** None
 
 ## Performance Metrics
 
 | Phase | Plan | Duration | Notes |
 |-------|------|----------|-------|
 | Phase 08 P01 | 20min | 3 tasks | 9 files |
+| Phase 08 P03 | 3min | 3 tasks | 7 files |
 
 ## Decisions
 
 - [Phase ?]: permissions.js is the single vocabulary for the 4 gated pages (dashboard/bills/portfolio/transactions) — every consumer imports from here rather than retyping keys
+- [Phase ?]: AccessRestricted.js and LegacyCheckupBanner.js built as reusable shared components for plan 08-05's Bills/Portfolio gating and Vault.js banner placement
+- [Phase ?]: LegacyCheckupBanner dismiss is session-only local state, no Firestore write -- reappears next session per CONTEXT.md Open Question 1 resolution

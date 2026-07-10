@@ -45,7 +45,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 08-03-PLAN.md — Dashboard page/section gating + Legacy Checkup banner
+- [x] 08-03-PLAN.md — Dashboard page/section gating + Legacy Checkup banner
 - [ ] 08-04-PLAN.md — Family Access per-page permission toggle UI
 
 **Wave 3** *(blocked on Wave 2 completion)*
