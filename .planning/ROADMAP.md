@@ -50,7 +50,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 08-05-PLAN.md — Bills/Portfolio gating + Vault page Legacy Checkup banner
+- [x] 08-05-PLAN.md — Bills/Portfolio gating + Vault page Legacy Checkup banner
 
 <details>
 <summary>✅ v0.3 Full App & PWA Polish (Phase 3-5) — SHIPPED 2026-06-26</summary>

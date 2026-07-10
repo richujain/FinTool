@@ -4,13 +4,13 @@ milestone: v0.4
 milestone_name: Legacy & Wealth Management
 current_phase: 08
 status: executing
-stopped_at: Completed 08-04-PLAN.md
-last_updated: "2026-07-10T23:16:11.962Z"
+stopped_at: Completed 08-05-PLAN.md
+last_updated: "2026-07-11T04:49:19+05:30"
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
   percent: 33
 ---
 
@@ -30,8 +30,8 @@ Run `/gsd-plan-phase 7` to begin planning Phase 7.
 
 ## Session
 
-**Last session:** 2026-07-10T23:16:11.957Z
-**Stopped at:** Completed 08-04-PLAN.md
+**Last session:** 2026-07-11T04:49:19+05:30
+**Stopped at:** Completed 08-05-PLAN.md (08-02-PLAN.md remains outstanding — non-autonomous, blocked on Firestore rules deployment checkpoint)
 **Resume file:** None
 
 ## Performance Metrics
@@ -41,6 +41,7 @@ Run `/gsd-plan-phase 7` to begin planning Phase 7.
 | Phase 08 P01 | 20min | 3 tasks | 9 files |
 | Phase 08 P03 | 3min | 3 tasks | 7 files |
 | Phase 08 P04 | 12min | 2 tasks | 2 files |
+| Phase 08 P05 | 1min | 3 tasks | 6 files |
 
 ## Decisions
 
@@ -48,3 +49,4 @@ Run `/gsd-plan-phase 7` to begin planning Phase 7.
 - [Phase ?]: AccessRestricted.js and LegacyCheckupBanner.js built as reusable shared components for plan 08-05's Bills/Portfolio gating and Vault.js banner placement
 - [Phase ?]: LegacyCheckupBanner dismiss is session-only local state, no Firestore write -- reappears next session per CONTEXT.md Open Question 1 resolution
 - [Phase ?]: Combined Task 1+2 into a single commit — both edit the same FamilyAccessList.js render tree and the plan's own Task 1 verify note defers testing to Task 2
+- [Phase ?]: Bills.js, Portfolio.js, and Vault.js reuse plan 08-03's AccessRestricted/LegacyCheckupBanner components verbatim with no new shared components -- full parity achieved across all 3 gated pages and both required banner placements
