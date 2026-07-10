@@ -335,14 +335,14 @@ match /connectionRequests/{requestId} {
 
 **Risk note:** A2 is the only assumption with real product-decision weight — flag it back to the user/discuss-phase if the planner wants firmer footing before writing tasks that add component-level "Access restricted" gating beyond nav-hiding.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should the Legacy Checkup banner be dismissible, and if so per-session or persistent?**
+1. **Should the Legacy Checkup banner be dismissible, and if so per-session or persistent?** — **RESOLVED:** session-only dismiss, per this section's own recommendation. Implemented in plan `08-03` Task 2 (local component state, no new Firestore field).
    - What we know: D-10 says owner-only visibility; CONTEXT.md explicitly defers exact dismiss behavior to Claude's discretion ("default to a reasonable, non-intrusive dismiss behavior").
    - What's unclear: Whether dismissal should persist across sessions (would need a new Firestore field like `legacyCheckupDismissedAt` on the `users` doc) or reset each session (simplest — local component state only, no backend write).
    - Recommendation: Default to session-only dismiss (local `useState`, resets on reload/new session) to avoid a new Firestore write path for a "yearly reminder" — a banner that reappears on next login is acceptable and simpler. If the user wants "dismiss for 30 days" style persistence, that requires a `lastDismissedAt` field on the `users` doc (already has a `settings` map per `initializeUserDoc` — could nest there) and is a bigger scope increase the planner should surface as a discretionary call, not assume.
 
-2. **Should component-level "Access restricted" gating be added alongside nav-hiding (Pitfall 3 / A2)?**
+2. **Should component-level "Access restricted" gating be added alongside nav-hiding (Pitfall 3 / A2)?** — **RESOLVED:** yes, add it. Implemented via the new `AccessRestricted` component in plans `08-03` (Dashboard/TransactionList) and `08-05` (Bills/Portfolio).
    - What we know: D-05 only locks nav hiding; D-01/D-02 established dependents CAN view transactional data by default and no additional DB-level lockdown is needed for that baseline case.
    - What's unclear: Whether the *restricted* case (owner has explicitly toggled a page off for a specific dependent) should be enforced beyond nav-hiding, given a dependent could still navigate directly to a hidden page's URL.
    - Recommendation: Add lightweight component-level gating (cheap, reuses existing `isReadOnly` conditional-render idiom) as defense-in-depth. This is a component-level UI change only — no Firestore rules changes needed for the restricted pages themselves, since D-01/D-02 already established the underlying data access model doesn't need DB-level lockout.

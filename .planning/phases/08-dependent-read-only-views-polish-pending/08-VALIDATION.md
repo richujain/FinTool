@@ -1,9 +1,9 @@
 ---
 phase: 8
 slug: dependent-read-only-views-polish-pending
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: approved
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-07-11
 ---
 
@@ -51,12 +51,14 @@ created: 2026-07-11
 
 ## Wave 0 Requirements
 
-- [ ] `src/components/layout/Sidebar.test.js` — RTL test for permission-based nav filtering
-- [ ] `src/components/layout/BottomNav.test.js` — same, plus regression coverage for the new `useAuth` import
-- [ ] `src/pages/Dashboard.test.js` — RTL test for TransactionList section gating + Legacy Checkup banner
-- [ ] `src/context/AuthContext.test.js` — unit test for the `{ ...DEFAULT_PERMISSIONS, ...doc.permissions }` merge/default logic
-- [ ] `src/test-utils.js` (or similar) — minimal mock-provider helper for `AuthContext`/`VaultContext`, since no such helper exists in the repo yet
-- [ ] Fix or remove stale `src/App.test.js` boilerplate ("renders learn react link") so `CI=true npm test` is a meaningful gate
+*Reconciled against the final plans (08-01 through 08-05) — see plan-checker verification, 2026-07-11.*
+
+- [x] `src/lib/permissions.js` + `src/lib/permissions.test.js` — pure-function unit tests for the `derivePermissions`/`mergePermissions` default-merge logic (D-04), covered in plan `08-01` Task 1. Supersedes the originally-anticipated `src/context/AuthContext.test.js` — the merge logic is tested as a pure function instead of through the full context, which is equivalent (arguably better) coverage.
+- [x] `src/components/layout/Sidebar.test.js` — RTL test for permission-based nav filtering, plan `08-01`.
+- [x] `src/components/layout/BottomNav.test.js` — same, plus regression coverage for the new `useAuth` import, plan `08-01`.
+- [x] `src/pages/Dashboard.test.js` — RTL test for TransactionList section gating + Legacy Checkup banner, plan `08-03`.
+- [x] Fix stale `src/App.test.js` boilerplate ("renders learn react link") so `CI=true npm test` is a meaningful gate — plan `08-01` Task 1.
+- [ ] `src/test-utils.js` (shared mock-provider helper) — intentionally not built. Each plan mocks `AuthContext`/`VaultContext` inline via `jest.mock(...)` instead; equivalent coverage without introducing a shared test-infra file this phase doesn't otherwise need.
 
 ---
 
@@ -72,11 +74,11 @@ created: 2026-07-11
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-07-11 (gsd-plan-checker: 0 blockers, 3 warnings — all resolved via doc reconciliation)
