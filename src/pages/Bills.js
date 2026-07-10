@@ -13,10 +13,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Switch } from '../components/ui/switch';
 import { useToast } from '../context/ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import AccessRestricted from '../components/features/AccessRestricted';
 
 export default function Bills() {
   const { recurringBills, setRecurringBills, accounts, categories } = useFinance();
-  const { currentUser, isReadOnly } = useAuth();
+  const { currentUser, isReadOnly, permissions } = useAuth();
   const { addToast } = useToast();
   const showToast = (message, type) => addToast({ message });
   
@@ -158,6 +159,14 @@ export default function Bills() {
       setIsPaying(false);
     }
   };
+
+  if (isReadOnly && !permissions.bills) {
+    return (
+      <div className="space-y-6 max-w-4xl mx-auto">
+        <AccessRestricted message="The account owner hasn't shared Bills with you. Ask them to update your access in Family Access." />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
