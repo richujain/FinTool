@@ -1,18 +1,24 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useVault } from '../../../context/VaultContext';
 import { useAuth } from '../../../context/AuthContext';
+import { useToast } from '../../../context/ToastContext';
+import { PERMISSION_KEYS, PAGE_LABELS, mergePermissions } from '../../../lib/permissions';
 import { Card, CardContent } from '../../ui/card';
 import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
 import { Label } from '../../ui/label';
+import { Switch } from '../../ui/switch';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../../ui/sheet';
-import { Users, Plus, Trash2, Mail, Clock, CheckCircle2 } from 'lucide-react';
+import { Users, Plus, Trash2, Mail, Clock, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function FamilyAccessList() {
-  const { familyMembers, loading, inviteDependent, removeDependent } = useVault();
+  const { familyMembers, loading, inviteDependent, removeDependent, updatePermissions } = useVault();
   const { isReadOnly } = useAuth();
+  const { addToast } = useToast();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [email, setEmail] = useState('');
+  const [expandedId, setExpandedId] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -100,11 +106,60 @@ export default function FamilyAccessList() {
                     </div>
                   </div>
                   {!isReadOnly && (
-                    <Button variant="ghost" size="icon" onClick={() => removeDependent(member.dependentEmail)} className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Trash2 size={16} className="text-red-500" />
-                    </Button>
+                    <div className="flex items-center">
+                      {member.status === 'accepted' && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setExpandedId(expandedId === member.id ? null : member.id)}
+                        >
+                          {expandedId === member.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                        </Button>
+                      )}
+                      <Button variant="ghost" size="icon" onClick={() => removeDependent(member.dependentEmail)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Trash2 size={16} className="text-red-500" />
+                      </Button>
+                    </div>
                   )}
                 </div>
+
+                <AnimatePresence>
+                  {expandedId === member.id && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="bg-slate-50/50 dark:bg-slate-800/50 rounded-lg p-3 mt-3 space-y-2"
+                    >
+                      {PERMISSION_KEYS.map(key => {
+                        const currentPermissions = mergePermissions(member.permissions);
+                        const isEnabled = currentPermissions[key];
+                        return (
+                          <div key={key} className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-medium">{PAGE_LABELS[key]}</p>
+                              {!isEnabled && (
+                                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                  Hidden from {member.dependentEmail}'s menu
+                                </p>
+                              )}
+                            </div>
+                            <Switch
+                              checked={isEnabled}
+                              onCheckedChange={async (checked) => {
+                                try {
+                                  await updatePermissions(member.id, { ...mergePermissions(member.permissions), [key]: Boolean(checked) });
+                                } catch (err) {
+                                  addToast({ message: "Couldn't update access — please try again." });
+                                }
+                              }}
+                            />
+                          </div>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </CardContent>
             </Card>
           ))}
