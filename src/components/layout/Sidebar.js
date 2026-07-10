@@ -6,10 +6,10 @@ import { cn } from '../../lib/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 const NAV_ITEMS = [
-  { name: 'Dashboard', icon: Home, href: '/dashboard' },
-  { name: 'Portfolio', icon: Briefcase, href: '/portfolio' },
+  { name: 'Dashboard', icon: Home, href: '/dashboard', permissionKey: 'dashboard' },
+  { name: 'Portfolio', icon: Briefcase, href: '/portfolio', permissionKey: 'portfolio' },
   { name: 'Reports', icon: FileText, href: '/reports' },
-  { name: 'Bills', icon: Calendar, href: '/bills' },
+  { name: 'Bills', icon: Calendar, href: '/bills', permissionKey: 'bills' },
   { name: 'Vault', icon: Shield, href: '/vault' },
   { name: 'Settings', icon: Settings, href: '/settings' },
 ];
@@ -18,7 +18,8 @@ export const Sidebar = ({ className }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
-  const { logout, currentUser, activeUid, switchProfile, availableProfiles } = useAuth();
+  const { logout, currentUser, activeUid, switchProfile, availableProfiles, isReadOnly, permissions } = useAuth();
+  const visibleNavItems = NAV_ITEMS.filter(item => !isReadOnly || !item.permissionKey || permissions[item.permissionKey]);
 
   const handleLogout = async () => {
     try {
@@ -39,7 +40,7 @@ export const Sidebar = ({ className }) => {
       </div>
       
       <nav className="flex-1 space-y-2">
-        {NAV_ITEMS.map((item, idx) => {
+        {visibleNavItems.map((item, idx) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.href || (item.href !== '#' && location.pathname.startsWith(item.href));
           return (
