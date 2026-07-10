@@ -30,6 +30,14 @@ Finalize the child's viewing experience and add long-term retention tools.
 - Ensure dependents cannot view or edit daily transactional data (strict UI and DB guarding).
 - Implement a "Legacy Checkup" reminder banner for parents to review outdated info yearly.
 
+**Plans:** 5 plans
+Plans:
+- [ ] 08-01-PLAN.md — Permission model data layer + nav filtering (Sidebar/BottomNav)
+- [ ] 08-02-PLAN.md — Firestore rules: field-scoped connectionRequests permission writes
+- [ ] 08-03-PLAN.md — Dashboard page/section gating + Legacy Checkup banner
+- [ ] 08-04-PLAN.md — Family Access per-page permission toggle UI
+- [ ] 08-05-PLAN.md — Bills/Portfolio gating + Vault page Legacy Checkup banner
+
 <details>
 <summary>✅ v0.3 Full App & PWA Polish (Phase 3-5) — SHIPPED 2026-06-26</summary>
 (Archived. See `.planning/milestones/v0.3-ROADMAP.md` for details)
