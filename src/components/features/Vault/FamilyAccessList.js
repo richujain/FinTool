@@ -105,7 +105,7 @@ export default function FamilyAccessList() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 items-start">
           {familyMembers.map(member => (
             <Card key={member.id} className="group relative overflow-hidden">
               <div className={`absolute top-0 left-0 w-1 h-full ${member.status === 'accepted' ? 'bg-emerald-500' : 'bg-amber-500'}`} />

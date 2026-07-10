@@ -42,6 +42,36 @@ beforeEach(() => {
   mockAddToast.mockClear();
 });
 
+describe('FamilyAccessList layout', () => {
+  test('the member grid does not stretch cards to match row height (regression guard for #grid-stretch)', () => {
+    const secondMember = {
+      id: 'conn-2',
+      ownerId: 'owner-uid',
+      ownerEmail: 'owner@example.com',
+      dependentEmail: 'second@example.com',
+      status: 'pending',
+    };
+    mockUseVault.mockReturnValue({
+      familyMembers: [{ ...baseMember }, secondMember],
+      loading: false,
+      inviteDependent: jest.fn(),
+      removeDependent: jest.fn(),
+      updatePermissions: jest.fn().mockResolvedValue(),
+    });
+    mockUseAuth.mockReturnValue({ isReadOnly: false });
+    const { container } = render(<FamilyAccessList />);
+
+    // jsdom does not compute real CSS layout, so this cannot verify actual
+    // rendered heights — it only guards against the `items-start` class
+    // (which overrides the default grid `align-items: stretch` that was
+    // causing collapsed cards to visually inflate to match an expanded
+    // sibling's height) being accidentally removed. Visual confirmation
+    // still requires a real browser check.
+    const grid = container.querySelector('.grid');
+    expect(grid).toHaveClass('items-start');
+  });
+});
+
 describe('FamilyAccessList permission toggles', () => {
   test('clicking the chevron reveals exactly 4 rows labeled Dashboard/Bills/Portfolio/Transactions', () => {
     renderList();
