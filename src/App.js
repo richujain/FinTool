@@ -47,15 +47,17 @@ const AnimatedRoutes = () => {
         <Route path="/register" element={<PageWrapper><Register /></PageWrapper>} />
         
         {/* Protected Routes */}
-        <Route 
-          path="/dashboard" 
+        <Route
+          path="/dashboard"
           element={
             <AuthGuard>
               <FinanceProvider>
-                <PageWrapper><Dashboard /></PageWrapper>
+                <VaultProvider>
+                  <PageWrapper><Dashboard /></PageWrapper>
+                </VaultProvider>
               </FinanceProvider>
             </AuthGuard>
-          } 
+          }
         />
         <Route 
           path="/portfolio" 
