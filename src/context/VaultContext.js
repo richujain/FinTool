@@ -116,6 +116,14 @@ export function VaultProvider({ children }) {
     return await deleteDoc(doc(db, 'connectionRequests', inviteId));
   };
 
+  const updatePermissions = async (connectionId, permsPatch) => {
+    const connRef = doc(db, 'connectionRequests', connectionId);
+    return await updateDoc(connRef, {
+      permissions: permsPatch,
+      updatedAt: serverTimestamp()
+    });
+  };
+
   const value = {
     policies,
     legacyNotes,
@@ -128,7 +136,8 @@ export function VaultProvider({ children }) {
     updateLegacyNote,
     deleteLegacyNote,
     inviteDependent,
-    removeDependent
+    removeDependent,
+    updatePermissions,
   };
 
   return (

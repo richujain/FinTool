@@ -12,6 +12,7 @@ import {
 } from "firebase/auth";
 import { auth, db } from "../lib/firebase";
 import { doc, setDoc, getDoc, collection, query, where, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
+import { derivePermissions } from "../lib/permissions";
 
 const AuthContext = createContext();
 
@@ -129,6 +130,8 @@ export function AuthProvider({ children }) {
 
   const currentActiveUid = activeUid || currentUser?.uid;
   const isReadOnly = !!activeUid && activeUid !== currentUser?.uid;
+  const activeConnection = isReadOnly ? availableProfiles.find(p => p.ownerId === activeUid) : null;
+  const permissions = derivePermissions(activeConnection, isReadOnly);
 
   const value = {
     currentUser,
@@ -141,6 +144,7 @@ export function AuthProvider({ children }) {
     deleteUserAccount,
     activeUid: currentActiveUid,
     isReadOnly,
+    permissions,
     availableProfiles,
     switchProfile
   };
