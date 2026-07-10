@@ -18,6 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Bell, Calendar, ChevronRight, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { parseISO, differenceInDays } from 'date-fns';
+import LegacyCheckupBanner from '../components/features/LegacyCheckupBanner';
+import AccessRestricted from '../components/features/AccessRestricted';
 
 const TIMEFRAME_LABELS = {
   thisMonth: "This Month",
@@ -27,7 +29,7 @@ const TIMEFRAME_LABELS = {
 };
 
 export default function Dashboard() {
-  const { currentUser, isReadOnly } = useAuth();
+  const { currentUser, isReadOnly, permissions } = useAuth();
   const { transactions, categories, preferences, cycleRange, recurringBills } = useFinance();
   const [timeframe, setTimeframe] = useState('thisMonth');
   const [categoryFilter, setCategoryFilter] = useState(null);
@@ -165,6 +167,16 @@ export default function Dashboard() {
     }
   }, [upcomingBills.length]); // Intentionally only re-run if length changes
 
+  if (isReadOnly && !permissions.dashboard) {
+    return (
+      <AppLayout>
+        <div className="py-2 sm:py-6">
+          <AccessRestricted message="The account owner hasn't shared the Dashboard with you. Ask them to update your access in Family Access." />
+        </div>
+      </AppLayout>
+    );
+  }
+
   return (
     <AppLayout>
       <div className="py-2 sm:py-6">
@@ -239,6 +251,8 @@ export default function Dashboard() {
             </button>
           </div>
         ))}
+
+        <LegacyCheckupBanner />
 
         {/* Upcoming Reminders Widget */}
         {upcomingBills.length > 0 && (
@@ -331,7 +345,11 @@ export default function Dashboard() {
               </button>
             </div>
           )}
-          <TransactionList transactionsOverride={listTransactions} />
+          {(!isReadOnly || permissions.transactions) ? (
+            <TransactionList transactionsOverride={listTransactions} />
+          ) : (
+            <AccessRestricted message="The account owner hasn't shared your Transactions view with you. Ask them to update your access in Family Access." />
+          )}
         </div>
       </div>
     </AppLayout>
