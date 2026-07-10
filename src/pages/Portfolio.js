@@ -11,10 +11,11 @@ import { markAssetClosed } from '../lib/db';
 import { ConfirmModal } from '../components/ui/confirm-modal';
 import { AssetDetailsModal } from '../components/features/AssetDetailsModal';
 import { AreaChart, Area } from 'recharts';
+import AccessRestricted from '../components/features/AccessRestricted';
 
 export default function Portfolio() {
   const { assets, assetHistory } = useFinance();
-  const { isReadOnly } = useAuth();
+  const { isReadOnly, permissions } = useAuth();
   const [selectedAssetForPrice, setSelectedAssetForPrice] = useState(null);
   const [selectedAssetForEdit, setSelectedAssetForEdit] = useState(null);
   const [assetToArchive, setAssetToArchive] = useState(null);
@@ -65,9 +66,17 @@ export default function Portfolio() {
     items: activeAssets.filter(a => a.category === cat)
   })).filter(g => g.items.length > 0);
 
+  if (isReadOnly && !permissions.portfolio) {
+    return (
+      <div className="max-w-5xl mx-auto space-y-8 pb-20">
+        <AccessRestricted message="The account owner hasn't shared Portfolio with you. Ask them to update your access in Family Access." />
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-5xl mx-auto space-y-8 pb-20">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
