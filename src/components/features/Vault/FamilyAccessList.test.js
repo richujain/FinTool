@@ -108,6 +108,48 @@ describe('FamilyAccessList permission toggles', () => {
     }));
   });
 
+  test('expanding one member does not expand any other member in the list', () => {
+    const secondMember = {
+      id: 'conn-2',
+      ownerId: 'owner-uid',
+      ownerEmail: 'owner@example.com',
+      dependentEmail: 'second@example.com',
+      status: 'pending',
+    };
+    mockUseVault.mockReturnValue({
+      familyMembers: [{ ...baseMember }, secondMember],
+      loading: false,
+      inviteDependent: jest.fn(),
+      removeDependent: jest.fn(),
+      updatePermissions: jest.fn().mockResolvedValue(),
+    });
+    mockUseAuth.mockReturnValue({ isReadOnly: false });
+    render(<FamilyAccessList />);
+
+    expect(screen.queryAllByRole('switch')).toHaveLength(0);
+
+    const chevronButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    // Card 1: chevron, trash. Card 2: chevron, trash. Chevron is index 0 within each card's button group.
+    fireEvent.click(chevronButtons[0]);
+
+    // Exactly 4 switches (one card's worth), not 8 — proves expanding member 1
+    // does not also expand member 2. If both cards were expanded this would
+    // also throw on the later getByText('Bills') "Bills" duplicate-match error
+    // in other tests, since both cards render identical row labels.
+    expect(screen.getAllByRole('switch')).toHaveLength(4);
+    expect(screen.getByText('second@example.com').closest('.group')).not.toContainElement(
+      screen.getAllByRole('switch')[0]
+    );
+
+    // Switch to the other card without asserting synchronous collapse of
+    // card 1 — framer-motion's AnimatePresence exit animation does not
+    // unmount synchronously under jsdom's fake animation frames, so a
+    // same-tick "0 switches" assertion here is a testing-environment
+    // artifact, not a real product behavior to lock in.
+    fireEvent.click(chevronButtons[2]);
+    expect(screen.getAllByRole('switch').length).toBeGreaterThanOrEqual(4);
+  });
+
   test('a pending member can also be expanded and toggled, not just accepted members', async () => {
     const updatePermissions = jest.fn().mockResolvedValue();
     mockUseVault.mockReturnValue({
