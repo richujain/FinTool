@@ -11,31 +11,45 @@
 ## Phases
 
 ### Phase 6: The Vault Foundation (In Progress)
+
 Build the foundational UI and Firebase schemas for the Legacy Vault.
+
 - Define Firestore collections for `policies` and `legacyNotes`.
 - Create UI for adding/editing Life Insurance policies (Policy Number, Coverage, Premium).
 - Create UI for adding secure Legacy Notes with strict privacy warnings.
 - Integrate Firebase Storage for uploading Policy PDFs.
 
 ### Phase 7: Emergency Delegated Access (Pending)
+
 Implement the connection request system for dependents.
+
 - Create `connectionRequests` Firestore collection.
 - Build UI for parents to invite a child via email address.
 - Build UI for dependents to view and accept pending connection requests upon login.
 - Update Firebase Security Rules to allow read-access to linked accounts.
 
 ### Phase 8: Dependent Read-Only Views & Polish (Pending)
+
 Finalize the child's viewing experience and add long-term retention tools.
+
 - Build the read-only Vault view for the child (showing aggregated Asset Directory, Policies, and Notes).
 - Ensure dependents cannot view or edit daily transactional data (strict UI and DB guarding).
 - Implement a "Legacy Checkup" reminder banner for parents to review outdated info yearly.
 
 **Plans:** 5 plans
 Plans:
+**Wave 1**
+
 - [ ] 08-01-PLAN.md — Permission model data layer + nav filtering (Sidebar/BottomNav)
 - [ ] 08-02-PLAN.md — Firestore rules: field-scoped connectionRequests permission writes
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 08-03-PLAN.md — Dashboard page/section gating + Legacy Checkup banner
 - [ ] 08-04-PLAN.md — Family Access per-page permission toggle UI
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
 - [ ] 08-05-PLAN.md — Bills/Portfolio gating + Vault page Legacy Checkup banner
 
 <details>
