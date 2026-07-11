@@ -6,14 +6,14 @@ current_phase: 11
 current_phase_name: Error Handling & Resilience
 status: executing
 stopped_at: Phase 11 UI-SPEC approved
-last_updated: "2026-07-11T11:07:59.314Z"
+last_updated: "2026-07-11T11:23:30.660Z"
 last_activity: 2026-07-11
 last_activity_desc: Phase 11 execution started
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 10
-  completed_plans: 7
+  completed_plans: 8
   percent: 50
 ---
 
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T11:06:40.246Z
+**Last session:** 2026-07-11T11:22:30.032Z
 **Stopped at:** Phase 11 UI-SPEC approved
 **Resume file:** .planning/phases/11-error-handling-resilience/11-UI-SPEC.md
 
@@ -77,6 +77,8 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase 10]: AddAssetFlyout edit-mode currentValue pre-fill asserted with expect.any(Number) rather than a literal, since the component's own useEffect derives it from history divergence, not test-controlled input
 - [Phase 10]: CategoryManager's unmount-before-timer-fires test asserts deleteCategory WAS called (RESEARCH.md Critical Correction, re-verified specifically for CategoryManager/deleteCategory) — the bare setTimeout in handleDelete has no lifecycle cleanup
 - [Phase ?]: Phase 11 Plan 1: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for AccountManager/CategoryManager toast conversion - no deviations needed
+- [Phase ?]: [Phase 11] Plan 11-02: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for TransactionFlyout/AddAssetFlyout/UpdatePriceModal toast conversion - no deviations in production transform
+- [Phase ?]: [Phase 11] Plan 11-02: fixed Portfolio.test.js (not in plan's files_modified) - it renders AddAssetFlyout/UpdatePriceModal and crashed once those gained useToast(); applied the same ToastContext mock pattern (Rule 1 auto-fix)
 
 ## Blockers/Concerns
 
@@ -85,7 +87,7 @@ None open.
 ## Current Position
 
 Phase: 11 (Error Handling & Resilience) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 Status: Ready to execute
 Last activity: 2026-07-11 — Phase 11 execution started
 
@@ -107,3 +109,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 | Phase 10 P03 | 9min | 2 tasks | 1 files |
 | Phase 10 P04 | 8min | 2 tasks | 1 files |
 | Phase 11 P01 | 6min | 2 tasks | 4 files |
+| Phase 11 P02 | 12min | 3 tasks | 7 files |
