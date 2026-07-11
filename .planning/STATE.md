@@ -4,24 +4,24 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 12
 current_phase_name: Firestore Rules Test Suite
-status: planning
-stopped_at: Phase 12 context gathered
-last_updated: "2026-07-11T12:14:50.472Z"
+status: executing
+stopped_at: Completed 12-01-PLAN.md
+last_updated: "2026-07-11T12:49:15.684Z"
 last_activity: 2026-07-11
-last_activity_desc: Phase 11 complete, transitioned to Phase 12
+last_activity_desc: Phase 12 execution started
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
+  total_plans: 13
+  completed_plans: 12
   percent: 75
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
-**Current Phase:** 12 — Firestore Rules Test Suite
-**Status:** Ready to plan
+**Current Phase:** 12
+**Status:** Ready to execute
 
 ## Project Reference
 
@@ -36,11 +36,11 @@ Run `/gsd-plan-phase 12` to plan Phase 12 (Firestore Rules Test Suite).
 
 ## Session
 
-**Last session:** 2026-07-11T12:14:50.465Z
-**Stopped at:** Phase 12 context gathered
+**Last session:** 2026-07-11T12:49:15.678Z
+**Stopped at:** Completed 12-01-PLAN.md
 **Resume file:** 
 
-.planning/phases/12-firestore-rules-test-suite/12-CONTEXT.md
+None
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
@@ -83,6 +83,8 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase ?]: [Phase 11] Plan 11-04: Task 3 human-verify checkpoint approved via dark-mode real-browser confirmation (icon badge, heading, body copy, Reload button all correct, reload confirmed working); light mode not separately re-checked but user explicitly closed the checkpoint
 - [Phase 11]: Login.js error state removed entirely (display-only, no secondary use, mirrors Plan 11-01 precedent)
 - [Phase 11]: Register.js error state/JSX/password-length validation kept untouched (out-of-scope, same precedent 11-VERIFICATION.md applied to AddTransactionPanel.js)
+- [Phase ?]: [Phase 12] Rules test suite lives at firestore-rules/ (repo root, outside src/) so CRA's react-scripts test never discovers it -- zero testPathIgnorePatterns needed
+- [Phase ?]: [Phase 12] jest-environment-node 27.5.1 doesn't forward Node's native fetch/ReadableStream into the sandboxed test global; polyfilled via firestore-rules/jest.setup.js using already-resolved undici, no new dependency added
 
 ## Blockers/Concerns
 
@@ -90,11 +92,11 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 
 ## Current Position
 
-Phase: 11 (Error Handling & Resilience) — COMPLETE, verified (status: passed, zero gaps)
+Phase: 12 (Firestore Rules Test Suite) — EXECUTING
 Phase: 12 (Firestore Rules Test Suite) — not yet planned
-Plan: Not started
-Status: Phase 11 fully closed (all 5 plans, re-verification passed 4/4 must-haves). Ready to begin Phase 12.
-Last activity: 2026-07-11 — Phase 11 complete, transitioned to Phase 12
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-07-11 — Phase 12 execution started
 
 Progress: [██████████] 100% (Phase 11 plans complete — 5/5; milestone-level phase progress unchanged pending Phase 12 planning)
 
@@ -118,3 +120,4 @@ Progress: [██████████] 100% (Phase 11 plans complete — 5/5
 | Phase 11 P3 | 8min | 2 tasks | 2 files |
 | Phase 11 P04 | 6min | 3 tasks | 3 files |
 | Phase 11 P05 | 10min | 2 tasks | 4 files |
+| Phase 12 P01 | 5min | 3 tasks | 7 files |

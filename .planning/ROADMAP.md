@@ -118,11 +118,11 @@ Plans:
   2. Rules tests confirm the owner can write `permissions` on `connectionRequests`, the dependent can write `status`, and each role's write to the other's field is rejected (regression coverage for the v0.4 Elevation-of-Privilege fix).
   3. Rules tests confirm the `accessLogs` collection's `create` rule rejects a document containing an unexpected/arbitrary field beyond its validated shape.
 
-**Plans**: 0/2 plans complete
+**Plans**: 1/2 plans executed
 
 Plans:
 
-- [ ] 12-01-PLAN.md — Emulator/tooling foundation + `connectionRequests` field-scoped update rule test suite (SEC-01, 9 cases incl. dot-notation bypass) + baseline `isOwner`/`isFamilyMember` sanity suite via `transactions` (4 cases)
+- [x] 12-01-PLAN.md — Emulator/tooling foundation + `connectionRequests` field-scoped update rule test suite (SEC-01, 9 cases incl. dot-notation bypass) + baseline `isOwner`/`isFamilyMember` sanity suite via `transactions` (4 cases)
 - [ ] 12-02-PLAN.md — `accessLogs` create rule shape-validation fix + SEC-02 test suite (5 cases), then gated deploy of the fix to the live Firebase project (checkpoint:human-verify)
 
 ## Progress
@@ -134,6 +134,6 @@ Plans:
 | 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 4/4 | Complete    | 2026-07-11 |
 | 11. Error Handling & Resilience | v0.5 | 5/5 | Complete    | 2026-07-11 |
-| 12. Firestore Rules Test Suite | v0.5 | 0/2 | Not started | - |
+| 12. Firestore Rules Test Suite | v0.5 | 1/2 | In Progress|  |
 
 Progress for Phases 1-8 (v0.2-v0.4, all shipped) is archived in `.planning/milestones/`.
