@@ -11,8 +11,12 @@ jest.mock('../../context/AuthContext', () => ({
   useAuth: () => mockUseAuth(),
 }));
 
+const mockAddToast = jest.fn();
+jest.mock('../../context/ToastContext', () => ({
+  useToast: () => ({ addToast: mockAddToast }),
+}));
+
 // Automock — no factory. Every named export of ../../lib/db becomes jest.fn().
-// This component never imports useToast, so ToastContext is intentionally not mocked.
 jest.mock('../../lib/db');
 const db = require('../../lib/db');
 
@@ -24,6 +28,7 @@ const categories = [
 const recurringBills = [];
 
 beforeEach(() => {
+  mockAddToast.mockClear();
   // MUST be reinstalled here every test — CRA's resetMocks:true wipes
   // automocked implementations before EVERY test (Phase 9's verified pitfall).
   db.addTransaction.mockResolvedValue(undefined);
@@ -129,7 +134,7 @@ test('submit button stays disabled until an amount is entered (accountId auto-se
   expect(submitBtn).not.toBeDisabled();
 });
 
-test('failure path (current behavior, don\'t fix): addTransaction rejecting shows the inline error text', async () => {
+test('failure path: shows a toast, not inline error text', async () => {
   db.addTransaction.mockRejectedValue(new Error('network down'));
   render(<TransactionFlyout />);
   fireEvent.click(screen.getByText('New Transaction'));
@@ -139,7 +144,10 @@ test('failure path (current behavior, don\'t fix): addTransaction rejecting show
 
   fireEvent.click(screen.getByText('Save Transaction'));
 
-  await waitFor(() => expect(screen.getByText('Failed to add transaction: network down')).toBeInTheDocument());
+  await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'Failed to save transaction.', duration: 4000 })
+  ));
+  expect(screen.queryByText(/Failed to add transaction: network down/)).not.toBeInTheDocument();
 });
 
 describe('duplicate-bill warning dialog', () => {

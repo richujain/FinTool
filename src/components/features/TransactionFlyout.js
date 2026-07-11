@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { addTransaction, updateTransaction } from '../../lib/db';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -14,6 +15,7 @@ import { parseISO } from 'date-fns';
 export default function TransactionFlyout({ initialTx = null, open = undefined, onOpenChange = undefined }) {
   const { categories, accounts, recurringBills } = useFinance();
   const { currentUser: user } = useAuth();
+  const { addToast } = useToast();
   const [localIsOpen, setLocalIsOpen] = useState(false);
   
   const isOpen = open !== undefined ? open : localIsOpen;
@@ -28,8 +30,7 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
   const [description, setDescription] = useState('');
   const [receiptUrl, setReceiptUrl] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  
+
   // Duplicate Warning State
   const [isWarningOpen, setIsWarningOpen] = useState(false);
   const [pendingTxData, setPendingTxData] = useState(null);
@@ -125,7 +126,6 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
 
   const executeSave = async (newTxData) => {
     setLoading(true);
-    setError(null);
     try {
       // We now just use the text-based URL provided by the user
       const finalReceiptUrl = receiptUrl.trim() || null;
@@ -154,7 +154,7 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
       setIsOpen(false);
     } catch (err) {
       console.error("Failed to add transaction", err);
-      setError("Failed to add transaction: " + err.message);
+      addToast({ message: 'Failed to save transaction.', duration: 4000 });
     } finally {
       setLoading(false);
       setIsWarningOpen(false);
@@ -185,12 +185,6 @@ export default function TransactionFlyout({ initialTx = null, open = undefined, 
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                
-                {error && (
-                  <div className="p-3 text-sm text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 rounded-lg">
-                    {error}
-                  </div>
-                )}
 
                 {/* Type Selection */}
                 <div className="flex p-1 bg-slate-100 dark:bg-slate-900 rounded-lg">
