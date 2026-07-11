@@ -1,60 +1,46 @@
 ---
 gsd_state_version: 1.0
-milestone: v0.4
-milestone_name: Legacy & Wealth Management
-current_phase: 8
-status: completed
-stopped_at: Completed 08-02-PLAN.md (Phase 8 complete)
-last_updated: "2026-07-11T03:40:58.194Z"
+milestone: v0.5
+milestone_name: Testing & Hardening
+status: planning
+last_updated: "2026-07-11T05:33:56.290Z"
 last_activity: 2026-07-11
 progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
-**Current Milestone:** v0.4 Legacy & Wealth Management
-**Current Phase:** 8
-**Status:** v0.4 milestone complete
+**Current Milestone:** v0.5 Testing & Hardening
+**Current Phase:** Not started
+**Status:** Defining requirements
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-07-11)
 
 **Core value:** A premium, Apple-style PWA that transforms personal finance tracking into an engaging, dynamic experience using Firebase and Framer Motion.
-**Current focus:** Planning next milestone
+**Current focus:** v0.5 Testing & Hardening — closing the test-coverage gap on the core finance engine and fixing bugs the codebase audit surfaced.
 
 ## Next Action
 
-Run `/gsd-new-milestone` to start the next milestone (questioning → research → requirements → roadmap).
+Define requirements, then create the roadmap for v0.5.
 
 ## Session
 
-**Last session:** 2026-07-11T03:12:52.531Z
-**Stopped at:** Completed 08-02-PLAN.md (Phase 8 complete)
+**Last session:** 2026-07-11T05:33:56.290Z
+**Stopped at:** v0.4 archived; codebase map refreshed; v0.5 milestone started
 **Resume file:** None
 
-Last activity: 2026-07-11
-
-### Quick Tasks Completed
+### Prior Quick Tasks (v0.4)
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260711-9sl | Add a reusable confirmation modal for deletion — right now deleting a family member invitation happens immediately with no confirmation | 2026-07-11 | dee8809 | [260711-9sl-add-a-reusable-confirmation-modal-for-de](./quick/260711-9sl-add-a-reusable-confirmation-modal-for-de/) |
-
-## Performance Metrics
-
-| Phase | Plan | Duration | Notes |
-|-------|------|----------|-------|
-| Phase 08 P01 | 20min | 3 tasks | 9 files |
-| Phase 08 P03 | 3min | 3 tasks | 7 files |
-| Phase 08 P04 | 12min | 2 tasks | 2 files |
-| Phase 08 P05 | 1min | 3 tasks | 6 files |
-| Phase 08 P02 | 6min | 2 tasks | 1 files |
 
 ## Deferred Items
 
@@ -79,11 +65,11 @@ None open at milestone boundary.
 
 ## Current Position
 
-Phase: Milestone v0.4 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-07-11 — Milestone v0.4 completed and archived
+Status: Defining requirements
+Last activity: 2026-07-11 — Milestone v0.5 started
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Define REQUIREMENTS.md for v0.5, then create the roadmap

@@ -36,14 +36,29 @@ Finance tools are often dry and boring. FinanceFlow uses micro-interactions, vib
 
 ### Active
 
-- [ ] Add real-time sync for external bank connections (if scope increases)
-- [ ] Implement goal tracking and budgeting alerts
+- [ ] Test coverage for core finance engine (`db.js`, `dateUtils.js`, `AccountManager`, `TransactionFlyout`, `AddAssetFlyout`, `CategoryManager`) — v0.5
+- [ ] Fix silent balance-adjustment failure + standardize mutation error feedback — v0.5
+- [ ] React error boundary — v0.5
+- [ ] Firestore rules test suite for family-access permission model — v0.5
+- [ ] Add real-time sync for external bank connections (if scope increases) — deferred past v0.5
+- [ ] Implement goal tracking and budgeting alerts — deferred past v0.5
 
 ### Out of Scope
 
 - [Automated Bank Sync] — Requires third-party aggregators (Plaid, etc.); MVP relies on manual entry.
 - [Multi-User Shared Accounts] — All data is strictly scoped per user `uid`.
 - [PDF policy document uploads to Firebase Storage] — Descoped during Phase 6 to avoid unexpected Firebase Storage billing costs; users record policy numbers/coverage details as text instead.
+
+## Current Milestone: v0.5 Testing & Hardening
+
+**Goal:** Close the test-coverage gap on the core finance engine (the part of the app that predates this session's testing discipline) and fix the real bugs the codebase audit surfaced, without adding new user-facing features.
+
+**Target features:**
+- Test coverage for `src/lib/db.js` (Firestore CRUD, `adjustAccountBalance`) and `src/lib/dateUtils.js` (billing-cycle math)
+- Test coverage for `AccountManager.js`, `TransactionFlyout.js`, `AddAssetFlyout.js`, `CategoryManager.js` — the primary write paths for financial data
+- Fix the silent balance-adjustment failure and standardize error feedback (toast vs. inline vs. silent `console.error`) across mutation handlers
+- React error boundary so a single component crash doesn't blank the whole app
+- Firestore rules test suite (`@firebase/rules-unit-testing`) covering the family-access permission model
 
 ## Key Decisions
 
@@ -68,7 +83,7 @@ The application has shipped its Legacy & Wealth Management milestone: a Vault fo
 ## Next Milestone Goals
 Explore Goal Tracking or Budgeting alerts as the next feature area (both already noted in Active requirements above), or real-time bank sync if scope increases. Also worth a follow-up: Phase 6 never got a formal VERIFICATION.md — low priority since Phase 7/8 both built on top of it successfully, but worth backfilling via `/gsd-secure-phase` or `/gsd-audit-uat` if the gap starts to matter.
 
-*Last updated: 2026-07-11 after v0.4 milestone completion*
+*Last updated: 2026-07-11 after starting v0.5 milestone*
 
 ## Evolution
 
