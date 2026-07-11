@@ -74,7 +74,7 @@ test('add account — submit button stays disabled until name AND balance are bo
   expect(submitBtn).not.toBeDisabled();
 });
 
-test('add account — failure path (current behavior, don\'t fix): shows inline error, not a toast', async () => {
+test('add account — failure path: shows a toast, not inline error text', async () => {
   db.addAccount.mockRejectedValue(new Error('network down'));
   setup();
 
@@ -82,8 +82,10 @@ test('add account — failure path (current behavior, don\'t fix): shows inline 
   fireEvent.change(screen.getByLabelText('Starting Balance'), { target: { value: '250' } });
   fireEvent.click(screen.getByText('Add Account'));
 
-  await waitFor(() => expect(screen.getByText('Failed to add account: network down')).toBeInTheDocument());
-  expect(mockAddToast).not.toHaveBeenCalled();
+  await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'Failed to add account.', duration: 4000 })
+  ));
+  expect(screen.queryByText(/Failed to add account: network down/)).not.toBeInTheDocument();
 });
 
 test('balance adjustment, happy path: calls adjustAccountBalance with correct args and resets editingId', async () => {
@@ -128,7 +130,7 @@ test('balance adjustment — invalid (non-numeric) input does not call adjustAcc
   expect(db.adjustAccountBalance).not.toHaveBeenCalled();
 });
 
-test('balance adjustment — silent failure (documented gap, do NOT fix): editingId still resets, no error UI', async () => {
+test('balance adjustment — failure now shows a toast (ERR-01 fix)', async () => {
   db.adjustAccountBalance.mockRejectedValue(new Error('write failed'));
   setup();
 
@@ -139,11 +141,10 @@ test('balance adjustment — silent failure (documented gap, do NOT fix): editin
   const confirmBtn = document.querySelector('.text-green-500');
   fireEvent.click(confirmBtn);
 
-  await waitFor(() => expect(screen.getByTitle('Adjust Balance')).toBeInTheDocument());
-  // This component's balance-adjustment catch block has no setError/toast call
-  // at all — this positively documents the exact "Known Bug" CONCERNS.md flags,
-  // for Phase 11 (ERR-01) to fix later.
-  expect(document.querySelector('.text-red-600')).not.toBeInTheDocument();
+  await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'Failed to update account balance.', duration: 4000 })
+  ));
+  expect(screen.getByTitle('Adjust Balance')).toBeInTheDocument(); // editingId still resets
 });
 
 test('cancel edit: clicking the X-icon cancel button does not call adjustAccountBalance, closes edit UI immediately', () => {
@@ -256,5 +257,23 @@ describe('undo-delete lifecycle with fake timers', () => {
     expect(db.deleteAccount).toHaveBeenCalledWith('acct-1');
     expect(db.deleteAccount).not.toHaveBeenCalledWith('acct-2');
     expect(screen.getByText('Emergency Savings')).toBeInTheDocument();
+  });
+
+  test('timer fires and deleteAccount rejects — toast shown', async () => {
+    db.deleteAccount.mockRejectedValue(new Error('permission denied'));
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(mockAddToast).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Failed to delete account.', duration: 4000 })
+    );
   });
 });

@@ -21,7 +21,6 @@ export default function AccountManager() {
   const [newType, setNewType] = useState('checking');
   const [newBalance, setNewBalance] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   // Edit balance state
   const [editingId, setEditingId] = useState(null);
@@ -32,7 +31,6 @@ export default function AccountManager() {
     if (!newName.trim() || !newBalance) return;
     
     setLoading(true);
-    setError(null);
     try {
       await addAccount({
         uid: user.uid,
@@ -45,7 +43,7 @@ export default function AccountManager() {
       setIsOpen(false);
     } catch (err) {
       console.error("Failed to add account", err);
-      setError("Failed to add account: " + err.message);
+      addToast({ message: 'Failed to add account.', duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -66,6 +64,7 @@ export default function AccountManager() {
         });
       } catch (e) {
         console.error("Failed to delete account", e);
+        addToast({ message: 'Failed to delete account.', duration: 4000 });
         // If deletion fails, put it back
         setPendingDeletes(prev => {
           const next = new Set(prev);
@@ -106,6 +105,7 @@ export default function AccountManager() {
         await adjustAccountBalance(acc.id, acc.currentBalance, newBal, user.uid);
       } catch (e) {
         console.error("Failed to adjust balance", e);
+        addToast({ message: 'Failed to update account balance.', duration: 4000 });
       }
     }
     setEditingId(null);
@@ -185,11 +185,6 @@ export default function AccountManager() {
 
             <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
               <form onSubmit={handleAdd} className="space-y-4">
-                {error && (
-                  <div className="p-3 text-sm text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 rounded-lg">
-                    {error}
-                  </div>
-                )}
                 <div className="space-y-2">
                   <Label htmlFor="accName">Account Name</Label>
                   <Input 
