@@ -20,7 +20,7 @@
 
 **Milestone Goal:** Close the test-coverage gap on the core finance engine (the part of the app that predates this session's testing discipline) and fix the real bugs the codebase audit surfaced, without adding new user-facing features.
 
-- [ ] **Phase 9: Core Data-Layer Test Coverage** - Unit tests for `db.js` (Firestore CRUD/transactions) and `dateUtils.js` (billing-cycle math)
+- [x] **Phase 9: Core Data-Layer Test Coverage** - Unit tests for `db.js` (Firestore CRUD/transactions) and `dateUtils.js` (billing-cycle math) (completed 2026-07-11)
 - [ ] **Phase 10: Write-Path Component Test Coverage** - Test coverage for `AccountManager`, `TransactionFlyout`, `AddAssetFlyout`, `CategoryManager`
 - [ ] **Phase 11: Error Handling & Resilience** - Fix the silent balance-adjustment failure, standardize toast error feedback, add a React error boundary
 - [ ] **Phase 12: Firestore Rules Test Suite** - Automated `@firebase/rules-unit-testing` coverage for the family-access permission model
@@ -109,7 +109,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete   | 2026-07-11 |
+| 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 0/TBD | Not started | - |
 | 11. Error Handling & Resilience | v0.5 | 0/TBD | Not started | - |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
