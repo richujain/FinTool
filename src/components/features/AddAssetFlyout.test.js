@@ -11,11 +11,17 @@ jest.mock('../../context/FinanceContext', () => ({
   useFinance: () => mockUseFinance(),
 }));
 
+const mockAddToast = jest.fn();
+jest.mock('../../context/ToastContext', () => ({
+  useToast: () => ({ addToast: mockAddToast }),
+}));
+
 // Automock — no factory. Every named export of ../../lib/db becomes jest.fn().
 jest.mock('../../lib/db');
 const db = require('../../lib/db');
 
 beforeEach(() => {
+  mockAddToast.mockClear();
   db.addAsset.mockResolvedValue('new-asset-id');
   db.addAssetPriceHistory.mockResolvedValue(undefined);
   db.updateAsset.mockResolvedValue(undefined);
@@ -154,7 +160,7 @@ describe('edit-mode', () => {
   });
 });
 
-test('failure path: db rejection surfaces an inline "Failed to save asset: " error', async () => {
+test('failure path: db rejection shows a toast, not an inline error', async () => {
   const initialAsset = { id: 'asset-1', name: 'Apple Inc.', ticker: 'AAPL', category: 'Stocks', currentValue: 150 };
   const assetHistory = [{ id: 'hist-1', assetId: 'asset-1', value: 100, date: '2026-01-01' }];
   mockUseFinance.mockReturnValue({ assetHistory });
@@ -163,5 +169,8 @@ test('failure path: db rejection surfaces an inline "Failed to save asset: " err
   render(<AddAssetFlyout initialAsset={initialAsset} open={true} onOpenChange={jest.fn()} />);
   fireEvent.click(screen.getByText('Update Asset'));
 
-  await waitFor(() => expect(screen.getByText('Failed to save asset: network fail')).toBeInTheDocument());
+  await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'Failed to save asset.', duration: 4000 })
+  ));
+  expect(screen.queryByText(/Failed to save asset: network fail/)).not.toBeInTheDocument();
 });

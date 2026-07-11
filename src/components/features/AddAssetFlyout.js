@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useFinance } from '../../context/FinanceContext';
+import { useToast } from '../../context/ToastContext';
 import { addAsset, addAssetPriceHistory, updateAsset, updateAssetHistory } from '../../lib/db';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -20,6 +21,7 @@ const ASSET_CATEGORIES = [
 
 export default function AddAssetFlyout({ initialAsset = null, open = undefined, onOpenChange = undefined }) {
   const { currentUser: user } = useAuth();
+  const { addToast } = useToast();
   const [localIsOpen, setLocalIsOpen] = useState(false);
   
   const isOpen = open !== undefined ? open : localIsOpen;
@@ -33,8 +35,7 @@ export default function AddAssetFlyout({ initialAsset = null, open = undefined, 
   const [purchaseDate, setPurchaseDate] = useState(new Date().toISOString().split('T')[0]);
   const [currentValue, setCurrentValue] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  
+
   const { assetHistory } = useFinance();
   const [initialHistoryId, setInitialHistoryId] = useState(null);
 
@@ -86,7 +87,6 @@ export default function AddAssetFlyout({ initialAsset = null, open = undefined, 
     if (!initialAsset && (!initialValue || !purchaseDate)) return;
     
     setLoading(true);
-    setError(null);
     try {
       if (initialAsset) {
         // Updating details and potentially history
@@ -147,7 +147,7 @@ export default function AddAssetFlyout({ initialAsset = null, open = undefined, 
       setIsOpen(false);
     } catch (err) {
       console.error("Failed to save asset", err);
-      setError("Failed to save asset: " + err.message);
+      addToast({ message: 'Failed to save asset.', duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -172,12 +172,6 @@ export default function AddAssetFlyout({ initialAsset = null, open = undefined, 
           
           <div className="mt-6">
             <form onSubmit={handleSubmit} className="space-y-6">
-              
-              {error && (
-                <div className="p-3 text-sm text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 rounded-lg">
-                  {error}
-                </div>
-              )}
 
               <div className="space-y-2">
                 <Label htmlFor="category">Asset Category</Label>
