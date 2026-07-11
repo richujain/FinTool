@@ -109,3 +109,80 @@ describe('getBillingCycleRange', () => {
     expect(endDate.getMilliseconds()).toBe(999);
   });
 });
+
+describe('getPreviousBillingCycleRange', () => {
+  test('previous cycle end date lands exactly one calendar day before the current cycle start date (composition correctness)', () => {
+    const currentDate = new Date(2024, 5, 20); // June 20, 2024
+    const startDay = 15;
+
+    const currentCycle = getBillingCycleRange(startDay, currentDate);
+    const previousCycle = getPreviousBillingCycleRange(startDay, currentDate);
+
+    // Current cycle starts June 15, 2024
+    expect(currentCycle.startDate.getFullYear()).toBe(2024);
+    expect(currentCycle.startDate.getMonth()).toBe(5); // June
+    expect(currentCycle.startDate.getDate()).toBe(15);
+
+    // Previous cycle's endDate is the calendar day immediately before (June 14, 2024)
+    expect(previousCycle.endDate.getFullYear()).toBe(currentCycle.startDate.getFullYear());
+    expect(previousCycle.endDate.getMonth()).toBe(currentCycle.startDate.getMonth());
+    expect(previousCycle.endDate.getDate()).toBe(currentCycle.startDate.getDate() - 1);
+  });
+
+  test('startDay=31, currentDate=March 15 2023: capping logic still holds correctly when composed through getPreviousBillingCycleRange\'s extra date-arithmetic step', () => {
+    const previousCycle = getPreviousBillingCycleRange(31, new Date(2023, 2, 15));
+
+    // Mirrors the startDay=31/Feb-2023 case: previous cycle starts Jan 31 (uncapped)
+    // and ends Feb 27 (Feb 31 doesn't exist -> capped to Feb 28 -> minus 1 day)
+    expect(previousCycle.startDate.getFullYear()).toBe(2023);
+    expect(previousCycle.startDate.getMonth()).toBe(0); // January
+    expect(previousCycle.startDate.getDate()).toBe(31);
+
+    expect(previousCycle.endDate.getFullYear()).toBe(2023);
+    expect(previousCycle.endDate.getMonth()).toBe(1); // February
+    expect(previousCycle.endDate.getDate()).toBe(27);
+  });
+});
+
+describe('getYearRange', () => {
+  test('getYearRange with an explicit currentDate in 2024 returns Jan 1 00:00:00.000 through Dec 31 23:59:59.999 of that year', () => {
+    const { startDate, endDate } = getYearRange(new Date(2024, 5, 15));
+
+    expect(startDate.getFullYear()).toBe(2024);
+    expect(startDate.getMonth()).toBe(0); // January
+    expect(startDate.getDate()).toBe(1);
+    expect(startDate.getHours()).toBe(0);
+    expect(startDate.getMinutes()).toBe(0);
+    expect(startDate.getSeconds()).toBe(0);
+    expect(startDate.getMilliseconds()).toBe(0);
+
+    expect(endDate.getFullYear()).toBe(2024);
+    expect(endDate.getMonth()).toBe(11); // December
+    expect(endDate.getDate()).toBe(31);
+    expect(endDate.getHours()).toBe(23);
+    expect(endDate.getMinutes()).toBe(59);
+    expect(endDate.getSeconds()).toBe(59);
+    expect(endDate.getMilliseconds()).toBe(999);
+  });
+
+  test('getYearRange with an explicit currentDate in 2023 returns the 2023 calendar year range, proving the year is derived from the argument, not hardcoded', () => {
+    const { startDate, endDate } = getYearRange(new Date(2023, 0, 1));
+
+    expect(startDate.getFullYear()).toBe(2023);
+    expect(startDate.getMonth()).toBe(0);
+    expect(startDate.getDate()).toBe(1);
+
+    expect(endDate.getFullYear()).toBe(2023);
+    expect(endDate.getMonth()).toBe(11);
+    expect(endDate.getDate()).toBe(31);
+  });
+});
+
+describe('getAllTimeRange', () => {
+  test('getAllTimeRange returns a fixed range from Jan 1 1970 through Dec 31 2100, independent of any input', () => {
+    const { startDate, endDate } = getAllTimeRange();
+
+    expect(startDate).toEqual(new Date(1970, 0, 1));
+    expect(endDate).toEqual(new Date(2100, 11, 31));
+  });
+});
