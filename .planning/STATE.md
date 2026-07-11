@@ -32,7 +32,7 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Next Action
 
-Run `/gsd-plan-phase 12` to plan Phase 12 (Firestore Rules Test Suite).
+Execute Plan 12-02 (accessLogs shape-validation fix + gated production deploy) — the final plan of v0.5.
 
 ## Session
 
@@ -93,17 +93,16 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 ## Current Position
 
 Phase: 12 (Firestore Rules Test Suite) — EXECUTING
-Phase: 12 (Firestore Rules Test Suite) — not yet planned
-Plan: 2 of 2
-Status: Ready to execute
-Last activity: 2026-07-11 — Phase 12 execution started
+Plan: 1 of 2 complete (12-01: emulator/tooling + connectionRequests + baseline, 14/14 rules tests green)
+Status: Plan 12-02 next — accessLogs fix + gated production deploy
+Last activity: 2026-07-11 — Plan 12-01 completed
 
 Progress: [██████████] 100% (Phase 11 plans complete — 5/5; milestone-level phase progress unchanged pending Phase 12 planning)
 
 ## Operator Next Steps
 
-- Run `/gsd-plan-phase 12` to create the plan for Phase 12 (Firestore Rules Test Suite) — the final phase of v0.5
-- Phases 9, 10, 11 are complete; Phase 12 is the last remaining phase
+- Execute Plan 12-02 (accessLogs shape-validation fix + tests, then a gated production deploy requiring explicit user confirmation)
+- Phases 9, 10, 11 complete; Phase 12 Plan 01/02 done, Plan 02 remaining
 
 ## Performance Metrics
 
