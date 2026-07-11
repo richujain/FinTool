@@ -36,7 +36,7 @@ Finalize the child's viewing experience and add long-term retention tools.
 - Ensure dependents cannot view or edit daily transactional data (strict UI and DB guarding).
 - Implement a "Legacy Checkup" reminder banner for parents to review outdated info yearly.
 
-**Plans:** 5 plans
+**Plans:** 5/5 plans complete
 Plans:
 **Wave 1**
 
