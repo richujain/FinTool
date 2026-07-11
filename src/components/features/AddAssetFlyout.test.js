@@ -91,3 +91,77 @@ test('add-mode submit guard blocks submission without initialValue', async () =>
 
   expect(db.addAsset).not.toHaveBeenCalled();
 });
+
+describe('edit-mode', () => {
+  const initialAsset = { id: 'asset-1', name: 'Apple Inc.', ticker: 'AAPL', category: 'Stocks', currentValue: 150 };
+  const assetHistory = [{ id: 'hist-1', assetId: 'asset-1', value: 100, date: '2026-01-01' }];
+
+  test('happy path: pre-fills from initialAsset/first history entry and calls updateAsset + updateAssetHistory', async () => {
+    mockUseFinance.mockReturnValue({ assetHistory });
+    render(<AddAssetFlyout initialAsset={initialAsset} open={true} onOpenChange={jest.fn()} />);
+
+    expect(screen.getByLabelText('Asset Name')).toHaveValue('Apple Inc.');
+    expect(screen.getByLabelText('Initial Bought Price')).toHaveValue(100);
+
+    fireEvent.click(screen.getByText('Update Asset'));
+
+    await waitFor(() => expect(db.updateAsset).toHaveBeenCalledWith('asset-1', expect.objectContaining({
+      name: 'Apple Inc.',
+      ticker: 'AAPL',
+      category: 'Stocks',
+      currentValue: expect.any(Number),
+    })));
+    expect(db.updateAssetHistory).toHaveBeenCalledWith('hist-1', expect.objectContaining({
+      value: 100,
+      date: '2026-01-01',
+    }));
+  });
+
+  test('currentValue differs from last recorded value: logs a new price-history entry for today', async () => {
+    mockUseFinance.mockReturnValue({ assetHistory });
+    render(<AddAssetFlyout initialAsset={initialAsset} open={true} onOpenChange={jest.fn()} />);
+
+    fireEvent.change(screen.getByLabelText('Current Value (Optional)'), { target: { value: '200' } });
+    fireEvent.click(screen.getByText('Update Asset'));
+
+    await waitFor(() => expect(db.addAssetPriceHistory).toHaveBeenCalled());
+  });
+
+  test('currentValue unchanged from last recorded value (dedup guard): no extra price-history write', async () => {
+    const todayStr = new Date().toISOString().split('T')[0];
+    const dedupHistory = [
+      { id: 'hist-1', assetId: 'asset-1', value: 100, date: '2026-01-01' },
+      { id: 'hist-2', assetId: 'asset-1', value: 175, date: todayStr },
+    ];
+    mockUseFinance.mockReturnValue({ assetHistory: dedupHistory });
+    render(<AddAssetFlyout initialAsset={initialAsset} open={true} onOpenChange={jest.fn()} />);
+
+    fireEvent.change(screen.getByLabelText('Current Value (Optional)'), { target: { value: '175' } });
+    fireEvent.click(screen.getByText('Update Asset'));
+
+    await waitFor(() => expect(db.updateAsset).toHaveBeenCalled());
+    expect(db.addAssetPriceHistory).not.toHaveBeenCalled();
+  });
+
+  test("submit guard only requires name + category, unlike add-mode's initialValue/purchaseDate requirement", async () => {
+    const assetWithoutHistory = { id: 'asset-2', name: 'Bare Asset', ticker: '', category: 'Bonds' };
+    mockUseFinance.mockReturnValue({ assetHistory: [] });
+    render(<AddAssetFlyout initialAsset={assetWithoutHistory} open={true} onOpenChange={jest.fn()} />);
+
+    fireEvent.click(screen.getByText('Update Asset'));
+
+    await waitFor(() => expect(db.updateAsset).toHaveBeenCalled());
+  });
+});
+
+test('failure path: db rejection surfaces an inline "Failed to save asset: " error', async () => {
+  const initialAsset = { id: 'asset-1', name: 'Apple Inc.', ticker: 'AAPL', category: 'Stocks', currentValue: 150 };
+  const assetHistory = [{ id: 'hist-1', assetId: 'asset-1', value: 100, date: '2026-01-01' }];
+  mockUseFinance.mockReturnValue({ assetHistory });
+  db.updateAsset.mockRejectedValueOnce(new Error('network fail'));
+
+  render(<AddAssetFlyout initialAsset={initialAsset} open={true} onOpenChange={jest.fn()} />);
+  fireEvent.click(screen.getByText('Update Asset'));
+
+  await waitFor(() => expect(screen.getByText('Failed to save asset: network fail')).toBeInTheDocument());
+});
