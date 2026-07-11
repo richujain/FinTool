@@ -1,7 +1,8 @@
 ---
 phase: 11
 slug: error-handling-resilience
-status: draft
+status: approved
+reviewed_at: 2026-07-11
 shadcn_initialized: true
 preset: new-york / slate base / cssVariables / no rsc / no tsx
 created: 2026-07-11
@@ -50,16 +51,16 @@ Exceptions: none. The ErrorBoundary fallback uses `md`/`lg`/`xl` spacing only (i
 
 ## Typography
 
-No project-wide type scale is declared in `tailwind.config.js` beyond the `sans` font family — existing components use Tailwind's default type utilities directly (`text-sm`, `text-lg`, `text-xl`, `font-medium`, `font-bold`). This spec declares the exact utilities for this phase's one new surface, matching the sizes/weights already used in `ConfirmModal` and `TransactionList`'s empty state (the two closest existing analogs to a full-page state message):
+No project-wide type scale is declared in `tailwind.config.js` beyond the `sans` font family — existing components use Tailwind's default type utilities directly (`text-sm`, `text-lg`, `text-xl`, `font-medium`, `font-bold`). This spec declares the exact utilities for this phase's one new surface, matching the sizes already used in `ConfirmModal` and `TransactionList`'s empty state (the two closest existing analogs to a full-page state message). Font weight is deliberately capped at 2 distinct weights for this phase — `font-medium` for body copy and `font-semibold` (the Reload button's real weight, per `button.js`) shared by the heading — rather than reusing `ConfirmModal`'s `font-bold` title weight, which would introduce a third weight:
 
 | Role | Size | Weight | Line Height | Tailwind utility |
 |------|------|--------|-------------|-------------------|
 | Body (toast messages, ErrorBoundary description) | 14px | 500 (medium) | 1.5 | `text-sm font-medium` |
-| Label (button text) | 14px | 600 (semibold) | 1.5 | `text-sm font-semibold` (matches `Button`'s baseStyles) |
-| Heading (ErrorBoundary title) | 20px | 700 (bold) | 1.2 | `text-xl font-bold` (matches `ConfirmModal` title) |
+| Label (button text) | 14px | 600 (semibold) | 1.5 | `text-sm font-semibold` (matches `Button`'s `baseStyles` — verified directly in `src/components/ui/button.js` line 23: `"...text-sm font-semibold..."`, applied to every variant/size including `size="lg"`, which only overrides the size token to `text-base`, not the weight) |
+| Heading (ErrorBoundary title) | 20px | 600 (semibold) | 1.2 | `text-xl font-semibold` (shares the same weight as the button label — `Button`'s actual `font-semibold`, not `font-bold` — so the heading and the CTA read as one consistent "emphasis" weight; diverges intentionally from `ConfirmModal`'s title, which uses `font-bold`, in order to keep this phase's type contract at exactly 2 weights total) |
 | Display | not used this phase | — | — | — |
 
-Only 3 sizes / 2 weights in active use this phase (14px/medium for body+description, 14px/semibold for button label, 20px/bold for heading) — within the 3-4 size / 2 weight budget.
+Only 3 sizes / 2 weights in active use this phase: 14px at `font-medium` (500) for body/description text, and two roles sharing 14px–20px at `font-semibold` (600) — button label and heading. Exactly 2 distinct font weights across the entire spec (`font-medium`, `font-semibold`) — within the 3-4 size / 2 weight budget.
 
 ---
 
@@ -154,7 +155,7 @@ min-h-screen flex flex-col items-center justify-center px-4 text-center
 ```
 
 - Icon badge: `w-16 h-16 mb-md rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center` containing `<AlertTriangle size={32} className="text-slate-400 dark:text-slate-500" />` — directly mirrors `TransactionList.js`'s empty-state icon-badge markup (`w-16 h-16`, same background/icon color tokens), for visual family resemblance across the app's various "nothing/something is wrong here" states.
-- Heading: `text-xl font-bold text-slate-900 dark:text-white mb-sm` → "Something went sideways"
+- Heading: `text-xl font-semibold text-slate-900 dark:text-white mb-sm` → "Something went sideways" (weight intentionally matches the Reload button's actual `font-semibold`, not `ConfirmModal`'s `font-bold` title — see Typography section for rationale; keeps this spec to 2 font weights total)
 - Body: `text-sm font-medium text-slate-500 dark:text-slate-400 max-w-sm mb-xl` → "This page hit a snag. Reloading usually fixes it — your data is safe."
 - Button: shadcn `Button` component, `variant="default"` `size="lg"` (matches the app's existing `rounded-full` pill button convention — `h-12 rounded-full px-8 text-base` per `button.js`), `onClick={() => window.location.reload()}`, label "Reload page". No icon inside the button (matches `ConfirmModal`'s plain-text confirm button, no icon-plus-label pattern in this app's buttons).
 
@@ -179,11 +180,11 @@ No shadcn registry operations this phase — no new component installs. The `But
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS (1 revision — collapsed 3 declared weights to 2)
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-07-11
