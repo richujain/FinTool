@@ -9,6 +9,7 @@ import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
 import AuthGuard from './components/layout/AuthGuard';
 import { AppLayout } from './components/layout/AppLayout';
+import ErrorBoundary from './components/layout/ErrorBoundary';
 import TransactionList from './components/features/TransactionList';
 import CategoryManager from './components/features/CategoryManager';
 import AccountManager from './components/features/AccountManager';
@@ -139,7 +140,9 @@ function App() {
         {/* AppProvider is wrapped inside AuthProvider so it can potentially access currentUser later */}
         <AppProvider>
           <ToastProvider>
-            <AnimatedRoutes />
+            <ErrorBoundary>
+              <AnimatedRoutes />
+            </ErrorBoundary>
           </ToastProvider>
         </AppProvider>
       </AuthProvider>
