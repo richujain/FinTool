@@ -137,3 +137,69 @@ describe('connectionRequests update rule (SEC-01)', () => {
     );
   });
 });
+
+describe('baseline isOwner/isFamilyMember sanity — transactions collection', () => {
+  const TXN_ID = 'txn-1';
+
+  beforeEach(async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'connectionRequests', 'owner-uid_family@example.com'), {
+        ownerId: 'owner-uid',
+        dependentEmail: 'family@example.com',
+        status: 'accepted',
+        permissions: { dashboard: true, bills: true, portfolio: true, transactions: true },
+      });
+      await setDoc(doc(ctx.firestore(), 'transactions', TXN_ID), {
+        uid: 'owner-uid',
+        amount: 100,
+        description: 'seed',
+      });
+    });
+  });
+
+  test('owner can create, read, update, and delete their own transaction', async () => {
+    const owner = testEnv.authenticatedContext('owner-uid');
+    await assertSucceeds(
+      addDoc(collection(owner.firestore(), 'transactions'), {
+        uid: 'owner-uid',
+        amount: 50,
+        description: 'new txn',
+      })
+    );
+    await assertSucceeds(getDoc(doc(owner.firestore(), 'transactions', TXN_ID)));
+    await assertSucceeds(updateDoc(doc(owner.firestore(), 'transactions', TXN_ID), { amount: 200 }));
+    await assertSucceeds(deleteDoc(doc(owner.firestore(), 'transactions', TXN_ID)));
+  });
+
+  test('family member can read the owner transaction (read-only grant)', async () => {
+    const family = testEnv.authenticatedContext('family-uid', { email: 'family@example.com' });
+    await assertSucceeds(getDoc(doc(family.firestore(), 'transactions', TXN_ID)));
+  });
+
+  test('family member cannot create, update, or delete a transaction', async () => {
+    const family = testEnv.authenticatedContext('family-uid', { email: 'family@example.com' });
+    await assertFails(
+      addDoc(collection(family.firestore(), 'transactions'), {
+        uid: 'owner-uid',
+        amount: 50,
+        description: 'attempted create',
+      })
+    );
+    await assertFails(updateDoc(doc(family.firestore(), 'transactions', TXN_ID), { amount: 999 }));
+    await assertFails(deleteDoc(doc(family.firestore(), 'transactions', TXN_ID)));
+  });
+
+  test('stranger is denied read and all write operations', async () => {
+    const stranger = testEnv.authenticatedContext('stranger-uid');
+    await assertFails(getDoc(doc(stranger.firestore(), 'transactions', TXN_ID)));
+    await assertFails(
+      addDoc(collection(stranger.firestore(), 'transactions'), {
+        uid: 'owner-uid',
+        amount: 50,
+        description: 'attempted create',
+      })
+    );
+    await assertFails(updateDoc(doc(stranger.firestore(), 'transactions', TXN_ID), { amount: 999 }));
+    await assertFails(deleteDoc(doc(stranger.firestore(), 'transactions', TXN_ID)));
+  });
+});
