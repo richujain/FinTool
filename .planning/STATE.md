@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
-current_phase: 11
-current_phase_name: Error Handling & Resilience
-status: ready_for_verification
+current_phase: 12
+current_phase_name: Firestore Rules Test Suite
+status: planning
 stopped_at: "Completed 11-05-PLAN.md (gap closure: Login.js/Register.js ERR-02)"
-last_updated: "2026-07-11T12:08:05.165Z"
+last_updated: "2026-07-11T12:11:54.365Z"
 last_activity: 2026-07-11
-last_activity_desc: Plan 11-05 completed (gap closure); ERR-02 fully closed, Phase 11 fully executed (5/5 plans)
+last_activity_desc: Phase 11 complete, transitioned to Phase 12
 progress:
   total_phases: 4
   completed_phases: 3
@@ -20,8 +20,8 @@ progress:
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
-**Current Phase:** 11
-**Status:** Phase complete — ready for verification
+**Current Phase:** 12 — Firestore Rules Test Suite
+**Status:** Ready to plan
 
 ## Project Reference
 
@@ -90,10 +90,11 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 
 ## Current Position
 
-Phase: 11 (Error Handling & Resilience) — COMPLETE, ready for phase-level verification
-Plan: 5 of 5 (all complete)
-Status: Plan 11-05 fully complete (gap closure: Login.js/Register.js's 4 catch blocks converted to addToast, closing 11-VERIFICATION.md's ERR-02 gap). Phase 11 (all 5 plans: 11-01 through 11-05) is now fully executed.
-Last activity: 2026-07-11 — Plan 11-05 completed; ERR-02 fully closed with zero remaining exceptions
+Phase: 11 (Error Handling & Resilience) — COMPLETE, verified (status: passed, zero gaps)
+Phase: 12 (Firestore Rules Test Suite) — not yet planned
+Plan: Not started
+Status: Phase 11 fully closed (all 5 plans, re-verification passed 4/4 must-haves). Ready to begin Phase 12.
+Last activity: 2026-07-11 — Phase 11 complete, transitioned to Phase 12
 
 Progress: [██████████] 100% (Phase 11 plans complete — 5/5; milestone-level phase progress unchanged pending Phase 12 planning)
 

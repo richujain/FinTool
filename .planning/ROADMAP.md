@@ -22,7 +22,7 @@
 
 - [x] **Phase 9: Core Data-Layer Test Coverage** - Unit tests for `db.js` (Firestore CRUD/transactions) and `dateUtils.js` (billing-cycle math) (completed 2026-07-11)
 - [x] **Phase 10: Write-Path Component Test Coverage** - Test coverage for `AccountManager`, `TransactionFlyout`, `AddAssetFlyout`, `CategoryManager` (completed 2026-07-11)
-- [ ] **Phase 11: Error Handling & Resilience** - Fix the silent balance-adjustment failure, standardize toast error feedback, add a React error boundary
+- [x] **Phase 11: Error Handling & Resilience** - Fix the silent balance-adjustment failure, standardize toast error feedback, add a React error boundary (completed 2026-07-11)
 - [ ] **Phase 12: Firestore Rules Test Suite** - Automated `@firebase/rules-unit-testing` coverage for the family-access permission model
 
 <details>
@@ -128,7 +128,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 4/4 | Complete    | 2026-07-11 |
-| 11. Error Handling & Resilience | v0.5 | 5/5 | Complete   | 2026-07-11 |
+| 11. Error Handling & Resilience | v0.5 | 5/5 | Complete    | 2026-07-11 |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
 
 Progress for Phases 1-8 (v0.2-v0.4, all shipped) is archived in `.planning/milestones/`.
