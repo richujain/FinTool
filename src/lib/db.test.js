@@ -282,3 +282,251 @@ describe('deleteTransaction', () => {
     expect(fakeStore.has('transactions/tx-1')).toBe(false);
   });
 });
+
+describe('addCategory', () => {
+  test('writes to the categories collection with the given data', async () => {
+    const id = await addCategory({ name: 'Food', type: 'expense', uid: 'u1' });
+
+    expect(collection).toHaveBeenCalledWith({}, 'categories');
+    const [[, txData]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('categories/'));
+    expect(txData).toEqual({ name: 'Food', type: 'expense', uid: 'u1' });
+    expect(typeof id).toBe('string');
+  });
+});
+
+describe('updateCategory', () => {
+  test('updates the categories/<id> doc with the given data', async () => {
+    fakeStore.set('categories/cat-1', { name: 'Food' });
+
+    await updateCategory('cat-1', { name: 'Groceries' });
+
+    expect(doc).toHaveBeenCalledWith({}, 'categories', 'cat-1');
+    expect(fakeStore.get('categories/cat-1')).toEqual({ name: 'Groceries' });
+  });
+});
+
+describe('deleteCategory', () => {
+  test('deletes the categories/<id> doc', async () => {
+    fakeStore.set('categories/cat-1', { name: 'Food' });
+
+    await deleteCategory('cat-1');
+
+    expect(doc).toHaveBeenCalledWith({}, 'categories', 'cat-1');
+    expect(fakeStore.has('categories/cat-1')).toBe(false);
+  });
+});
+
+describe('addAccount', () => {
+  test('writes to the accounts collection with the given data', async () => {
+    const id = await addAccount({ name: 'Checking', type: 'bank', currentBalance: 100, uid: 'u1' });
+
+    expect(collection).toHaveBeenCalledWith({}, 'accounts');
+    const [[, txData]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('accounts/'));
+    expect(txData).toEqual({ name: 'Checking', type: 'bank', currentBalance: 100, uid: 'u1' });
+    expect(typeof id).toBe('string');
+  });
+});
+
+describe('updateAccount', () => {
+  test('updates the accounts/<id> doc with the given data', async () => {
+    fakeStore.set('accounts/acct-1', { name: 'Checking' });
+
+    await updateAccount('acct-1', { name: 'Savings' });
+
+    expect(doc).toHaveBeenCalledWith({}, 'accounts', 'acct-1');
+    expect(fakeStore.get('accounts/acct-1')).toEqual({ name: 'Savings' });
+  });
+});
+
+describe('deleteAccount', () => {
+  test('deletes the accounts/<id> doc', async () => {
+    fakeStore.set('accounts/acct-1', { name: 'Checking' });
+
+    await deleteAccount('acct-1');
+
+    expect(doc).toHaveBeenCalledWith({}, 'accounts', 'acct-1');
+    expect(fakeStore.has('accounts/acct-1')).toBe(false);
+  });
+});
+
+describe('addAsset', () => {
+  test('writes to the assets collection, defaulting status to active and stamping createdAt', async () => {
+    const id = await addAsset({ name: 'AAPL', category: 'Stocks', currentValue: 1000, uid: 'u1' });
+
+    expect(collection).toHaveBeenCalledWith({}, 'assets');
+    const [[, data]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('assets/'));
+    expect(data.status).toBe('active');
+    expect(data.createdAt).toBe('MOCK_SERVER_TIMESTAMP');
+    expect(typeof id).toBe('string');
+  });
+
+  test('preserves an explicitly provided status instead of defaulting', async () => {
+    await addAsset({ name: 'AAPL', category: 'Stocks', currentValue: 1000, uid: 'u1', status: 'closed' });
+
+    const [[, data]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('assets/'));
+    expect(data.status).toBe('closed');
+  });
+});
+
+describe('updateAsset', () => {
+  test('updates the assets/<id> doc with the given data and stamps updatedAt', async () => {
+    fakeStore.set('assets/asset-1', { name: 'AAPL', currentValue: 1000 });
+
+    await updateAsset('asset-1', { currentValue: 1200 });
+
+    expect(doc).toHaveBeenCalledWith({}, 'assets', 'asset-1');
+    const updated = fakeStore.get('assets/asset-1');
+    expect(updated.currentValue).toBe(1200);
+    expect(updated.updatedAt).toBe('MOCK_SERVER_TIMESTAMP');
+  });
+});
+
+describe('deleteAsset', () => {
+  test('deletes the assets/<id> doc', async () => {
+    fakeStore.set('assets/asset-1', { name: 'AAPL' });
+
+    await deleteAsset('asset-1');
+
+    expect(doc).toHaveBeenCalledWith({}, 'assets', 'asset-1');
+    expect(fakeStore.has('assets/asset-1')).toBe(false);
+  });
+});
+
+describe('markAssetClosed', () => {
+  test('sets status to closed and stamps closedAt', async () => {
+    fakeStore.set('assets/asset-1', { name: 'AAPL', status: 'active' });
+
+    await markAssetClosed('asset-1');
+
+    expect(doc).toHaveBeenCalledWith({}, 'assets', 'asset-1');
+    const updated = fakeStore.get('assets/asset-1');
+    expect(updated.status).toBe('closed');
+    expect(updated.closedAt).toBe('MOCK_SERVER_TIMESTAMP');
+  });
+});
+
+describe('addAssetPriceHistory', () => {
+  test('writes to the asset_history collection, coercing value via Number()', async () => {
+    const id = await addAssetPriceHistory('asset-1', '150.5', '2026-07-01', 'u1');
+
+    expect(collection).toHaveBeenCalledWith({}, 'asset_history');
+    const [[, data]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('asset_history/'));
+    expect(data.value).toBe(150.5);
+    expect(data.assetId).toBe('asset-1');
+    expect(data.date).toBe('2026-07-01');
+    expect(typeof id).toBe('string');
+  });
+});
+
+describe('updateAssetHistory', () => {
+  test('updates the asset_history/<id> doc with the given data', async () => {
+    fakeStore.set('asset_history/hist-1', { value: 100 });
+
+    await updateAssetHistory('hist-1', { value: 110 });
+
+    expect(doc).toHaveBeenCalledWith({}, 'asset_history', 'hist-1');
+    expect(fakeStore.get('asset_history/hist-1')).toEqual({ value: 110 });
+  });
+});
+
+describe('addRecurringBill', () => {
+  test('writes to the recurring_bills collection and stamps createdAt', async () => {
+    const id = await addRecurringBill({ name: 'Rent', amount: 1200, uid: 'u1' });
+
+    expect(collection).toHaveBeenCalledWith({}, 'recurring_bills');
+    const [[, data]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('recurring_bills/'));
+    expect(data.createdAt).toBe('MOCK_SERVER_TIMESTAMP');
+    expect(typeof id).toBe('string');
+  });
+});
+
+describe('updateRecurringBill', () => {
+  test('updates the recurring_bills/<id> doc with the given data and stamps updatedAt', async () => {
+    fakeStore.set('recurring_bills/bill-1', { name: 'Rent', amount: 1200 });
+
+    await updateRecurringBill('bill-1', { amount: 1300 });
+
+    expect(doc).toHaveBeenCalledWith({}, 'recurring_bills', 'bill-1');
+    const updated = fakeStore.get('recurring_bills/bill-1');
+    expect(updated.amount).toBe(1300);
+    expect(updated.updatedAt).toBe('MOCK_SERVER_TIMESTAMP');
+  });
+});
+
+describe('deleteRecurringBill', () => {
+  test('deletes the recurring_bills/<id> doc', async () => {
+    fakeStore.set('recurring_bills/bill-1', { name: 'Rent' });
+
+    await deleteRecurringBill('bill-1');
+
+    expect(doc).toHaveBeenCalledWith({}, 'recurring_bills', 'bill-1');
+    expect(fakeStore.has('recurring_bills/bill-1')).toBe(false);
+  });
+});
+
+describe('addBillPayment', () => {
+  test('writes to bill_payments with amount coerced via Number() and updates the bill lastPaidDate', async () => {
+    fakeStore.set('recurring_bills/bill-1', { name: 'Rent', amount: 1200 });
+
+    const id = await addBillPayment('bill-1', 'u1', '1200', '2026-07-01');
+
+    const [[, paymentData]] = [...fakeStore.entries()].filter(([path]) => path.startsWith('bill_payments/'));
+    expect(paymentData.amount).toBe(1200);
+    expect(paymentData.billId).toBe('bill-1');
+
+    const bill = fakeStore.get('recurring_bills/bill-1');
+    expect(bill.lastPaidDate).toBe(new Date('2026-07-01').toISOString());
+    expect(bill.updatedAt).toBe('MOCK_SERVER_TIMESTAMP');
+    expect(typeof id).toBe('string');
+  });
+});
+
+describe('getUserPreferences', () => {
+  test('returns docSnap.data() unmodified when the users/<uid> doc exists, without calling setDoc', async () => {
+    fakeStore.set('users/u1', { billingCycleStartDay: 15, uid: 'u1' });
+
+    const prefs = await getUserPreferences('u1');
+
+    expect(prefs).toEqual({ billingCycleStartDay: 15, uid: 'u1' });
+    expect(setDoc).not.toHaveBeenCalled();
+  });
+
+  test('creates and returns defaults when the users/<uid> doc does not exist', async () => {
+    const prefs = await getUserPreferences('u2');
+
+    expect(prefs).toEqual({ billingCycleStartDay: 1, uid: 'u2' });
+    expect(setDoc).toHaveBeenCalledWith({ path: 'users/u2', id: 'u2' }, { billingCycleStartDay: 1, uid: 'u2' });
+    expect(fakeStore.get('users/u2')).toEqual({ billingCycleStartDay: 1, uid: 'u2' });
+  });
+});
+
+describe('updateUserPreferences', () => {
+  test('calls updateDoc on users/<uid> with the given data', async () => {
+    fakeStore.set('users/u1', { billingCycleStartDay: 1, uid: 'u1' });
+
+    await updateUserPreferences('u1', { billingCycleStartDay: 15 });
+
+    expect(doc).toHaveBeenCalledWith({}, 'users', 'u1');
+    expect(fakeStore.get('users/u1')).toEqual({ billingCycleStartDay: 15, uid: 'u1' });
+  });
+});
+
+describe('initializeDefaultsIfEmpty', () => {
+  test('when the categories snapshot is empty, addDoc is called exactly 5 times with all 5 hardcoded category names present', async () => {
+    getDocs.mockImplementationOnce(async () => ({ empty: true, docs: [] }));
+
+    await initializeDefaultsIfEmpty('u1');
+
+    expect(addDoc).toHaveBeenCalledTimes(5);
+    const names = addDoc.mock.calls.map(([, data]) => data.name);
+    expect(names).toEqual(expect.arrayContaining(['Salary', 'Food', 'Rent', 'Utilities', 'Transport']));
+  });
+
+  test('when the categories snapshot is not empty, addDoc is never called', async () => {
+    getDocs.mockImplementationOnce(async () => ({ empty: false, docs: [] }));
+
+    await initializeDefaultsIfEmpty('u1');
+
+    expect(addDoc).not.toHaveBeenCalled();
+  });
+});
