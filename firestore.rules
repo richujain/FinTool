@@ -112,7 +112,8 @@ service cloud.firestore {
 
     // Match any document in the 'accessLogs' collection
     match /accessLogs/{logId} {
-      allow create: if isFamilyMember(request.resource.data.ownerUid);
+      allow create: if isFamilyMember(request.resource.data.ownerUid) &&
+                       request.resource.data.keys().hasOnly(['ownerUid', 'dependentEmail', 'timestamp']);
       allow read: if isOwner(resource.data.ownerUid);
       allow update, delete: if false;
     }

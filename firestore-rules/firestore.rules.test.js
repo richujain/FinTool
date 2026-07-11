@@ -203,3 +203,68 @@ describe('baseline isOwner/isFamilyMember sanity — transactions collection', (
     await assertFails(deleteDoc(doc(stranger.firestore(), 'transactions', TXN_ID)));
   });
 });
+
+describe('accessLogs create rule (SEC-02)', () => {
+  const LOG_ID = 'existing-log-1';
+
+  beforeEach(async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'connectionRequests', 'owner-uid_family@example.com'), {
+        ownerId: 'owner-uid',
+        dependentEmail: 'family@example.com',
+        status: 'accepted',
+        permissions: { dashboard: true, bills: true, portfolio: true, transactions: true },
+      });
+      await setDoc(doc(ctx.firestore(), 'accessLogs', LOG_ID), {
+        ownerUid: 'owner-uid',
+        dependentEmail: 'family@example.com',
+        timestamp: new Date(),
+      });
+    });
+  });
+
+  test('family member creates an accessLogs doc with exactly the production shape', async () => {
+    const family = testEnv.authenticatedContext('family-uid', { email: 'family@example.com' });
+    await assertSucceeds(
+      addDoc(collection(family.firestore(), 'accessLogs'), {
+        ownerUid: 'owner-uid',
+        dependentEmail: 'family@example.com',
+        timestamp: serverTimestamp(),
+      })
+    );
+  });
+
+  test('family member creating an accessLogs doc with an extra/unexpected field is rejected', async () => {
+    const family = testEnv.authenticatedContext('family-uid', { email: 'family@example.com' });
+    await assertFails(
+      addDoc(collection(family.firestore(), 'accessLogs'), {
+        ownerUid: 'owner-uid',
+        dependentEmail: 'family@example.com',
+        timestamp: serverTimestamp(),
+        extraField: 'malicious',
+      })
+    );
+  });
+
+  test('non-family-member cannot create an accessLogs doc even with a valid shape', async () => {
+    const stranger = testEnv.authenticatedContext('stranger-uid', { email: 'stranger@example.com' });
+    await assertFails(
+      addDoc(collection(stranger.firestore(), 'accessLogs'), {
+        ownerUid: 'owner-uid',
+        dependentEmail: 'stranger@example.com',
+        timestamp: serverTimestamp(),
+      })
+    );
+  });
+
+  test('accessLogs docs cannot be updated or deleted by anyone', async () => {
+    const owner = testEnv.authenticatedContext('owner-uid');
+    await assertFails(updateDoc(doc(owner.firestore(), 'accessLogs', LOG_ID), { dependentEmail: 'changed@example.com' }));
+    await assertFails(deleteDoc(doc(owner.firestore(), 'accessLogs', LOG_ID)));
+  });
+
+  test('owner can read their own accessLogs doc', async () => {
+    const owner = testEnv.authenticatedContext('owner-uid');
+    await assertSucceeds(getDoc(doc(owner.firestore(), 'accessLogs', LOG_ID)));
+  });
+});
