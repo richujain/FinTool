@@ -41,7 +41,7 @@ Plans:
 **Wave 1**
 
 - [x] 08-01-PLAN.md — Permission model data layer + nav filtering (Sidebar/BottomNav)
-- [ ] 08-02-PLAN.md — Firestore rules: field-scoped connectionRequests permission writes
+- [x] 08-02-PLAN.md — Firestore rules: field-scoped connectionRequests permission writes
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
