@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { addAssetPriceHistory, updateAsset } from '../../lib/db';
 import { Loader2 } from 'lucide-react';
 
@@ -13,17 +14,16 @@ export function UpdatePriceModal({
   asset
 }) {
   const { currentUser: user } = useAuth();
-  
+  const { addToast } = useToast();
+
   const [currentValue, setCurrentValue] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   React.useEffect(() => {
     if (isOpen) {
       setCurrentValue('');
       setDate(new Date().toISOString().split('T')[0]);
-      setError(null);
     }
   }, [isOpen]);
 
@@ -32,7 +32,6 @@ export function UpdatePriceModal({
     if (!currentValue || !date || !asset) return;
 
     setLoading(true);
-    setError(null);
 
     try {
       // 1. Log the new price history
@@ -47,7 +46,7 @@ export function UpdatePriceModal({
       onClose();
     } catch (err) {
       console.error("Failed to update price", err);
-      setError("Failed to update price: " + err.message);
+      addToast({ message: 'Failed to update price.', duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -83,12 +82,6 @@ export function UpdatePriceModal({
             
             <form onSubmit={handleSubmit}>
               <div className="p-6 space-y-4">
-                {error && (
-                  <div className="p-3 text-sm text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 rounded-lg">
-                    {error}
-                  </div>
-                )}
-                
                 <div className="space-y-2">
                   <Label htmlFor="update-value">New Value</Label>
                   <div className="relative">
