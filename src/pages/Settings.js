@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAppContext } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
 import { useVault } from '../context/VaultContext';
+import { useToast } from '../context/ToastContext';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
@@ -20,6 +21,7 @@ export default function Settings() {
   const { preferences, updatePreference, transactions } = useAppContext();
   const { theme, toggleTheme } = useTheme();
   const { policies } = useVault();
+  const { addToast } = useToast();
   const navigate = useNavigate();
   
   const [accessLogs, setAccessLogs] = useState([]);
@@ -65,6 +67,7 @@ export default function Settings() {
       navigate('/login');
     } catch (error) {
       console.error('Failed to log out', error);
+      addToast({ message: 'Failed to log out.', duration: 4000 });
     }
   };
 
@@ -75,7 +78,7 @@ export default function Settings() {
       setIsProfileSheetOpen(false);
     } catch (error) {
       console.error('Failed to update profile', error);
-      alert('Failed to update profile: ' + error.message);
+      addToast({ message: 'Failed to update profile.', duration: 4000 });
     }
   };
 
@@ -88,7 +91,7 @@ export default function Settings() {
       alert('Password updated successfully.');
     } catch (error) {
       console.error('Failed to update password', error);
-      alert('Failed to update password. You may need to sign out and sign back in to perform this action.');
+      addToast({ message: 'Failed to update password. Try signing out and back in.', duration: 4000 });
     }
   };
 
@@ -98,7 +101,7 @@ export default function Settings() {
       navigate('/login');
     } catch (error) {
       console.error('Failed to delete account', error);
-      alert('Failed to delete account. You may need to sign out and sign back in to perform this action.');
+      addToast({ message: 'Failed to delete account. Try signing out and back in.', duration: 4000 });
     }
   };
 
