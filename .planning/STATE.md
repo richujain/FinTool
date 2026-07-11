@@ -2,25 +2,25 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
-current_phase: 10 — Write-Path Component Test Coverage
-current_phase_name: Core Data-Layer Test Coverage
+current_phase: 10
+current_phase_name: Write-Path Component Test Coverage
 status: executing
 stopped_at: Phase 10 context gathered (--auto)
-last_updated: "2026-07-11T09:40:06.681Z"
+last_updated: "2026-07-11T09:45:17.711Z"
 last_activity: 2026-07-11
-last_activity_desc: Phase 9 complete, transitioned to Phase 10
+last_activity_desc: Phase 10 execution started
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 6
+  completed_plans: 3
   percent: 25
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
-**Current Phase:** 10 — Write-Path Component Test Coverage
+**Current Phase:** 10
 **Status:** Ready to execute
 
 ## Project Reference
@@ -28,7 +28,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-11)
 
 **Core value:** A premium, Apple-style PWA that transforms personal finance tracking into an engaging, dynamic experience using Firebase and Framer Motion.
-**Current focus:** Phase 09 — Core Data-Layer Test Coverage
+**Current focus:** Phase 10 — Write-Path Component Test Coverage
 
 ## Next Action
 
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T09:14:07.454Z
+**Last session:** 2026-07-11T09:44:30.334Z
 **Stopped at:** Phase 10 context gathered (--auto)
 **Resume file:** .planning/phases/10-write-path-component-test-coverage/10-CONTEXT.md
 
@@ -72,6 +72,7 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase 09]: initializeDefaultsIfEmpty smoke test asserts addDoc call count + category-name presence, order-insensitive, per RESEARCH.md's resolved Open Question #1
 - [Phase 09]: Split dateUtils.test.js into two atomic commits matching the plan's two tasks (getBillingCycleRange alone, then the remaining 3 describe blocks)
 - [Phase 09]: getPreviousBillingCycleRange's 1-day-relationship assertion compares calendar date components rather than a raw getTime() 24h-ms diff (true delta is 1ms given start/end normalization)
+- [Phase 10]: AccountManager unmount test asserts deleteAccount WAS called (RESEARCH.md Critical Correction), not CONTEXT.md's original assumption -- setTimeout has no lifecycle cleanup
 
 ## Blockers/Concerns
 
@@ -79,10 +80,10 @@ None open.
 
 ## Current Position
 
-Phase: 09 (Core Data-Layer Test Coverage) — EXECUTING
-Plan: Not started
+Phase: 10 (Write-Path Component Test Coverage) — EXECUTING
+Plan: 2 of 4
 Status: Ready to execute
-Last activity: 2026-07-11 — Phase 9 complete, transitioned to Phase 10
+Last activity: 2026-07-11 — Phase 10 execution started
 
 Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
 
@@ -97,3 +98,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 |-------|------|----------|-------|
 | Phase 09 P01 | 4m | 2 tasks | 1 files |
 | Phase 09 P02 | 5m | 2 tasks | 1 files |
+| Phase 10 P01 | 12m | 2 tasks | 1 files |
