@@ -2,9 +2,13 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
+current_phase: Phase 9 of 12 — Core Data-Layer Test Coverage (ready to plan)
+current_phase_name: Core Data-Layer Test Coverage
 status: ready_to_plan
-last_updated: "2026-07-11T00:00:00.000Z"
+stopped_at: Phase 9 context gathered
+last_updated: "2026-07-11T08:31:58.721Z"
 last_activity: 2026-07-11
+last_activity_desc: v0.5 ROADMAP.md and requirements traceability written
 progress:
   total_phases: 4
   completed_phases: 0
@@ -32,9 +36,9 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T00:00:00.000Z
-**Stopped at:** v0.5 ROADMAP.md created — 4 phases (9-12) covering all 11 v0.5 requirements
-**Resume file:** None
+**Last session:** 2026-07-11T08:31:58.715Z
+**Stopped at:** Phase 9 context gathered
+**Resume file:** .planning/phases/09-core-data-layer-test-coverage/09-CONTEXT.md
 
 ### Prior Quick Tasks (v0.4)
 
@@ -60,6 +64,7 @@ Known verification overrides: 4 (see above). Follow up with `/gsd-audit-uat` whe
 v0.4 decisions have been migrated to `.planning/PROJECT.md` (Key Decisions table) and `.planning/milestones/v0.4-ROADMAP.md` (Milestone Summary). This section resets for the next milestone.
 
 Roadmap-level decisions made while structuring v0.5 (2026-07-11):
+
 - Phase 9 (data-layer) sequenced before Phase 10 (write-path components) since components consume `db.js`/`dateUtils.js` patterns.
 - Phase 11 (error handling) sequenced after Phase 10 so the same write-path files aren't touched twice for tests then fixes.
 - Phase 12 (Firestore rules) kept independent/last since it needs new tooling (`@firebase/rules-unit-testing`) distinct from the Jest/RTL patterns used in Phases 9-11.
