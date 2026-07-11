@@ -94,3 +94,79 @@ test('empty state: renders "No categories found" when there are no categories', 
 
   expect(screen.getByText('No categories found')).toBeInTheDocument();
 });
+
+describe('undo-delete lifecycle with fake timers', () => {
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+
+  test('optimistic hide + undo cancels: undo reappears category and no deleteCategory call after timer', () => {
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    // Optimistic hide, before any timer advancement.
+    expect(screen.queryByText('Rent')).not.toBeInTheDocument();
+    expect(mockAddToast).toHaveBeenCalledTimes(1);
+    expect(mockAddToast).toHaveBeenCalledWith(expect.objectContaining({
+      message: 'Category deleted.',
+      actionLabel: 'UNDO',
+      duration: 5000,
+      onAction: expect.any(Function),
+    }));
+
+    const { onAction } = mockAddToast.mock.calls[0][0];
+    act(() => { onAction(); }); // simulate clicking UNDO
+
+    expect(screen.getByText('Rent')).toBeInTheDocument();
+
+    act(() => { jest.advanceTimersByTime(5000); });
+
+    // onAction ran clearTimeout on the pending timer — deleteCategory never fires.
+    expect(db.deleteCategory).not.toHaveBeenCalled();
+  });
+
+  test('timer fires without undo — deleteCategory is called', async () => {
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    expect(screen.queryByText('Rent')).not.toBeInTheDocument();
+
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
+      // Two flushed microtask ticks — advancing the fake timer only starts
+      // the callback synchronously, the callback's own internal
+      // `await deleteCategory(id)` still needs real microtask turns to resolve.
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(db.deleteCategory).toHaveBeenCalledWith('cat-1');
+  });
+
+  test(
+    'unmounting before the timer fires does not throw, but the delete still proceeds ' +
+    '(documents the un-cancelable-timer gap in CONCERNS.md — not fixed this phase)',
+    async () => {
+      const { unmount } = setup();
+
+      const trashBtn = document.querySelector('.hover\\:text-red-500');
+      fireEvent.click(trashBtn);
+
+      expect(() => unmount()).not.toThrow();
+
+      await act(async () => {
+        jest.advanceTimersByTime(5000);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      // RESEARCH.md-verified true behavior (re-confirmed for CategoryManager/
+      // deleteCategory specifically): the bare setTimeout has no useEffect
+      // cleanup, no isMounted guard; unmounting cannot cancel it.
+      expect(db.deleteCategory).toHaveBeenCalledWith('cat-1');
+    }
+  );
+});
