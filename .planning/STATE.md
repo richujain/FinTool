@@ -5,9 +5,8 @@ milestone_name: Legacy & Wealth Management
 current_phase: 8
 status: completed
 stopped_at: Completed 08-02-PLAN.md (Phase 8 complete)
-last_updated: "2026-07-11T03:18:30.288Z"
+last_updated: "2026-07-11T03:40:58.194Z"
 last_activity: 2026-07-11
-last_activity_desc: Phase 8 complete
 progress:
   total_phases: 3
   completed_phases: 2
@@ -20,7 +19,7 @@ progress:
 
 **Current Milestone:** v0.4 Legacy & Wealth Management
 **Current Phase:** 8
-**Status:** Milestone complete
+**Status:** v0.4 milestone complete
 
 ## Context
 
@@ -36,7 +35,7 @@ Run `/gsd-plan-phase 7` to begin planning Phase 7.
 **Stopped at:** Completed 08-02-PLAN.md (Phase 8 complete)
 **Resume file:** None
 
-Last activity: 2026-07-11 — Phase 8 complete
+Last activity: 2026-07-11
 
 ### Quick Tasks Completed
 
@@ -54,6 +53,19 @@ Last activity: 2026-07-11 — Phase 8 complete
 | Phase 08 P05 | 1min | 3 tasks | 6 files |
 | Phase 08 P02 | 6min | 2 tasks | 1 files |
 
+## Deferred Items
+
+Items acknowledged and deferred at v0.4 milestone close on 2026-07-11 (pre-existing, predate v0.4, do not block this milestone):
+
+| Category | Item | Status |
+|----------|------|--------|
+| uat_gap | 01-UAT.md (Phase 01) | unknown, 0 pending scenarios |
+| uat_gap | 02-UAT.md (Phase 02) | testing, 3 pending scenarios |
+| uat_gap | 03-UAT.md (Phase 03) | unknown, 0 pending scenarios |
+| uat_gap | 04-UAT.md (Phase 04) | unknown, 0 pending scenarios |
+
+Known verification overrides: 4 (see above). Follow up with `/gsd-audit-uat` when convenient.
+
 ## Decisions
 
 - [Phase ?]: permissions.js is the single vocabulary for the 4 gated pages (dashboard/bills/portfolio/transactions) — every consumer imports from here rather than retyping keys
@@ -62,3 +74,14 @@ Last activity: 2026-07-11 — Phase 8 complete
 - [Phase ?]: Combined Task 1+2 into a single commit — both edit the same FamilyAccessList.js render tree and the plan's own Task 1 verify note defers testing to Task 2
 - [Phase ?]: Bills.js, Portfolio.js, and Vault.js reuse plan 08-03's AccessRestricted/LegacyCheckupBanner components verbatim with no new shared components -- full parity achieved across all 3 gated pages and both required banner placements
 - [Phase ?]: Field-scoped connectionRequests update rule deployed and live-verified against personal-finance-tool-3f441 — owner writes permissions, dependent writes status, cross-role writes rejected (closes T-08-03 Elevation of Privilege)
+
+## Current Position
+
+Phase: Milestone v0.4 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-07-11 — Milestone v0.4 completed and archived
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
