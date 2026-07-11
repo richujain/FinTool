@@ -1,9 +1,9 @@
 ---
 phase: 11
 slug: error-handling-resilience
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: approved
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-07-11
 ---
 
@@ -59,17 +59,19 @@ created: 2026-07-11
 
 ## Manual-Only Verifications
 
-*All phase behaviors have automated verification.*
+| Behavior | Requirement | Why Manual | Test Instructions |
+|----------|-------------|------------|--------------------|
+| ErrorBoundary fallback UI renders correctly in light and dark mode | ERR-03 | Visual/aesthetic confirmation (spacing, color, icon rendering) isn't meaningfully asserted by RTL/jsdom — needs a human eye in a real browser | Plan 11-04's `checkpoint:human-verify` task: trigger a render error, confirm the fallback screen matches 11-UI-SPEC.md in both themes |
 
 ---
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 35s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies (plus 1 documented `checkpoint:human-verify` task in 11-04)
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 35s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-07-11 (gsd-plan-checker: 0 issues)

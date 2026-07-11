@@ -4,9 +4,9 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 11 — Error Handling & Resilience
 current_phase_name: Write-Path Component Test Coverage
-status: planning
+status: executing
 stopped_at: Phase 11 UI-SPEC approved
-last_updated: "2026-07-11T10:34:38.922Z"
+last_updated: "2026-07-11T11:02:15.829Z"
 last_activity: 2026-07-11
 last_activity_desc: Phase 10 complete, transitioned to Phase 11
 progress:
@@ -21,7 +21,7 @@ progress:
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 11 — Error Handling & Resilience
-**Status:** Ready to plan
+**Status:** Ready to execute
 
 ## Project Reference
 
@@ -85,7 +85,7 @@ None open.
 
 Phase: 10 (Write-Path Component Test Coverage) — EXECUTING
 Plan: Not started
-Status: Phase complete — ready for verification
+Status: Ready to execute
 Last activity: 2026-07-11 — Phase 10 complete, transitioned to Phase 11
 
 Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
