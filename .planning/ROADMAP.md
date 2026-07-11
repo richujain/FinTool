@@ -49,7 +49,11 @@
   1. `npm test` runs a new `src/lib/db.test.js` exercising categories/accounts/transactions/assets/recurring-bills CRUD plus `adjustAccountBalance`, and every case passes.
   2. `npm test` runs a new `src/lib/dateUtils.test.js` exercising `getBillingCycleRange` for start days 29/30/31 across leap and non-leap months, and every case passes.
   3. A regression introduced in `adjustAccountBalance`'s transaction logic or the billing-cycle boundary math now fails a test instead of shipping silently.
-**Plans**: TBD
+**Plans**: 2 plans (1 wave, fully parallel)
+
+Plans:
+- [ ] 09-01-PLAN.md — `src/lib/db.test.js`: mock architecture + deep money-math tests (adjustAccountBalance/addTransaction/updateTransaction/deleteTransaction) + smoke tests for all remaining CRUD wrappers
+- [ ] 09-02-PLAN.md — `src/lib/dateUtils.test.js`: getBillingCycleRange deep edge-case matrix + getPreviousBillingCycleRange/getYearRange/getAllTimeRange coverage
 
 ### Phase 10: Write-Path Component Test Coverage
 **Goal**: The four largest, most state-heavy feature components — `AccountManager`, `TransactionFlyout`, `AddAssetFlyout`, `CategoryManager` — the primary write paths for user financial data, have test coverage for their core CRUD flows.
@@ -91,7 +95,7 @@
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 9. Core Data-Layer Test Coverage | v0.5 | 0/TBD | Not started | - |
+| 9. Core Data-Layer Test Coverage | v0.5 | 0/2 | Not started | - |
 | 10. Write-Path Component Test Coverage | v0.5 | 0/TBD | Not started | - |
 | 11. Error Handling & Resilience | v0.5 | 0/TBD | Not started | - |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
