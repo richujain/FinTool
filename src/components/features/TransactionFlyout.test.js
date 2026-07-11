@@ -128,3 +128,70 @@ test('submit button stays disabled until an amount is entered (accountId auto-se
   fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '10' } });
   expect(submitBtn).not.toBeDisabled();
 });
+
+test('failure path (current behavior, don\'t fix): addTransaction rejecting shows the inline error text', async () => {
+  db.addTransaction.mockRejectedValue(new Error('network down'));
+  render(<TransactionFlyout />);
+  fireEvent.click(screen.getByText('New Transaction'));
+
+  fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '10' } });
+  fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-01-15' } });
+
+  fireEvent.click(screen.getByText('Save Transaction'));
+
+  await waitFor(() => expect(screen.getByText('Failed to add transaction: network down')).toBeInTheDocument());
+});
+
+describe('duplicate-bill warning dialog', () => {
+  // The component derives "now" from the form's own `date` field (not the
+  // real wall-clock date), so a fixed date + a lastPaidDate sharing the same
+  // month/year is fully deterministic regardless of when the suite runs.
+  const duplicateRecurringBills = [
+    { id: 'bill-1', name: 'Netflix', frequency: 'monthly', lastPaidDate: '2026-03-01' },
+  ];
+
+  beforeEach(() => {
+    mockUseFinance.mockReturnValue({ categories, accounts, recurringBills: duplicateRecurringBills });
+  });
+
+  function openFillAndSubmit() {
+    fireEvent.click(screen.getByText('New Transaction'));
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '15' } });
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-03-15' } });
+    fireEvent.change(screen.getByLabelText('Description (Optional)'), {
+      target: { value: 'Netflix subscription' },
+    });
+    fireEvent.click(screen.getByText('Save Transaction'));
+  }
+
+  test('duplicate description shows the warning dialog instead of saving immediately', () => {
+    render(<TransactionFlyout />);
+    openFillAndSubmit();
+
+    expect(screen.getByText('Potential Duplicate')).toBeInTheDocument();
+    expect(db.addTransaction).not.toHaveBeenCalled();
+  });
+
+  test('clicking "Yes, Proceed" then saves', async () => {
+    render(<TransactionFlyout />);
+    openFillAndSubmit();
+
+    fireEvent.click(screen.getByText('Yes, Proceed'));
+
+    await waitFor(() => expect(db.addTransaction).toHaveBeenCalledWith(expect.objectContaining({
+      amount: 15,
+      description: 'Netflix subscription',
+      date: '2026-03-15',
+    })));
+  });
+
+  test('clicking "Cancel" closes the dialog without saving', async () => {
+    render(<TransactionFlyout />);
+    openFillAndSubmit();
+
+    fireEvent.click(screen.getByText('Cancel'));
+
+    await waitFor(() => expect(screen.queryByText('Potential Duplicate')).not.toBeInTheDocument());
+    expect(db.addTransaction).not.toHaveBeenCalled();
+  });
+});
