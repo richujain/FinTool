@@ -27,7 +27,9 @@
     "web-vitals": "^2.1.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.1",
     "autoprefixer": "^10.4.19",
+    "firebase-tools": "^15.23.0",
     "postcss": "^8.4.39",
     "tailwindcss": "^3.4.4"
   },
@@ -35,6 +37,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:rules": "firebase emulators:exec --only firestore \"node_modules/.bin/jest --config jest.rules.config.js\"",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
