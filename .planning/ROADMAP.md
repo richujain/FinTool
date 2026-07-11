@@ -95,14 +95,14 @@ Plans:
   3. A React error boundary wraps page-level routes; an uncaught render error on any page shows a recoverable error state instead of a blank/white screen.
   4. `npm test` still passes in full (including Phase 9 and Phase 10's new suites), confirming the standardization didn't regress existing behavior.
 
-**Plans**: 2/4 plans executed
+**Plans**: 4/4 plans complete
 
 Plans:
 
 - [x] 11-01-PLAN.md — `AccountManager.js`/`CategoryManager.js`: convert 5 catch blocks to toast (incl. ERR-01's adjustAccountBalance fix), remove dead inline-error state, rewrite 3 stale Phase-10 assertions
 - [x] 11-02-PLAN.md — `TransactionFlyout.js`/`AddAssetFlyout.js`/`UpdatePriceModal.js`: convert 3 catch blocks to toast, add missing ToastContext test mocks, create net-new UpdatePriceModal.test.js
 - [x] 11-03-PLAN.md — `Settings.js`: convert 3 alert()s + 1 silent catch to toast (closes an information-disclosure leak), create net-new Settings.test.js
-- [ ] 11-04-PLAN.md — New `ErrorBoundary` class component wrapping `<AnimatedRoutes />` in `App.js`, with RTL test suite and a human visual-verification checkpoint
+- [x] 11-04-PLAN.md — New `ErrorBoundary` class component wrapping `<AnimatedRoutes />` in `App.js`, with RTL test suite and a human visual-verification checkpoint
 
 **UI hint**: yes
 
@@ -127,7 +127,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 4/4 | Complete    | 2026-07-11 |
-| 11. Error Handling & Resilience | v0.5 | 2/4 | In Progress|  |
+| 11. Error Handling & Resilience | v0.5 | 4/4 | Complete   | 2026-07-11 |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
 
 Progress for Phases 1-8 (v0.2-v0.4, all shipped) is archived in `.planning/milestones/`.

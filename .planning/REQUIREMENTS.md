@@ -20,7 +20,7 @@ Source: `.planning/codebase/CONCERNS.md` and `.planning/codebase/TESTING.md` (re
 
 - [x] **ERR-01**: The silent balance-adjustment failure in `AccountManager.js` is fixed — a failed `adjustAccountBalance` call shows the user a toast/error message instead of only `console.error`
 - [x] **ERR-02**: Mutation error feedback is standardized across `src/components/features` and `src/pages` on the existing `ToastContext` toast pattern — no more mixed toast/inline/silent-console behavior for the same class of failure
-- [ ] **ERR-03**: A React error boundary wraps page-level routes so an uncaught render error shows a recoverable error state instead of a blank/white screen
+- [x] **ERR-03**: A React error boundary wraps page-level routes so an uncaught render error shows a recoverable error state instead of a blank/white screen
 
 ### Security Rules Testing
 
@@ -63,6 +63,6 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TEST-06 | Phase 10 | Complete |
 | ERR-01 | Phase 11 | Complete |
 | ERR-02 | Phase 11 | Complete |
-| ERR-03 | Phase 11 | Pending |
+| ERR-03 | Phase 11 | Complete |
 | SEC-01 | Phase 12 | Pending |
 | SEC-02 | Phase 12 | Pending |

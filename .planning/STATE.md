@@ -4,11 +4,11 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 11
 current_phase_name: Error Handling & Resilience
-status: executing
-stopped_at: Phase 11 UI-SPEC approved
-last_updated: "2026-07-11T11:34:11.450Z"
+status: ready_for_verification
+stopped_at: Phase 11 complete — Plan 11-04 executed, Task 3 human-verify checkpoint approved
+last_updated: "2026-07-11T11:46:50.423Z"
 last_activity: 2026-07-11
-last_activity_desc: Plan 11-03 executed
+last_activity_desc: Plan 11-04 completed; Phase 11 fully executed (all 4 plans)
 progress:
   total_phases: 4
   completed_phases: 3
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T11:34:11.444Z
+**Last session:** 2026-07-11T11:45:53.021Z
 **Stopped at:** Phase 11 UI-SPEC approved
 **Resume file:** .planning/phases/11-error-handling-resilience/11-UI-SPEC.md
 
@@ -80,19 +80,20 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase ?]: [Phase 11] Plan 11-02: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for TransactionFlyout/AddAssetFlyout/UpdatePriceModal toast conversion - no deviations in production transform
 - [Phase ?]: [Phase 11] Plan 11-02: fixed Portfolio.test.js (not in plan's files_modified) - it renders AddAssetFlyout/UpdatePriceModal and crashed once those gained useToast(); applied the same ToastContext mock pattern (Rule 1 auto-fix)
 - [Phase ?]: Settings.test.js used getByRole('button', {name}) instead of getByText for Sign Out / Delete Account trigger clicks to avoid ambiguity with adjacent plain-text labels
+- [Phase ?]: [Phase 11] Plan 11-04: Task 3 human-verify checkpoint approved via dark-mode real-browser confirmation (icon badge, heading, body copy, Reload button all correct, reload confirmed working); light mode not separately re-checked but user explicitly closed the checkpoint
 
 ## Blockers/Concerns
 
-- Phase 11 Plan 4 (11-04) paused at Task 3 checkpoint:human-verify -- ErrorBoundary fallback screen needs real-browser light/dark-mode visual confirmation before this plan and Phase 11 can close. See 11-04-SUMMARY.md Pending Human Verification section.
+None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify — resolved 2026-07-11: user approved via dark-mode real-browser confirmation.)
 
 ## Current Position
 
-Phase: 11 (Error Handling & Resilience) — EXECUTING
-Plan: 4 of 4
-Status: Plan 11-04 Tasks 1-2 complete (ErrorBoundary component + App.js wiring, commits 9da444d/6dab1ae). Paused at Task 3 checkpoint:human-verify — awaiting real-browser light/dark-mode visual confirmation of the fallback screen. This is the last plan of the last wave of Phase 11.
-Last activity: 2026-07-11 — Plan 11-04 Tasks 1-2 executed; Task 3 checkpoint surfaced
+Phase: 11 (Error Handling & Resilience) — COMPLETE, ready for phase-level verification
+Plan: 4 of 4 (all complete)
+Status: Plan 11-04 fully complete (ErrorBoundary component + App.js wiring + Task 3 human-verify checkpoint approved). Phase 11 (all 4 plans: 11-01 through 11-04) is now fully executed.
+Last activity: 2026-07-11 — Plan 11-04 completed; Task 3 checkpoint approved and closed
 
-Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
+Progress: [██████████] 100% (Phase 11 plans complete — 4/4; milestone-level phase progress unchanged pending Phase 12 planning)
 
 ## Operator Next Steps
 
@@ -112,3 +113,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 | Phase 11 P01 | 6min | 2 tasks | 4 files |
 | Phase 11 P02 | 12min | 3 tasks | 7 files |
 | Phase 11 P3 | 8min | 2 tasks | 2 files |
+| Phase 11 P04 | 6min | 3 tasks | 3 files |
