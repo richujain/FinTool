@@ -462,14 +462,14 @@ test('startDay=29 in March of a leap year (2024) does NOT cap — Feb 29 exists'
 
 **All load-bearing claims in this research (the mock architecture, the `resetMocks: true` pitfall, and the Date-injection approach) were empirically verified by executing test code against the actual `db.js`/`dateUtils.js` in this repo this session, not merely assumed from training data or unverified web sources.**
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should `initializeDefaultsIfEmpty`'s "5 sequential `addDoc` calls" smoke test assert call ORDER, or just call COUNT + aggregate content?**
+1. **Should `initializeDefaultsIfEmpty`'s "5 sequential `addDoc` calls" smoke test assert call ORDER, or just call COUNT + aggregate content?** — **RESOLVED:** count + aggregate content, order-insensitive. Implemented in `09-01-PLAN.md` Task 2.
    - What we know: `db.js:48-50` uses a `for...of` loop calling `await addDoc(...)` sequentially (explicitly not `Promise.all`, per the comment "to avoid rate limits on new accounts").
    - What's unclear: Whether the test should assert `addDoc.mock.calls[0][1].name === 'Salary'` (order-sensitive) or just that all 5 category names appear across the 5 calls in any order (order-insensitive, more resilient to a harmless future reordering of the `defaultCategories` array).
    - Recommendation: Assert count (`toHaveBeenCalledTimes(5)`) plus that each of the 5 hardcoded category names appears somewhere across `addDoc.mock.calls` — avoids over-specifying an implementation detail (array order) that isn't part of the documented contract.
 
-2. **Should `getYearRange`'s "no `currentDate` argument" default-parameter case use the real current date, or is that acceptable as a smoke-only assertion?**
+2. **Should `getYearRange`'s "no `currentDate` argument" default-parameter case use the real current date, or is that acceptable as a smoke-only assertion?** — **RESOLVED:** always pass an explicit `currentDate` in tests for full determinism, even though the production default exists. Implemented in `09-02-PLAN.md` Task 2.
    - What we know: Per CONTEXT.md, `getYearRange` gets "lighter, more straightforward assertions" (not `getBillingCycleRange`'s deep edge-case treatment).
    - What's unclear: Whether a loose assertion (`startDate.getMonth() === 0 && endDate.getMonth() === 11`) without pinning the year is sufficient, or whether the plan should mandate always passing an explicit `currentDate` for full determinism.
    - Recommendation: Always pass an explicit `currentDate` in `getYearRange` tests too (trivial to do, and removes any theoretical New Year's Eve/Day flakiness) — there's no reason to rely on the default parameter in a test even though it exists for production callers.
