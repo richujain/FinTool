@@ -10,7 +10,7 @@ Source: `.planning/codebase/CONCERNS.md` and `.planning/codebase/TESTING.md` (re
 ### Core Finance Engine Test Coverage
 
 - [x] **TEST-01**: `src/lib/db.js`'s Firestore CRUD operations (categories, accounts, transactions, assets, recurring bills, `adjustAccountBalance`) have unit test coverage
-- [ ] **TEST-02**: `src/lib/dateUtils.js`'s billing-cycle math (`getBillingCycleRange`) has unit test coverage, including edge cases for start days 29/30/31 across leap and non-leap months
+- [x] **TEST-02**: `src/lib/dateUtils.js`'s billing-cycle math (`getBillingCycleRange`) has unit test coverage, including edge cases for start days 29/30/31 across leap and non-leap months
 - [ ] **TEST-03**: `AccountManager.js` has test coverage for add/edit/delete accounts, balance adjustment, and the optimistic-delete-with-undo flow (including cleanup on unmount)
 - [ ] **TEST-04**: `TransactionFlyout.js` has test coverage for adding and editing transactions
 - [ ] **TEST-05**: `AddAssetFlyout.js` has test coverage for adding and editing portfolio assets
@@ -56,7 +56,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | TEST-01 | Phase 9 | Complete |
-| TEST-02 | Phase 9 | Pending |
+| TEST-02 | Phase 9 | Complete |
 | TEST-03 | Phase 10 | Pending |
 | TEST-04 | Phase 10 | Pending |
 | TEST-05 | Phase 10 | Pending |

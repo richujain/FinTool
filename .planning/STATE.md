@@ -4,24 +4,24 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 09
 current_phase_name: Core Data-Layer Test Coverage
-status: executing
+status: verifying
 stopped_at: Phase 9 context gathered
-last_updated: "2026-07-11T09:00:53.033Z"
+last_updated: "2026-07-11T09:06:32.429Z"
 last_activity: 2026-07-11
 last_activity_desc: Phase 09 execution started
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
-  percent: 0
+  completed_plans: 2
+  percent: 25
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 09
-**Status:** Ready to execute
+**Status:** Phase complete — ready for verification
 
 ## Project Reference
 
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T08:59:45.971Z
+**Last session:** 2026-07-11T09:05:42.457Z
 **Stopped at:** Phase 9 context gathered
 **Resume file:** .planning/phases/09-core-data-layer-test-coverage/09-CONTEXT.md
 
@@ -70,6 +70,8 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - Phase 12 (Firestore rules) kept independent/last since it needs new tooling (`@firebase/rules-unit-testing`) distinct from the Jest/RTL patterns used in Phases 9-11.
 - [Phase 09]: Task 1 imports all 23 non-uploadReceipt exports up front so Task 2 can append describe blocks without touching the import/mock block again
 - [Phase 09]: initializeDefaultsIfEmpty smoke test asserts addDoc call count + category-name presence, order-insensitive, per RESEARCH.md's resolved Open Question #1
+- [Phase 09]: Split dateUtils.test.js into two atomic commits matching the plan's two tasks (getBillingCycleRange alone, then the remaining 3 describe blocks)
+- [Phase 09]: getPreviousBillingCycleRange's 1-day-relationship assertion compares calendar date components rather than a raw getTime() 24h-ms diff (true delta is 1ms given start/end normalization)
 
 ## Blockers/Concerns
 
@@ -79,7 +81,7 @@ None open.
 
 Phase: 09 (Core Data-Layer Test Coverage) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-07-11 — Phase 09 execution started
 
 Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
@@ -94,3 +96,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 | Phase | Plan | Duration | Notes |
 |-------|------|----------|-------|
 | Phase 09 P01 | 4m | 2 tasks | 1 files |
+| Phase 09 P02 | 5m | 2 tasks | 1 files |

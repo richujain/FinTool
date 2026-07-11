@@ -53,12 +53,12 @@
   2. `npm test` runs a new `src/lib/dateUtils.test.js` exercising `getBillingCycleRange` for start days 29/30/31 across leap and non-leap months, and every case passes.
   3. A regression introduced in `adjustAccountBalance`'s transaction logic or the billing-cycle boundary math now fails a test instead of shipping silently.
 
-**Plans**: 1/2 plans executed
+**Plans**: 2/2 plans complete
 
 Plans:
 
 - [x] 09-01-PLAN.md — `src/lib/db.test.js`: mock architecture + deep money-math tests (adjustAccountBalance/addTransaction/updateTransaction/deleteTransaction) + smoke tests for all remaining CRUD wrappers
-- [ ] 09-02-PLAN.md — `src/lib/dateUtils.test.js`: getBillingCycleRange deep edge-case matrix + getPreviousBillingCycleRange/getYearRange/getAllTimeRange coverage
+- [x] 09-02-PLAN.md — `src/lib/dateUtils.test.js`: getBillingCycleRange deep edge-case matrix + getPreviousBillingCycleRange/getYearRange/getAllTimeRange coverage
 
 ### Phase 10: Write-Path Component Test Coverage
 
@@ -109,7 +109,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 9. Core Data-Layer Test Coverage | v0.5 | 1/2 | In Progress|  |
+| 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete   | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 0/TBD | Not started | - |
 | 11. Error Handling & Resilience | v0.5 | 0/TBD | Not started | - |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
