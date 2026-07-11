@@ -12,6 +12,7 @@
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (9, 10, 11, 12): Planned milestone work
 - Decimal phases (9.1, 9.2, ...): Urgent insertions, execute between their surrounding integers
 
@@ -42,51 +43,64 @@
 ## Phase Details
 
 ### Phase 9: Core Data-Layer Test Coverage
+
 **Goal**: The core finance engine's pure-logic modules — `src/lib/db.js` (Firestore CRUD operations and the `adjustAccountBalance` transaction) and `src/lib/dateUtils.js` (billing-cycle math) — have unit test coverage, closing the highest-priority gap flagged in the codebase audit before any of that logic is touched again.
 **Depends on**: Phase 8 (v0.4, last shipped phase)
 **Requirements**: TEST-01, TEST-02
 **Success Criteria** (what must be TRUE):
+
   1. `npm test` runs a new `src/lib/db.test.js` exercising categories/accounts/transactions/assets/recurring-bills CRUD plus `adjustAccountBalance`, and every case passes.
   2. `npm test` runs a new `src/lib/dateUtils.test.js` exercising `getBillingCycleRange` for start days 29/30/31 across leap and non-leap months, and every case passes.
   3. A regression introduced in `adjustAccountBalance`'s transaction logic or the billing-cycle boundary math now fails a test instead of shipping silently.
-**Plans**: 2 plans (1 wave, fully parallel)
+
+**Plans**: 1/2 plans executed
 
 Plans:
-- [ ] 09-01-PLAN.md — `src/lib/db.test.js`: mock architecture + deep money-math tests (adjustAccountBalance/addTransaction/updateTransaction/deleteTransaction) + smoke tests for all remaining CRUD wrappers
+
+- [x] 09-01-PLAN.md — `src/lib/db.test.js`: mock architecture + deep money-math tests (adjustAccountBalance/addTransaction/updateTransaction/deleteTransaction) + smoke tests for all remaining CRUD wrappers
 - [ ] 09-02-PLAN.md — `src/lib/dateUtils.test.js`: getBillingCycleRange deep edge-case matrix + getPreviousBillingCycleRange/getYearRange/getAllTimeRange coverage
 
 ### Phase 10: Write-Path Component Test Coverage
+
 **Goal**: The four largest, most state-heavy feature components — `AccountManager`, `TransactionFlyout`, `AddAssetFlyout`, `CategoryManager` — the primary write paths for user financial data, have test coverage for their core CRUD flows.
 **Depends on**: Phase 9
 **Requirements**: TEST-03, TEST-04, TEST-05, TEST-06
 **Success Criteria** (what must be TRUE):
+
   1. `npm test` runs a new `AccountManager.test.js` covering add/edit/delete accounts, balance adjustment, and the optimistic-delete-with-undo flow (including cleanup on unmount), and every case passes.
   2. `npm test` runs a new `TransactionFlyout.test.js` covering adding and editing transactions, and every case passes.
   3. `npm test` runs a new `AddAssetFlyout.test.js` covering adding and editing portfolio assets, and every case passes.
   4. `npm test` runs a new `CategoryManager.test.js` covering category CRUD, and every case passes.
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 11: Error Handling & Resilience
+
 **Goal**: Mutation failures are never silent, and a single component's render crash no longer blanks the whole app.
 **Depends on**: Phase 10 (touches the same components just covered by new tests, so fixing error handling here avoids a second pass through the same files)
 **Requirements**: ERR-01, ERR-02, ERR-03
 **Success Criteria** (what must be TRUE):
+
   1. A failed `adjustAccountBalance` call in `AccountManager.js` shows the user a toast error message (previously only logged to console with no user-facing feedback).
   2. Every mutation `catch` block in `src/components/features` and `src/pages` uses the shared `ToastContext` toast pattern — no remaining mixed toast/inline/silent-console behavior for the same class of failure.
   3. A React error boundary wraps page-level routes; an uncaught render error on any page shows a recoverable error state instead of a blank/white screen.
   4. `npm test` still passes in full (including Phase 9 and Phase 10's new suites), confirming the standardization didn't regress existing behavior.
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 12: Firestore Rules Test Suite
+
 **Goal**: The family-access permission model's Firestore security rules are covered by an automated rules test suite, replacing today's manual-only verification.
 **Depends on**: Phase 8 (rules already deployed in v0.4; this phase's tooling and scope is independent of Phases 9-11)
 **Requirements**: SEC-01, SEC-02
 **Success Criteria** (what must be TRUE):
+
   1. A `@firebase/rules-unit-testing` rules test suite runs against the Firestore emulator and passes.
   2. Rules tests confirm the owner can write `permissions` on `connectionRequests`, the dependent can write `status`, and each role's write to the other's field is rejected (regression coverage for the v0.4 Elevation-of-Privilege fix).
   3. Rules tests confirm the `accessLogs` collection's `create` rule rejects a document containing an unexpected/arbitrary field beyond its validated shape.
+
 **Plans**: TBD
 
 ## Progress
@@ -95,7 +109,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 9. Core Data-Layer Test Coverage | v0.5 | 0/2 | Not started | - |
+| 9. Core Data-Layer Test Coverage | v0.5 | 1/2 | In Progress|  |
 | 10. Write-Path Component Test Coverage | v0.5 | 0/TBD | Not started | - |
 | 11. Error Handling & Resilience | v0.5 | 0/TBD | Not started | - |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
