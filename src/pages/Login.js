@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import { motion } from "framer-motion";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -10,10 +11,10 @@ import { LogIn } from "lucide-react";
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  
+
   const { currentUser, login, googleSignIn } = useAuth();
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -24,13 +25,13 @@ export default function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    
+
     try {
-      setError("");
       setLoading(true);
       await login(email, password);
     } catch (err) {
-      setError("Failed to sign in. " + err.message);
+      console.error("Failed to sign in", err);
+      addToast({ message: "Failed to sign in.", duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -38,11 +39,11 @@ export default function Login() {
 
   async function handleGoogleSignIn() {
     try {
-      setError("");
       setLoading(true);
       await googleSignIn();
     } catch (err) {
-      setError("Failed to sign in with Google. " + err.message);
+      console.error("Failed to sign in with Google", err);
+      addToast({ message: "Failed to sign in with Google.", duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -64,12 +65,6 @@ export default function Login() {
             <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Welcome back</h2>
             <p className="text-slate-500 dark:text-slate-400 mt-2">Sign in to continue to FinanceFlow</p>
           </div>
-
-          {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400 text-sm">
-              {error}
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-4">
