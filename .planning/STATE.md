@@ -2,25 +2,25 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
-current_phase: 11 — Error Handling & Resilience
-current_phase_name: Write-Path Component Test Coverage
+current_phase: 11
+current_phase_name: Error Handling & Resilience
 status: executing
 stopped_at: Phase 11 UI-SPEC approved
-last_updated: "2026-07-11T11:02:15.829Z"
+last_updated: "2026-07-11T11:07:59.314Z"
 last_activity: 2026-07-11
-last_activity_desc: Phase 10 complete, transitioned to Phase 11
+last_activity_desc: Phase 11 execution started
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 10
+  completed_plans: 7
   percent: 50
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
-**Current Phase:** 11 — Error Handling & Resilience
+**Current Phase:** 11
 **Status:** Ready to execute
 
 ## Project Reference
@@ -28,7 +28,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-11)
 
 **Core value:** A premium, Apple-style PWA that transforms personal finance tracking into an engaging, dynamic experience using Firebase and Framer Motion.
-**Current focus:** Phase 10 — Write-Path Component Test Coverage
+**Current focus:** Phase 11 — Error Handling & Resilience
 
 ## Next Action
 
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T10:34:38.914Z
+**Last session:** 2026-07-11T11:06:40.246Z
 **Stopped at:** Phase 11 UI-SPEC approved
 **Resume file:** .planning/phases/11-error-handling-resilience/11-UI-SPEC.md
 
@@ -76,6 +76,7 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase 10]: TransactionFlyout duplicate-bill test fixture uses fixed date + matching lastPaidDate (same month/year), since the component derives 'now' from the form's own date field, not the real wall-clock date
 - [Phase 10]: AddAssetFlyout edit-mode currentValue pre-fill asserted with expect.any(Number) rather than a literal, since the component's own useEffect derives it from history divergence, not test-controlled input
 - [Phase 10]: CategoryManager's unmount-before-timer-fires test asserts deleteCategory WAS called (RESEARCH.md Critical Correction, re-verified specifically for CategoryManager/deleteCategory) — the bare setTimeout in handleDelete has no lifecycle cleanup
+- [Phase ?]: Phase 11 Plan 1: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for AccountManager/CategoryManager toast conversion - no deviations needed
 
 ## Blockers/Concerns
 
@@ -83,10 +84,10 @@ None open.
 
 ## Current Position
 
-Phase: 10 (Write-Path Component Test Coverage) — EXECUTING
-Plan: Not started
+Phase: 11 (Error Handling & Resilience) — EXECUTING
+Plan: 2 of 4
 Status: Ready to execute
-Last activity: 2026-07-11 — Phase 10 complete, transitioned to Phase 11
+Last activity: 2026-07-11 — Phase 11 execution started
 
 Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
 
@@ -105,3 +106,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 | Phase 10 P02 | 10min | 2 tasks | 1 files |
 | Phase 10 P03 | 9min | 2 tasks | 1 files |
 | Phase 10 P04 | 8min | 2 tasks | 1 files |
+| Phase 11 P01 | 6min | 2 tasks | 4 files |
