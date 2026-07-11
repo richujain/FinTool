@@ -11,6 +11,11 @@ jest.mock('../context/FinanceContext', () => ({
   useFinance: () => mockUseFinance(),
 }));
 
+const mockAddToast = jest.fn();
+jest.mock('../context/ToastContext', () => ({
+  useToast: () => ({ addToast: mockAddToast }),
+}));
+
 const DEFAULT_FINANCE = {
   assets: [],
   assetHistory: [],
@@ -18,6 +23,7 @@ const DEFAULT_FINANCE = {
 
 describe('Portfolio', () => {
   beforeEach(() => {
+    mockAddToast.mockClear();
     mockUseFinance.mockReturnValue(DEFAULT_FINANCE);
   });
 
