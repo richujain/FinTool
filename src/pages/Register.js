@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import { motion } from "framer-motion";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -13,8 +14,9 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  
+
   const { currentUser, register, googleSignIn } = useAuth();
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,7 +37,8 @@ export default function Register() {
       setLoading(true);
       await register(email, password, name);
     } catch (err) {
-      setError("Failed to create an account. " + err.message);
+      console.error("Failed to create account", err);
+      addToast({ message: "Failed to create an account.", duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -47,7 +50,8 @@ export default function Register() {
       setLoading(true);
       await googleSignIn();
     } catch (err) {
-      setError("Failed to sign in with Google. " + err.message);
+      console.error("Failed to sign in with Google", err);
+      addToast({ message: "Failed to sign in with Google.", duration: 4000 });
     } finally {
       setLoading(false);
     }
