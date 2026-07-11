@@ -101,7 +101,7 @@ Plans:
 
 - [x] 11-01-PLAN.md — `AccountManager.js`/`CategoryManager.js`: convert 5 catch blocks to toast (incl. ERR-01's adjustAccountBalance fix), remove dead inline-error state, rewrite 3 stale Phase-10 assertions
 - [x] 11-02-PLAN.md — `TransactionFlyout.js`/`AddAssetFlyout.js`/`UpdatePriceModal.js`: convert 3 catch blocks to toast, add missing ToastContext test mocks, create net-new UpdatePriceModal.test.js
-- [ ] 11-03-PLAN.md — `Settings.js`: convert 3 alert()s + 1 silent catch to toast (closes an information-disclosure leak), create net-new Settings.test.js
+- [x] 11-03-PLAN.md — `Settings.js`: convert 3 alert()s + 1 silent catch to toast (closes an information-disclosure leak), create net-new Settings.test.js
 - [ ] 11-04-PLAN.md — New `ErrorBoundary` class component wrapping `<AnimatedRoutes />` in `App.js`, with RTL test suite and a human visual-verification checkpoint
 
 **UI hint**: yes

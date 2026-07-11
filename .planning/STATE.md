@@ -6,14 +6,14 @@ current_phase: 11
 current_phase_name: Error Handling & Resilience
 status: executing
 stopped_at: Phase 11 UI-SPEC approved
-last_updated: "2026-07-11T11:23:30.660Z"
+last_updated: "2026-07-11T11:28:41.292Z"
 last_activity: 2026-07-11
 last_activity_desc: Phase 11 execution started
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 10
-  completed_plans: 8
+  completed_plans: 9
   percent: 50
 ---
 
@@ -21,7 +21,7 @@ progress:
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 11
-**Status:** Ready to execute
+**Status:** Phase complete — ready for verification
 
 ## Project Reference
 
@@ -36,7 +36,7 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T11:22:30.032Z
+**Last session:** 2026-07-11T11:27:51.457Z
 **Stopped at:** Phase 11 UI-SPEC approved
 **Resume file:** .planning/phases/11-error-handling-resilience/11-UI-SPEC.md
 
@@ -79,6 +79,7 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase ?]: Phase 11 Plan 1: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for AccountManager/CategoryManager toast conversion - no deviations needed
 - [Phase ?]: [Phase 11] Plan 11-02: followed RESEARCH.md's exact site-by-site table and UI-SPEC.md's exact copy verbatim for TransactionFlyout/AddAssetFlyout/UpdatePriceModal toast conversion - no deviations in production transform
 - [Phase ?]: [Phase 11] Plan 11-02: fixed Portfolio.test.js (not in plan's files_modified) - it renders AddAssetFlyout/UpdatePriceModal and crashed once those gained useToast(); applied the same ToastContext mock pattern (Rule 1 auto-fix)
+- [Phase ?]: Settings.test.js used getByRole('button', {name}) instead of getByText for Sign Out / Delete Account trigger clicks to avoid ambiguity with adjacent plain-text labels
 
 ## Blockers/Concerns
 
@@ -87,9 +88,9 @@ None open.
 ## Current Position
 
 Phase: 11 (Error Handling & Resilience) — EXECUTING
-Plan: 3 of 4
-Status: Ready to execute
-Last activity: 2026-07-11 — Phase 11 execution started
+Plan: 4 of 4
+Status: Plan 11-03 complete (Settings.js toast standardization). Plan 11-04 remains.
+Last activity: 2026-07-11 — Plan 11-03 executed
 
 Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
 
@@ -110,3 +111,4 @@ Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan co
 | Phase 10 P04 | 8min | 2 tasks | 1 files |
 | Phase 11 P01 | 6min | 2 tasks | 4 files |
 | Phase 11 P02 | 12min | 3 tasks | 7 files |
+| Phase 11 P3 | 8min | 2 tasks | 2 files |
