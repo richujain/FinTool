@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
-status: planning
-last_updated: "2026-07-11T05:33:56.290Z"
+status: ready_to_plan
+last_updated: "2026-07-11T00:00:00.000Z"
 last_activity: 2026-07-11
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -16,8 +16,8 @@ progress:
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
-**Current Phase:** Not started
-**Status:** Defining requirements
+**Current Phase:** Phase 9 of 12 — Core Data-Layer Test Coverage (ready to plan)
+**Status:** Roadmap created, awaiting `/gsd-plan-phase 9`
 
 ## Project Reference
 
@@ -28,12 +28,12 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Next Action
 
-Define requirements, then create the roadmap for v0.5.
+Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T05:33:56.290Z
-**Stopped at:** v0.4 archived; codebase map refreshed; v0.5 milestone started
+**Last session:** 2026-07-11T00:00:00.000Z
+**Stopped at:** v0.5 ROADMAP.md created — 4 phases (9-12) covering all 11 v0.5 requirements
 **Resume file:** None
 
 ### Prior Quick Tasks (v0.4)
@@ -59,17 +59,25 @@ Known verification overrides: 4 (see above). Follow up with `/gsd-audit-uat` whe
 
 v0.4 decisions have been migrated to `.planning/PROJECT.md` (Key Decisions table) and `.planning/milestones/v0.4-ROADMAP.md` (Milestone Summary). This section resets for the next milestone.
 
+Roadmap-level decisions made while structuring v0.5 (2026-07-11):
+- Phase 9 (data-layer) sequenced before Phase 10 (write-path components) since components consume `db.js`/`dateUtils.js` patterns.
+- Phase 11 (error handling) sequenced after Phase 10 so the same write-path files aren't touched twice for tests then fixes.
+- Phase 12 (Firestore rules) kept independent/last since it needs new tooling (`@firebase/rules-unit-testing`) distinct from the Jest/RTL patterns used in Phases 9-11.
+
 ## Blockers/Concerns
 
-None open at milestone boundary.
+None open.
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-07-11 — Milestone v0.5 started
+Phase: 9 of 12 (Core Data-Layer Test Coverage) — first phase of v0.5
+Plan: — (not yet planned)
+Status: Ready to plan
+Last activity: 2026-07-11 — v0.5 ROADMAP.md and requirements traceability written
+
+Progress: [░░░░░░░░░░] 0% (0/4 v0.5 phases complete; plan counts TBD until each phase is planned)
 
 ## Operator Next Steps
 
-- Define REQUIREMENTS.md for v0.5, then create the roadmap
+- Run `/gsd-plan-phase 9` to create the plan for Phase 9 (Core Data-Layer Test Coverage)
+- Phases execute in order: 9 → 10 → 11 → 12
