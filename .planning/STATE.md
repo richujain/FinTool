@@ -5,15 +5,15 @@ milestone_name: Testing & Hardening
 current_phase: 11
 current_phase_name: Error Handling & Resilience
 status: ready_for_verification
-stopped_at: Phase 11 complete — Plan 11-04 executed, Task 3 human-verify checkpoint approved
-last_updated: "2026-07-11T11:46:50.423Z"
+stopped_at: "Completed 11-05-PLAN.md (gap closure: Login.js/Register.js ERR-02)"
+last_updated: "2026-07-11T12:08:05.165Z"
 last_activity: 2026-07-11
-last_activity_desc: Plan 11-04 completed; Phase 11 fully executed (all 4 plans)
+last_activity_desc: Plan 11-05 completed (gap closure); ERR-02 fully closed, Phase 11 fully executed (5/5 plans)
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
+  total_plans: 11
+  completed_plans: 11
   percent: 75
 ---
 
@@ -36,9 +36,9 @@ Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
 
 ## Session
 
-**Last session:** 2026-07-11T11:45:53.021Z
-**Stopped at:** Phase 11 UI-SPEC approved
-**Resume file:** .planning/phases/11-error-handling-resilience/11-UI-SPEC.md
+**Last session:** 2026-07-11T12:08:05.159Z
+**Stopped at:** Completed 11-05-PLAN.md (gap closure: Login.js/Register.js ERR-02)
+**Resume file:** 
 
 ### Prior Quick Tasks (v0.4)
 
@@ -81,6 +81,8 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase ?]: [Phase 11] Plan 11-02: fixed Portfolio.test.js (not in plan's files_modified) - it renders AddAssetFlyout/UpdatePriceModal and crashed once those gained useToast(); applied the same ToastContext mock pattern (Rule 1 auto-fix)
 - [Phase ?]: Settings.test.js used getByRole('button', {name}) instead of getByText for Sign Out / Delete Account trigger clicks to avoid ambiguity with adjacent plain-text labels
 - [Phase ?]: [Phase 11] Plan 11-04: Task 3 human-verify checkpoint approved via dark-mode real-browser confirmation (icon badge, heading, body copy, Reload button all correct, reload confirmed working); light mode not separately re-checked but user explicitly closed the checkpoint
+- [Phase 11]: Login.js error state removed entirely (display-only, no secondary use, mirrors Plan 11-01 precedent)
+- [Phase 11]: Register.js error state/JSX/password-length validation kept untouched (out-of-scope, same precedent 11-VERIFICATION.md applied to AddTransactionPanel.js)
 
 ## Blockers/Concerns
 
@@ -89,11 +91,11 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 ## Current Position
 
 Phase: 11 (Error Handling & Resilience) — COMPLETE, ready for phase-level verification
-Plan: 4 of 4 (all complete)
-Status: Plan 11-04 fully complete (ErrorBoundary component + App.js wiring + Task 3 human-verify checkpoint approved). Phase 11 (all 4 plans: 11-01 through 11-04) is now fully executed.
-Last activity: 2026-07-11 — Plan 11-04 completed; Task 3 checkpoint approved and closed
+Plan: 5 of 5 (all complete)
+Status: Plan 11-05 fully complete (gap closure: Login.js/Register.js's 4 catch blocks converted to addToast, closing 11-VERIFICATION.md's ERR-02 gap). Phase 11 (all 5 plans: 11-01 through 11-05) is now fully executed.
+Last activity: 2026-07-11 — Plan 11-05 completed; ERR-02 fully closed with zero remaining exceptions
 
-Progress: [██████████] 100% (Phase 11 plans complete — 4/4; milestone-level phase progress unchanged pending Phase 12 planning)
+Progress: [██████████] 100% (Phase 11 plans complete — 5/5; milestone-level phase progress unchanged pending Phase 12 planning)
 
 ## Operator Next Steps
 
@@ -114,3 +116,4 @@ Progress: [██████████] 100% (Phase 11 plans complete — 4/4
 | Phase 11 P02 | 12min | 3 tasks | 7 files |
 | Phase 11 P3 | 8min | 2 tasks | 2 files |
 | Phase 11 P04 | 6min | 3 tasks | 3 files |
+| Phase 11 P05 | 10min | 2 tasks | 4 files |

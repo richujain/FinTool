@@ -95,7 +95,7 @@ Plans:
   3. A React error boundary wraps page-level routes; an uncaught render error on any page shows a recoverable error state instead of a blank/white screen.
   4. `npm test` still passes in full (including Phase 9 and Phase 10's new suites), confirming the standardization didn't regress existing behavior.
 
-**Plans**: 4/5 plans complete (gap closure: 11-05 addresses a verification gap in ERR-02's src/pages scope)
+**Plans**: 5/5 plans complete
 
 Plans:
 
@@ -103,7 +103,7 @@ Plans:
 - [x] 11-02-PLAN.md — `TransactionFlyout.js`/`AddAssetFlyout.js`/`UpdatePriceModal.js`: convert 3 catch blocks to toast, add missing ToastContext test mocks, create net-new UpdatePriceModal.test.js
 - [x] 11-03-PLAN.md — `Settings.js`: convert 3 alert()s + 1 silent catch to toast (closes an information-disclosure leak), create net-new Settings.test.js
 - [x] 11-04-PLAN.md — New `ErrorBoundary` class component wrapping `<AnimatedRoutes />` in `App.js`, with RTL test suite and a human visual-verification checkpoint
-- [ ] 11-05-PLAN.md — (gap closure) `Login.js`/`Register.js`: convert 4 catch blocks to toast, closing 11-VERIFICATION.md's ERR-02 gap — the last 2 src/pages files missed by the original scope
+- [x] 11-05-PLAN.md — (gap closure) `Login.js`/`Register.js`: convert 4 catch blocks to toast, closing 11-VERIFICATION.md's ERR-02 gap — the last 2 src/pages files missed by the original scope
 
 **UI hint**: yes
 
@@ -128,7 +128,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
 | 10. Write-Path Component Test Coverage | v0.5 | 4/4 | Complete    | 2026-07-11 |
-| 11. Error Handling & Resilience | v0.5 | 4/4 | Complete   | 2026-07-11 |
+| 11. Error Handling & Resilience | v0.5 | 5/5 | Complete   | 2026-07-11 |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
 
 Progress for Phases 1-8 (v0.2-v0.4, all shipped) is archived in `.planning/milestones/`.
