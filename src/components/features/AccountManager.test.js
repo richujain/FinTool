@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import AccountManager from './AccountManager';
 
 const mockUseFinance = jest.fn();
@@ -161,4 +161,100 @@ test('empty state: renders "No accounts found" when there are no accounts', () =
   setup([]);
 
   expect(screen.getByText('No accounts found')).toBeInTheDocument();
+});
+
+describe('undo-delete lifecycle with fake timers', () => {
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+
+  test('optimistic hide + undo cancels: undo reappears account and no deleteAccount call after timer', () => {
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    // Optimistic hide, before any timer advancement.
+    expect(screen.queryByText('Primary Checking')).not.toBeInTheDocument();
+    expect(mockAddToast).toHaveBeenCalledTimes(1);
+    expect(mockAddToast).toHaveBeenCalledWith(expect.objectContaining({
+      message: 'Account deleted.',
+      actionLabel: 'UNDO',
+      duration: 5000,
+      onAction: expect.any(Function),
+    }));
+
+    const { onAction } = mockAddToast.mock.calls[0][0];
+    act(() => { onAction(); }); // simulate clicking UNDO
+
+    expect(screen.getByText('Primary Checking')).toBeInTheDocument();
+
+    act(() => { jest.advanceTimersByTime(5000); });
+
+    // onAction ran clearTimeout on the pending timer — deleteAccount never fires.
+    expect(db.deleteAccount).not.toHaveBeenCalled();
+  });
+
+  test('timer fires without undo — deleteAccount is called', async () => {
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    expect(screen.queryByText('Primary Checking')).not.toBeInTheDocument();
+
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
+      // Two flushed microtask ticks — advancing the fake timer only starts
+      // the callback synchronously, the callback's own internal
+      // `await deleteAccount(id)` still needs real microtask turns to resolve.
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(db.deleteAccount).toHaveBeenCalledWith('acct-1');
+  });
+
+  test(
+    'unmounting before the timer fires does not throw, but the delete still proceeds ' +
+    '(documents the un-cancelable-timer gap in CONCERNS.md — not fixed this phase)',
+    async () => {
+      const { unmount } = setup();
+
+      const trashBtn = document.querySelector('.hover\\:text-red-500');
+      fireEvent.click(trashBtn);
+
+      expect(() => unmount()).not.toThrow();
+
+      await act(async () => {
+        jest.advanceTimersByTime(5000);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      // RESEARCH.md-verified true behavior: the bare setTimeout has no
+      // useEffect cleanup, no isMounted guard; unmounting cannot cancel it.
+      expect(db.deleteAccount).toHaveBeenCalledWith('acct-1');
+    }
+  );
+
+  test('multiple pending deletes are independent: deleting one account leaves the other untouched', async () => {
+    const secondAccount = { id: 'acct-2', name: 'Emergency Savings', type: 'savings', currentBalance: 500 };
+    setup([baseAccount, secondAccount]);
+
+    const trashBtns = document.querySelectorAll('.hover\\:text-red-500');
+    fireEvent.click(trashBtns[0]);
+
+    expect(screen.queryByText('Primary Checking')).not.toBeInTheDocument();
+    expect(screen.getByText('Emergency Savings')).toBeInTheDocument();
+
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(db.deleteAccount).toHaveBeenCalledWith('acct-1');
+    expect(db.deleteAccount).not.toHaveBeenCalledWith('acct-2');
+    expect(screen.getByText('Emergency Savings')).toBeInTheDocument();
+  });
 });
