@@ -19,14 +19,12 @@ export default function CategoryManager() {
   const [newCatName, setNewCatName] = useState('');
   const [newCatType, setNewCatType] = useState('expense');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   const handleAdd = async (e) => {
     e.preventDefault();
     if (!newCatName.trim()) return;
-    
+
     setLoading(true);
-    setError(null);
     try {
       await addCategory({
         uid: user.uid,
@@ -39,7 +37,7 @@ export default function CategoryManager() {
       setIsOpen(false);
     } catch (err) {
       console.error("Failed to add category", err);
-      setError("Failed to add category: " + err.message);
+      addToast({ message: 'Failed to add category.', duration: 4000 });
     } finally {
       setLoading(false);
     }
@@ -59,6 +57,7 @@ export default function CategoryManager() {
         });
       } catch (e) {
         console.error("Failed to delete category", e);
+        addToast({ message: 'Failed to delete category.', duration: 4000 });
         // Rollback on failure
         setPendingDeletes(prev => {
           const next = new Set(prev);
@@ -133,11 +132,6 @@ export default function CategoryManager() {
 
             <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
               <form onSubmit={handleAdd} className="space-y-4">
-                {error && (
-                  <div className="p-3 text-sm text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 rounded-lg">
-                    {error}
-                  </div>
-                )}
                 <div className="space-y-2">
                   <Label htmlFor="catName">New Category</Label>
                   <Input 

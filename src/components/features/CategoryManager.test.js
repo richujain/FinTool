@@ -79,14 +79,17 @@ test('add category — submit button stays disabled until name is non-empty', ()
   expect(submitBtn).not.toBeDisabled();
 });
 
-test('add category — failure path (current behavior, don\'t fix): shows inline error', async () => {
+test('add category — failure path: shows a toast, not inline error text', async () => {
   db.addCategory.mockRejectedValue(new Error('network down'));
   setup();
 
   fireEvent.change(screen.getByLabelText('New Category'), { target: { value: 'Groceries' } });
   fireEvent.click(screen.getByText('Add Category'));
 
-  await waitFor(() => expect(screen.getByText('Failed to add category: network down')).toBeInTheDocument());
+  await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'Failed to add category.', duration: 4000 })
+  ));
+  expect(screen.queryByText(/Failed to add category: network down/)).not.toBeInTheDocument();
 });
 
 test('empty state: renders "No categories found" when there are no categories', () => {
@@ -169,4 +172,22 @@ describe('undo-delete lifecycle with fake timers', () => {
       expect(db.deleteCategory).toHaveBeenCalledWith('cat-1');
     }
   );
+
+  test('timer fires and deleteCategory rejects — toast shown', async () => {
+    db.deleteCategory.mockRejectedValue(new Error('permission denied'));
+    setup();
+
+    const trashBtn = document.querySelector('.hover\\:text-red-500');
+    fireEvent.click(trashBtn);
+
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(mockAddToast).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Failed to delete category.', duration: 4000 })
+    );
+  });
 });
