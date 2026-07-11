@@ -14,7 +14,7 @@ Source: `.planning/codebase/CONCERNS.md` and `.planning/codebase/TESTING.md` (re
 - [x] **TEST-03**: `AccountManager.js` has test coverage for add/edit/delete accounts, balance adjustment, and the optimistic-delete-with-undo flow (including cleanup on unmount)
 - [x] **TEST-04**: `TransactionFlyout.js` has test coverage for adding and editing transactions
 - [x] **TEST-05**: `AddAssetFlyout.js` has test coverage for adding and editing portfolio assets
-- [ ] **TEST-06**: `CategoryManager.js` has test coverage for category CRUD
+- [x] **TEST-06**: `CategoryManager.js` has test coverage for category CRUD
 
 ### Error Handling & Resilience
 
@@ -60,7 +60,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TEST-03 | Phase 10 | Complete |
 | TEST-04 | Phase 10 | Complete |
 | TEST-05 | Phase 10 | Complete |
-| TEST-06 | Phase 10 | Pending |
+| TEST-06 | Phase 10 | Complete |
 | ERR-01 | Phase 11 | Pending |
 | ERR-02 | Phase 11 | Pending |
 | ERR-03 | Phase 11 | Pending |

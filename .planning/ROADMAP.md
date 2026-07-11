@@ -72,14 +72,14 @@ Plans:
   3. `npm test` runs a new `AddAssetFlyout.test.js` covering adding and editing portfolio assets, and every case passes.
   4. `npm test` runs a new `CategoryManager.test.js` covering category CRUD, and every case passes.
 
-**Plans**: 3/4 plans executed
+**Plans**: 4/4 plans complete
 
 Plans:
 
 - [x] 10-01-PLAN.md — `AccountManager.test.js`: mock architecture + CRUD/balance-adjustment tests + fake-timer optimistic-delete-with-undo lifecycle (including corrected unmount case)
 - [x] 10-02-PLAN.md — `TransactionFlyout.test.js`: add/edit-mode core flow tests + duplicate-recurring-bill warning dialog + failure path
 - [x] 10-03-PLAN.md — `AddAssetFlyout.test.js`: add-mode branching (price-history call sequencing, ticker uppercasing) + edit-mode pre-fill/dedup-guard tests
-- [ ] 10-04-PLAN.md — `CategoryManager.test.js`: category CRUD tests + fake-timer optimistic-delete-with-undo lifecycle (including corrected unmount case)
+- [x] 10-04-PLAN.md — `CategoryManager.test.js`: category CRUD tests + fake-timer optimistic-delete-with-undo lifecycle (including corrected unmount case)
 
 **UI hint**: yes
 
@@ -118,7 +118,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 9. Core Data-Layer Test Coverage | v0.5 | 2/2 | Complete    | 2026-07-11 |
-| 10. Write-Path Component Test Coverage | v0.5 | 3/4 | In Progress|  |
+| 10. Write-Path Component Test Coverage | v0.5 | 4/4 | Complete   | 2026-07-11 |
 | 11. Error Handling & Resilience | v0.5 | 0/TBD | Not started | - |
 | 12. Firestore Rules Test Suite | v0.5 | 0/TBD | Not started | - |
 
