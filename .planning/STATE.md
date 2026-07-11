@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
-current_phase: 12 — Firestore Rules Test Suite
-current_phase_name: Error Handling & Resilience
+current_phase: 12
+current_phase_name: Firestore Rules Test Suite
 status: planning
 stopped_at: Phase 12 context gathered
 last_updated: "2026-07-11T12:14:50.472Z"
@@ -28,11 +28,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-11)
 
 **Core value:** A premium, Apple-style PWA that transforms personal finance tracking into an engaging, dynamic experience using Firebase and Framer Motion.
-**Current focus:** Phase 11 — Error Handling & Resilience
+**Current focus:** Phase 12 — Firestore Rules Test Suite
 
 ## Next Action
 
-Run `/gsd-plan-phase 9` to plan Phase 9 (Core Data-Layer Test Coverage).
+Run `/gsd-plan-phase 12` to plan Phase 12 (Firestore Rules Test Suite).
 
 ## Session
 
@@ -100,8 +100,8 @@ Progress: [██████████] 100% (Phase 11 plans complete — 5/5
 
 ## Operator Next Steps
 
-- Run `/gsd-plan-phase 9` to create the plan for Phase 9 (Core Data-Layer Test Coverage)
-- Phases execute in order: 9 → 10 → 11 → 12
+- Run `/gsd-plan-phase 12` to create the plan for Phase 12 (Firestore Rules Test Suite) — the final phase of v0.5
+- Phases 9, 10, 11 are complete; Phase 12 is the last remaining phase
 
 ## Performance Metrics
 
