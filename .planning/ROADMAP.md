@@ -95,7 +95,15 @@ Plans:
   3. A React error boundary wraps page-level routes; an uncaught render error on any page shows a recoverable error state instead of a blank/white screen.
   4. `npm test` still passes in full (including Phase 9 and Phase 10's new suites), confirming the standardization didn't regress existing behavior.
 
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+
+- [ ] 11-01-PLAN.md — `AccountManager.js`/`CategoryManager.js`: convert 5 catch blocks to toast (incl. ERR-01's adjustAccountBalance fix), remove dead inline-error state, rewrite 3 stale Phase-10 assertions
+- [ ] 11-02-PLAN.md — `TransactionFlyout.js`/`AddAssetFlyout.js`/`UpdatePriceModal.js`: convert 3 catch blocks to toast, add missing ToastContext test mocks, create net-new UpdatePriceModal.test.js
+- [ ] 11-03-PLAN.md — `Settings.js`: convert 3 alert()s + 1 silent catch to toast (closes an information-disclosure leak), create net-new Settings.test.js
+- [ ] 11-04-PLAN.md — New `ErrorBoundary` class component wrapping `<AnimatedRoutes />` in `App.js`, with RTL test suite and a human visual-verification checkpoint
+
 **UI hint**: yes
 
 ### Phase 12: Firestore Rules Test Suite
