@@ -10,6 +10,7 @@ import { Input } from '../../ui/input';
 import { Label } from '../../ui/label';
 import { Switch } from '../../ui/switch';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../../ui/sheet';
+import { ConfirmModal } from '../../ui/confirm-modal';
 import { Users, Plus, Trash2, Mail, Clock, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function FamilyAccessList() {
@@ -20,6 +21,8 @@ export default function FamilyAccessList() {
   const [email, setEmail] = useState('');
   const [expandedId, setExpandedId] = useState(null);
   const [invitePermissions, setInvitePermissions] = useState(mergePermissions());
+  const [memberToDelete, setMemberToDelete] = useState(null);
+  const [isRemoving, setIsRemoving] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,6 +31,19 @@ export default function FamilyAccessList() {
       setEmail('');
       setInvitePermissions(mergePermissions());
       setIsSheetOpen(false);
+    }
+  };
+
+  const confirmRemoveMember = async () => {
+    setIsRemoving(true);
+    try {
+      await removeDependent(memberToDelete.dependentEmail);
+      addToast({ message: 'Family member removed.', duration: 3000 });
+      setMemberToDelete(null);
+    } catch (err) {
+      addToast({ message: "Couldn't remove family member — please try again.", duration: 4000 });
+    } finally {
+      setIsRemoving(false);
     }
   };
 
@@ -136,7 +152,7 @@ export default function FamilyAccessList() {
                       >
                         {expandedId === member.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </Button>
-                      <Button variant="ghost" size="icon" onClick={() => removeDependent(member.dependentEmail)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Button variant="ghost" size="icon" onClick={() => setMemberToDelete(member)} className="opacity-0 group-hover:opacity-100 transition-opacity">
                         <Trash2 size={16} className="text-red-500" />
                       </Button>
                     </div>
@@ -185,6 +201,17 @@ export default function FamilyAccessList() {
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={!!memberToDelete}
+        onClose={() => setMemberToDelete(null)}
+        onConfirm={confirmRemoveMember}
+        title="Remove Family Member"
+        message={`Are you sure you want to remove ${memberToDelete?.dependentEmail}? They will lose access to your Vault immediately.`}
+        confirmText="Remove"
+        isDestructive={true}
+        isLoading={isRemoving}
+      />
     </div>
   );
 }

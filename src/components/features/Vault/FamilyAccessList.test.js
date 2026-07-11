@@ -24,18 +24,19 @@ const baseMember = {
   status: 'accepted',
 };
 
-function renderList(updatePermissionsImpl) {
+function renderList(updatePermissionsImpl, removeDependentImpl) {
   const updatePermissions = updatePermissionsImpl || jest.fn().mockResolvedValue();
+  const removeDependent = removeDependentImpl || jest.fn().mockResolvedValue();
   mockUseVault.mockReturnValue({
     familyMembers: [{ ...baseMember }],
     loading: false,
     inviteDependent: jest.fn(),
-    removeDependent: jest.fn(),
+    removeDependent,
     updatePermissions,
   });
   mockUseAuth.mockReturnValue({ isReadOnly: false });
   render(<FamilyAccessList />);
-  return { updatePermissions };
+  return { updatePermissions, removeDependent };
 }
 
 beforeEach(() => {
@@ -241,6 +242,64 @@ describe('FamilyAccessList invite form permission pickers', () => {
       bills: true,
       portfolio: false,
       transactions: true,
+    }));
+  });
+});
+
+describe('FamilyAccessList delete confirmation', () => {
+  test('clicking the trash button does not remove the member immediately — it opens a confirmation modal', () => {
+    const { removeDependent } = renderList();
+
+    const iconButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    // Card 1 icon buttons: chevron (index 0), trash (index 1).
+    fireEvent.click(iconButtons[1]);
+
+    expect(removeDependent).not.toHaveBeenCalled();
+    expect(screen.getByText('Remove Family Member')).toBeInTheDocument();
+  });
+
+  test('confirming removal calls removeDependent with the member email and shows a success toast', async () => {
+    const { removeDependent } = renderList();
+
+    const iconButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    fireEvent.click(iconButtons[1]);
+
+    fireEvent.click(screen.getByText('Remove'));
+
+    await waitFor(() => expect(removeDependent).toHaveBeenCalledWith('dependent@example.com'));
+    await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith({
+      message: 'Family member removed.',
+      duration: 3000,
+    }));
+  });
+
+  test('canceling leaves the member untouched and never calls removeDependent', async () => {
+    const { removeDependent } = renderList();
+
+    const iconButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    fireEvent.click(iconButtons[1]);
+
+    fireEvent.click(screen.getByText('Cancel'));
+
+    expect(removeDependent).not.toHaveBeenCalled();
+    // AnimatePresence's exit animation does not unmount synchronously under
+    // jsdom's fake animation frames (same quirk noted in the expand/collapse
+    // test above), so wait for the modal to actually leave the DOM.
+    await waitFor(() => expect(screen.queryByText('Remove Family Member')).not.toBeInTheDocument());
+  });
+
+  test('when removeDependent rejects, an error toast is shown and removeDependent was still attempted', async () => {
+    const failingRemove = jest.fn().mockRejectedValue(new Error('delete failed'));
+    const { removeDependent } = renderList(undefined, failingRemove);
+
+    const iconButtons = screen.getAllByRole('button').filter(btn => btn.textContent === '');
+    fireEvent.click(iconButtons[1]);
+    fireEvent.click(screen.getByText('Remove'));
+
+    await waitFor(() => expect(removeDependent).toHaveBeenCalledWith('dependent@example.com'));
+    await waitFor(() => expect(mockAddToast).toHaveBeenCalledWith({
+      message: "Couldn't remove family member — please try again.",
+      duration: 4000,
     }));
   });
 });
