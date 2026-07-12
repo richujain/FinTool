@@ -3,25 +3,25 @@ gsd_state_version: 1.0
 milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 12
-current_phase_name: Firestore Rules Test Suite
 status: completed
 stopped_at: Completed 12-02-PLAN.md — Phase 12 fully executed
-last_updated: "2026-07-12T02:13:30.301Z"
+last_updated: "2026-07-12T04:19:06.012Z"
 last_activity: 2026-07-12
-last_activity_desc: Phase 12 complete
+last_activity_desc: Milestone v0.5 completed and archived
 progress:
   total_phases: 4
   completed_phases: 4
   total_plans: 13
   completed_plans: 13
   percent: 100
+current_phase_name: Firestore Rules Test Suite
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 12
-**Status:** Milestone complete
+**Status:** v0.5 milestone complete
 
 ## Project Reference
 
@@ -94,16 +94,14 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 
 ## Current Position
 
-Phase: 12 (Firestore Rules Test Suite) — COMPLETE (2/2 plans executed, accessLogs fix deployed to production)
-Plan: Not started
-Status: All 4 phases of v0.5 executed. Ready for Phase 12 verification, then milestone completion.
-Last activity: 2026-07-12 — Phase 12 complete
-
-Progress: [██████████] 100% (v0.5's 4 phases — 9, 10, 11, 12 — all executed: 13/13 plans complete)
+Phase: Milestone v0.5 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-07-12 — Milestone v0.5 completed and archived
 
 ## Operator Next Steps
 
-- Run `/gsd-complete-milestone` to close out v0.5 "Testing & Hardening" — all 4 phases (9, 10, 11, 12) verified and complete
+- Start the next milestone with /gsd-new-milestone
 
 ## Performance Metrics
 
