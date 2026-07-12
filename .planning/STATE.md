@@ -4,11 +4,11 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 12
 current_phase_name: Firestore Rules Test Suite
-status: ready_for_verification
-stopped_at: "Completed 12-02-PLAN.md — accessLogs fix deployed to production, Phase 12 fully executed"
-last_updated: "2026-07-12T00:00:00.000Z"
+status: completed
+stopped_at: Completed 12-02-PLAN.md — Phase 12 fully executed
+last_updated: "2026-07-12T02:13:30.301Z"
 last_activity: 2026-07-12
-last_activity_desc: Phase 12 complete (2/2 plans); v0.5 milestone's final phase fully executed
+last_activity_desc: Phase 12 complete
 progress:
   total_phases: 4
   completed_phases: 4
@@ -21,7 +21,7 @@ progress:
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 12
-**Status:** All phases executed — ready for phase-level verification and milestone completion
+**Status:** Milestone complete
 
 ## Project Reference
 
@@ -32,7 +32,7 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Next Action
 
-Run phase-level verification for Phase 12, then complete the v0.5 milestone.
+Run `/gsd-complete-milestone` to close out v0.5 "Testing & Hardening" — all 4 phases verified and complete.
 
 ## Session
 
@@ -95,16 +95,15 @@ None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify —
 ## Current Position
 
 Phase: 12 (Firestore Rules Test Suite) — COMPLETE (2/2 plans executed, accessLogs fix deployed to production)
-Plan: 2 of 2 complete
+Plan: Not started
 Status: All 4 phases of v0.5 executed. Ready for Phase 12 verification, then milestone completion.
-Last activity: 2026-07-12 — Plan 12-02 completed, v0.5's final phase fully executed
+Last activity: 2026-07-12 — Phase 12 complete
 
 Progress: [██████████] 100% (v0.5's 4 phases — 9, 10, 11, 12 — all executed: 13/13 plans complete)
 
 ## Operator Next Steps
 
-- Run phase-level verification for Phase 12 (gsd-verifier)
-- Run `/gsd-complete-milestone` to close out v0.5 "Testing & Hardening"
+- Run `/gsd-complete-milestone` to close out v0.5 "Testing & Hardening" — all 4 phases (9, 10, 11, 12) verified and complete
 
 ## Performance Metrics
 
