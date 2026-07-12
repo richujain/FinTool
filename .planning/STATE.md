@@ -4,24 +4,24 @@ milestone: v0.5
 milestone_name: Testing & Hardening
 current_phase: 12
 current_phase_name: Firestore Rules Test Suite
-status: executing
-stopped_at: Completed 12-01-PLAN.md
-last_updated: "2026-07-11T12:49:15.684Z"
-last_activity: 2026-07-11
-last_activity_desc: Phase 12 execution started
+status: ready_for_verification
+stopped_at: "Completed 12-02-PLAN.md — accessLogs fix deployed to production, Phase 12 fully executed"
+last_updated: "2026-07-12T00:00:00.000Z"
+last_activity: 2026-07-12
+last_activity_desc: Phase 12 complete (2/2 plans); v0.5 milestone's final phase fully executed
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 12
-  percent: 75
+  completed_plans: 13
+  percent: 100
 ---
 
 # Project State
 
 **Current Milestone:** v0.5 Testing & Hardening
 **Current Phase:** 12
-**Status:** Ready to execute
+**Status:** All phases executed — ready for phase-level verification and milestone completion
 
 ## Project Reference
 
@@ -32,12 +32,12 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Next Action
 
-Execute Plan 12-02 (accessLogs shape-validation fix + gated production deploy) — the final plan of v0.5.
+Run phase-level verification for Phase 12, then complete the v0.5 milestone.
 
 ## Session
 
-**Last session:** 2026-07-11T12:49:15.678Z
-**Stopped at:** Completed 12-01-PLAN.md
+**Last session:** 2026-07-12T00:00:00.000Z
+**Stopped at:** Completed 12-02-PLAN.md — Phase 12 fully executed
 **Resume file:** 
 
 None
@@ -85,24 +85,26 @@ Roadmap-level decisions made while structuring v0.5 (2026-07-11):
 - [Phase 11]: Register.js error state/JSX/password-length validation kept untouched (out-of-scope, same precedent 11-VERIFICATION.md applied to AddTransactionPanel.js)
 - [Phase ?]: [Phase 12] Rules test suite lives at firestore-rules/ (repo root, outside src/) so CRA's react-scripts test never discovers it -- zero testPathIgnorePatterns needed
 - [Phase ?]: [Phase 12] jest-environment-node 27.5.1 doesn't forward Node's native fetch/ReadableStream into the sandboxed test global; polyfilled via firestore-rules/jest.setup.js using already-resolved undici, no new dependency added
+- [Phase 12]: accessLogs shape clause ['ownerUid','dependentEmail','timestamp'] derived directly from AuthContext.js's switchProfile() write, the sole production writer
+- [Phase 12]: Production deploy checkpoint — a relayed orchestrator message was correctly refused by the executor agent (consistent with Phase 11's precedent); the orchestrating session ran `firebase deploy` directly after independently verifying the diff and receiving the user's direct "yes please" in the live conversation
 
 ## Blockers/Concerns
 
-None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify — resolved 2026-07-11: user approved via dark-mode real-browser confirmation.)
+None open. (Prior blocker — Phase 11 Plan 4 Task 3 checkpoint:human-verify — resolved 2026-07-11. Phase 12 Plan 02 Task 2 checkpoint:human-verify — resolved 2026-07-12: user directly confirmed "yes please" after reviewing the exact firestore.rules diff; deploy succeeded.)
 
 ## Current Position
 
-Phase: 12 (Firestore Rules Test Suite) — EXECUTING
-Plan: 1 of 2 complete (12-01: emulator/tooling + connectionRequests + baseline, 14/14 rules tests green)
-Status: Plan 12-02 next — accessLogs fix + gated production deploy
-Last activity: 2026-07-11 — Plan 12-01 completed
+Phase: 12 (Firestore Rules Test Suite) — COMPLETE (2/2 plans executed, accessLogs fix deployed to production)
+Plan: 2 of 2 complete
+Status: All 4 phases of v0.5 executed. Ready for Phase 12 verification, then milestone completion.
+Last activity: 2026-07-12 — Plan 12-02 completed, v0.5's final phase fully executed
 
-Progress: [██████████] 100% (Phase 11 plans complete — 5/5; milestone-level phase progress unchanged pending Phase 12 planning)
+Progress: [██████████] 100% (v0.5's 4 phases — 9, 10, 11, 12 — all executed: 13/13 plans complete)
 
 ## Operator Next Steps
 
-- Execute Plan 12-02 (accessLogs shape-validation fix + tests, then a gated production deploy requiring explicit user confirmation)
-- Phases 9, 10, 11 complete; Phase 12 Plan 01/02 done, Plan 02 remaining
+- Run phase-level verification for Phase 12 (gsd-verifier)
+- Run `/gsd-complete-milestone` to close out v0.5 "Testing & Hardening"
 
 ## Performance Metrics
 
@@ -120,3 +122,4 @@ Progress: [██████████] 100% (Phase 11 plans complete — 5/5
 | Phase 11 P04 | 6min | 3 tasks | 3 files |
 | Phase 11 P05 | 10min | 2 tasks | 4 files |
 | Phase 12 P01 | 5min | 3 tasks | 7 files |
+| Phase 12 P02 | ~15min | 2 tasks | 2 files |

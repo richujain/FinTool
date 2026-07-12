@@ -25,7 +25,7 @@ Source: `.planning/codebase/CONCERNS.md` and `.planning/codebase/TESTING.md` (re
 ### Security Rules Testing
 
 - [x] **SEC-01**: A Firestore rules test suite (`@firebase/rules-unit-testing`) covers the family-access permission model on `connectionRequests` — owner can write `permissions`, dependent can write `status`, and cross-role writes are rejected (regression coverage for the v0.4 Elevation-of-Privilege fix)
-- [ ] **SEC-02**: The `accessLogs` collection's `create` rule has field-shape validation (rejects arbitrary/unexpected keys), with a rules test covering it
+- [x] **SEC-02**: The `accessLogs` collection's `create` rule has field-shape validation (rejects arbitrary/unexpected keys), with a rules test covering it
 
 ## v2 Requirements (Deferred)
 
@@ -65,4 +65,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ERR-02 | Phase 11 | Complete |
 | ERR-03 | Phase 11 | Complete |
 | SEC-01 | Phase 12 | Complete |
-| SEC-02 | Phase 12 | Pending |
+| SEC-02 | Phase 12 | Complete |
